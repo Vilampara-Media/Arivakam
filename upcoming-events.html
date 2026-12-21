@@ -446,49 +446,71 @@
             </div>
           </div>
         </div>
-        <button id="hamburger-btn" type="button" class="lg:hidden flex items-center text-dark-heading hover:text-brand-red cursor-pointer" aria-label="Toggle Navigation" aria-expanded="false" aria-controls="mobile-drawer">
-          <span class="material-symbols-outlined text-3xl">menu</span>
+        <button id="hamburger-btn" type="button" class="lg:hidden w-10 h-10 rounded-xl border border-gray-200 bg-slate-50/80 flex items-center justify-center text-dark-heading hover:text-brand-red hover:border-brand-red/40 transition-colors cursor-pointer" aria-label="Toggle Navigation" aria-expanded="false" aria-controls="mobile-drawer">
+          <span class="material-symbols-outlined text-2xl">menu</span>
         </button>
       </div>
     </div>
 
-    <!-- Mobile Drawer Navigation -->
-    <div id="mobile-drawer" class="hidden lg:hidden w-full bg-white border-t border-gray-200 py-4 px-6 sm:px-10 max-h-[82vh] overflow-y-auto shadow-inner">
-      <div class="flex flex-col gap-4">
-        <div>
-          <div class="text-[11px] font-bold uppercase tracking-wider text-sub-gray mb-1">Explore</div>
-          <div class="flex flex-col">
-            <a class="text-dark-heading font-medium hover:text-brand-red py-2 transition-colors border-b border-gray-100 text-sm" href="index.html">Home</a>
-            <a class="text-dark-heading font-medium hover:text-brand-red py-2 transition-colors border-b border-gray-100 text-sm" href="programs.html">Programs</a>
-            <a class="text-dark-heading font-medium hover:text-brand-red py-2 transition-colors border-b border-gray-100 text-sm" href="free-learning-materials.html">Resources</a>
-            <a class="text-dark-heading font-medium hover:text-brand-red py-2 transition-colors border-b border-gray-100 text-sm" href="contact.html">Contact</a>
-          </div>
-        </div>
+        <!-- Mobile Drawer Navigation -->
+    <div id="mobile-drawer" class="hidden lg:hidden w-full bg-white border-t border-gray-200 shadow-2xl">
+      <div class="px-5 py-4 max-h-[calc(100vh-12rem)] overflow-y-auto space-y-1.5">
+        <a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-dark-heading hover:bg-slate-50 hover:text-brand-red font-medium text-sm transition-colors" href="index.html">
+          <span class="material-symbols-outlined text-lg">home</span>
+          <span>Home</span>
+        </a>
 
-        <div>
-          <div class="text-[11px] font-bold uppercase tracking-wider text-sub-gray mb-1">About &amp; Community</div>
-          <div class="flex flex-col">
-            <a class="text-dark-heading font-medium hover:text-brand-red py-2 transition-colors border-b border-gray-100 text-sm" href="about-us.html">About Us</a>
-            <a class="text-brand-red font-bold py-2 transition-colors border-b border-gray-100 text-sm" href="upcoming-events.html" aria-current="page">Events &amp; Calendar</a>
-            <a class="text-dark-heading font-medium hover:text-brand-red py-2 transition-colors border-b border-gray-100 text-sm" href="gallery.html">Gallery</a>
-            <a class="text-dark-heading font-medium hover:text-brand-red py-2 transition-colors border-b border-gray-100 text-sm" href="index.html#locations-section">Find a School</a>
+        <details class="group rounded-xl" open>
+          <summary class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-dark-heading hover:bg-slate-50 hover:text-brand-red font-medium text-sm cursor-pointer list-none transition-colors">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-lg text-brand-red">info</span>
+              <span class="text-brand-red font-bold">About</span>
+            </span>
+            <span class="material-symbols-outlined text-lg text-sub-gray group-open:rotate-180 transition-transform">expand_more</span>
+          </summary>
+          <div class="pl-8 pr-2 pt-1 pb-2 space-y-1">
+            <a class="block px-3.5 py-2 rounded-lg text-body-gray hover:bg-slate-50 hover:text-brand-red font-medium text-sm transition-colors" href="about-us.html">About Us</a>
+            <a class="block px-3.5 py-2 rounded-lg bg-brand-red/10 text-brand-red font-bold text-sm" href="upcoming-events.html" aria-current="page">Events &amp; Calendar</a>
+            <a class="block px-3.5 py-2 rounded-lg text-body-gray hover:bg-slate-50 hover:text-brand-red font-medium text-sm transition-colors" href="gallery.html">Gallery</a>
+            <a class="block px-3.5 py-2 rounded-lg text-body-gray hover:bg-slate-50 hover:text-brand-red font-medium text-sm transition-colors" href="index.html#locations-section">Find a School</a>
           </div>
-        </div>
+        </details>
 
-        <div>
-          <div class="text-[11px] font-bold uppercase tracking-wider text-sub-gray mb-1">Get Involved</div>
-          <div class="flex flex-col">
-            <a class="text-dark-heading font-medium hover:text-brand-red py-2 transition-colors border-b border-gray-100 text-sm" href="teach-with-arivakam.html">Teach With Us</a>
-            <a class="text-dark-heading font-medium hover:text-brand-red py-2 transition-colors border-b border-gray-100 text-sm" href="get-involved.html#volunteer">Volunteer With Us</a>
-            <a class="text-dark-heading font-medium hover:text-brand-red py-2 transition-colors border-b border-gray-100 text-sm" href="get-involved.html#sponsorship">Sponsorship &amp; Advertising</a>
-            <a class="text-dark-heading font-medium hover:text-brand-red py-2 transition-colors border-b border-gray-100 text-sm" href="tamil-school-sponsors.html">Our Sponsors</a>
+        <a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-dark-heading hover:bg-slate-50 hover:text-brand-red font-medium text-sm transition-colors" href="programs.html">
+          <span class="material-symbols-outlined text-lg text-brand-red">auto_stories</span>
+          <span>Programs</span>
+        </a>
+
+        <a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-dark-heading hover:bg-slate-50 hover:text-brand-red font-medium text-sm transition-colors" href="free-learning-materials.html">
+          <span class="material-symbols-outlined text-lg text-brand-red">menu_book</span>
+          <span>Resources</span>
+        </a>
+
+        <details class="group rounded-xl">
+          <summary class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-dark-heading hover:bg-slate-50 hover:text-brand-red font-medium text-sm cursor-pointer list-none transition-colors">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-lg text-brand-red">volunteer_activism</span>
+              <span class="">Get Involved</span>
+            </span>
+            <span class="material-symbols-outlined text-lg text-sub-gray group-open:rotate-180 transition-transform">expand_more</span>
+          </summary>
+          <div class="pl-8 pr-2 pt-1 pb-2 space-y-1">
+            <a class="block px-3.5 py-2 rounded-lg text-body-gray hover:bg-slate-50 hover:text-brand-red font-medium text-sm transition-colors" href="teach-with-arivakam.html">Teach With Us</a>
+            <a class="block px-3.5 py-2 rounded-lg text-body-gray hover:bg-slate-50 hover:text-brand-red font-medium text-sm transition-colors" href="get-involved.html#volunteer">Volunteer With Us</a>
+            <a class="block px-3.5 py-2 rounded-lg text-body-gray hover:bg-slate-50 hover:text-brand-red font-medium text-sm transition-colors" href="get-involved.html#sponsorship">Sponsorship &amp; Advertising</a>
+            <a class="block px-3.5 py-2 rounded-lg text-body-gray hover:bg-slate-50 hover:text-brand-red font-medium text-sm transition-colors" href="tamil-school-sponsors.html">Our Sponsors</a>
           </div>
-        </div>
+        </details>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-          <a class="text-center bg-btn-red text-white py-3 rounded-full font-bold text-sm shadow-sm hover:bg-btn-red-dark transition-colors" href="student-registration.html">Student Registration</a>
-          <a class="text-center border border-dark-heading text-dark-heading py-3 rounded-full font-bold text-sm hover:bg-bg-light transition-colors" href="teach-with-arivakam.html">Teacher Registration</a>
-        </div>
+        <a class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-dark-heading hover:bg-slate-50 hover:text-brand-red font-medium text-sm transition-colors" href="contact.html">
+          <span class="material-symbols-outlined text-lg text-brand-red">mail</span>
+          <span>Contact</span>
+        </a>
+      </div>
+
+      <div class="px-5 py-3.5 bg-slate-50 border-t border-gray-200 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <a class="text-center bg-btn-red text-white py-3 rounded-xl font-bold text-sm shadow-sm hover:bg-btn-red-dark transition-colors" href="student-registration.html">Student Registration</a>
+        <a class="text-center bg-white border border-gray-300 text-dark-heading py-3 rounded-xl font-bold text-sm hover:border-brand-red hover:text-brand-red transition-colors" href="teach-with-arivakam.html">Teacher Registration</a>
       </div>
     </div>
   </nav>
