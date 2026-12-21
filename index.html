@@ -477,10 +477,11 @@
       opacity: 1 !important;
       display: flex !important;
     }
+      html, body { overflow-x: hidden; max-width: 100%; }
   </style>
 
 </head>
-<body class="bg-white text-dark-heading font-body-md antialiased pt-20 relative">
+<body class="bg-white text-dark-heading font-body-md antialiased pt-20 relative overflow-x-hidden">
 
   <!-- Top Reading Scroll Progress Bar -->
   <div id="scroll-progress-bar" class="fixed top-0 left-0 w-full h-1 bg-gradient-to-r from-brand-red via-rose-500 to-amber-400 z-[60] origin-left pointer-events-none transform-gpu" style="transform: scaleX(0);"></div>
@@ -490,96 +491,119 @@
     <span class="material-symbols-outlined text-2xl">arrow_upward</span>
   </button>
 
-  <!-- TopNavBar Component -->
-  <nav class="fixed top-0 w-full z-50 bg-white/95 backdrop-blur-md shadow-sm transition-transform duration-300 ease-out border-b border-gray-200 will-change-transform">
-    <div class="flex justify-between items-center px-6 sm:px-10 md:px-16 lg:px-20 xl:px-24 py-4 max-w-screen-2xl mx-auto">
-      <div class="flex items-center">
+      <!-- TopNavBar Component -->
+  <nav class="fixed top-0 w-full z-50 bg-white/95 backdrop-blur-md shadow-sm transition-transform duration-300 ease-out border-b border-gray-200 will-change-transform" aria-label="Main Navigation">
+    <div class="flex justify-between items-center px-4 sm:px-6 lg:px-8 xl:px-14 py-3.5 max-w-screen-2xl mx-auto">
+      <div class="flex items-center shrink-0">
         <a href="index.html" class="transition-transform hover:scale-105 duration-300">
-          <img alt="Arivakam Logo" class="h-14 w-auto object-contain" src="./Arivakam Logo.avif" decoding="async">
+          <img alt="Arivakam Logo" class="h-11 xl:h-14 w-auto object-contain" src="./Arivakam Logo.avif" decoding="async">
         </a>
       </div>
 
-      <!-- Desktop Navigation links with clean dropdowns -->
-      <div class="hidden lg:flex gap-6 items-center">
-        <a class="text-dark-heading font-label-md text-label-md hover:text-brand-red transition-colors border-b-2 border-brand-red text-brand-red pb-1 font-semibold" href="index.html">Home</a>
-        
-        <!-- Registration Dropdown -->
+      <!-- Desktop Navigation Links (6 Standard Top-Level Items) -->
+      <div class="hidden lg:flex gap-5 xl:gap-7 items-center">
+        <div class="py-2"><a class="inline-flex items-center font-label-md text-sm hover:text-brand-red transition-colors pb-1 whitespace-nowrap text-brand-red border-b-2 border-brand-red font-semibold" href="index.html" aria-current="page">Home</a></div>
+
+        <!-- About Dropdown -->
         <div class="relative group py-2">
-          <button class="flex items-center gap-1 text-dark-heading font-label-md text-label-md hover:text-brand-red transition-colors pb-1">
-            <span>Registration</span>
-            <span class="material-symbols-outlined text-sm transition-transform group-hover:rotate-180">expand_more</span>
+          <button type="button" aria-haspopup="true" aria-expanded="false" class="flex items-center gap-1 font-label-md text-sm hover:text-brand-red transition-colors pb-1 whitespace-nowrap text-dark-heading font-medium cursor-pointer">
+            <span>About</span>
+            <span class="material-symbols-outlined text-base transition-transform group-hover:rotate-180">expand_more</span>
           </button>
-          <div class="absolute top-full left-0 hidden group-hover:block bg-white shadow-lg rounded-xl border border-gray-200 py-2 w-52 z-50">
-            <a class="block px-4 py-2 text-sm text-dark-heading hover:bg-bg-light hover:text-brand-red transition-colors" href="student-registration.html">Student Registration</a>
-            <a class="block px-4 py-2 text-sm text-dark-heading hover:bg-bg-light hover:text-brand-red transition-colors" href="teach-with-arivakam.html">Teacher Registration</a>
+          <div class="absolute top-full left-0 pt-1.5 hidden group-hover:block group-focus-within:block w-52 z-50">
+            <div class="bg-white shadow-xl rounded-xl border border-gray-200/80 py-2">
+              <a class="block px-4 py-2 text-sm text-dark-heading hover:bg-bg-light hover:text-brand-red transition-colors" href="about-us.html">About Us</a>
+              <a class="block px-4 py-2 text-sm text-dark-heading hover:bg-bg-light hover:text-brand-red transition-colors" href="upcoming-events.html">Events &amp; Calendar</a>
+              <a class="block px-4 py-2 text-sm text-dark-heading hover:bg-bg-light hover:text-brand-red transition-colors" href="gallery.html">Gallery</a>
+              <a class="block px-4 py-2 text-sm text-dark-heading hover:bg-bg-light hover:text-brand-red transition-colors" href="index.html#locations-section">Find a School</a>
+            </div>
           </div>
         </div>
 
-        <!-- Community Dropdown -->
-        <div class="relative group py-2">
-          <button class="flex items-center gap-1 text-dark-heading font-label-md text-label-md hover:text-brand-red transition-colors pb-1">
-            <span>Community</span>
-            <span class="material-symbols-outlined text-sm transition-transform group-hover:rotate-180">expand_more</span>
-          </button>
-          <div class="absolute top-full left-0 hidden group-hover:block bg-white shadow-lg rounded-xl border border-gray-200 py-2 w-52 z-50">
-            <a class="block px-4 py-2 text-sm text-dark-heading hover:bg-bg-light hover:text-brand-red transition-colors" href="upcoming-events.html">Upcoming Events</a>
-            <a class="block px-4 py-2 text-sm text-dark-heading hover:bg-bg-light hover:text-brand-red transition-colors" href="arivakam-community.html">Our Pictures</a>
-            <a class="block px-4 py-2 text-sm text-dark-heading hover:bg-bg-light hover:text-brand-red transition-colors" href="photo-albums.html">Photo Albums</a>
-          </div>
-        </div>
+        <div class="py-2"><a class="inline-flex items-center font-label-md text-sm hover:text-brand-red transition-colors pb-1 whitespace-nowrap text-dark-heading font-medium" href="programs.html">Programs</a></div>
+        <div class="py-2"><a class="inline-flex items-center font-label-md text-sm hover:text-brand-red transition-colors pb-1 whitespace-nowrap text-dark-heading font-medium" href="free-learning-materials.html">Resources</a></div>
 
         <!-- Get Involved Dropdown -->
         <div class="relative group py-2">
-          <button class="flex items-center gap-1 text-dark-heading font-label-md text-label-md hover:text-brand-red transition-colors pb-1">
+          <button type="button" aria-haspopup="true" aria-expanded="false" class="flex items-center gap-1 font-label-md text-sm hover:text-brand-red transition-colors pb-1 whitespace-nowrap text-dark-heading font-medium cursor-pointer">
             <span>Get Involved</span>
-            <span class="material-symbols-outlined text-sm transition-transform group-hover:rotate-180">expand_more</span>
+            <span class="material-symbols-outlined text-base transition-transform group-hover:rotate-180">expand_more</span>
           </button>
-          <div class="absolute top-full left-0 hidden group-hover:block bg-white shadow-lg rounded-xl border border-gray-200 py-2 w-56 z-50">
-            <a class="block px-4 py-2 text-sm text-dark-heading hover:bg-bg-light hover:text-brand-red transition-colors" href="volunteer-with-us.html">Volunteer With Us</a>
-            <a class="block px-4 py-2 text-sm text-dark-heading hover:bg-bg-light hover:text-brand-red transition-colors" href="advertise-your-business.html">Advertise Business</a>
-            <a class="block px-4 py-2 text-sm text-dark-heading hover:bg-bg-light hover:text-brand-red transition-colors" href="tamil-school-sponsors.html">Our Sponsors</a>
+          <div class="absolute top-full left-0 pt-1.5 hidden group-hover:block group-focus-within:block w-56 z-50">
+            <div class="bg-white shadow-xl rounded-xl border border-gray-200/80 py-2">
+              <a class="block px-4 py-2 text-sm text-dark-heading hover:bg-bg-light hover:text-brand-red transition-colors" href="teach-with-arivakam.html">Teach With Us</a>
+              <a class="block px-4 py-2 text-sm text-dark-heading hover:bg-bg-light hover:text-brand-red transition-colors" href="get-involved.html#volunteer">Volunteer With Us</a>
+              <a class="block px-4 py-2 text-sm text-dark-heading hover:bg-bg-light hover:text-brand-red transition-colors" href="get-involved.html#sponsorship">Sponsorship &amp; Advertising</a>
+              <a class="block px-4 py-2 text-sm text-dark-heading hover:bg-bg-light hover:text-brand-red transition-colors" href="tamil-school-sponsors.html">Our Sponsors</a>
+            </div>
           </div>
         </div>
 
-        <!-- FREE Materials Direct Link -->
-        <a class="text-dark-heading font-label-md text-label-md hover:text-brand-red transition-colors pb-1" href="free-learning-materials.html">FREE Materials</a>
+        <div class="py-2"><a class="inline-flex items-center font-label-md text-sm hover:text-brand-red transition-colors pb-1 whitespace-nowrap text-dark-heading font-medium" href="contact.html">Contact</a></div>
       </div>
 
-      <!-- Action Buttons & Hamburger Menu -->
-      <div class="flex items-center gap-4">
-        <a href="teach-with-arivakam.html" class="hidden sm:block border border-dark-heading text-dark-heading px-5 py-2 rounded-full font-label-md text-label-md hover:bg-bg-light hover:border-brand-red hover:text-brand-red transition-all duration-300 whitespace-nowrap shadow-sm hover:shadow-md">
-          Become a Teacher
-        </a>
-        <a href="student-registration.html" class="bg-btn-red hover:bg-btn-red-dark text-white px-5 py-2 rounded-full font-label-md text-label-md font-bold transition-all shadow-md hover:shadow-lg whitespace-nowrap hover:scale-105 active:scale-95 duration-200 btn-shimmer-sweep">
-          Register Now
-        </a>
-        <button id="hamburger-btn" class="lg:hidden flex items-center text-dark-heading hover:text-brand-red" aria-label="Toggle Navigation">
+      <!-- Register Now Dropdown CTA & Hamburger -->
+      <div class="flex items-center gap-3 shrink-0">
+        <div class="relative group py-1 hidden sm:block">
+          <a href="student-registration.html" aria-haspopup="true" class="bg-btn-red hover:bg-btn-red-dark text-white px-4 xl:px-5 py-2.5 rounded-full font-label-md text-xs xl:text-sm font-bold transition-all shadow-md hover:shadow-lg whitespace-nowrap inline-flex items-center gap-1 duration-200 btn-shimmer-sweep">
+            <span>Register Now</span>
+            <span class="material-symbols-outlined text-sm transition-transform group-hover:rotate-180">expand_more</span>
+          </a>
+          <div class="absolute top-full right-0 pt-1.5 hidden group-hover:block group-focus-within:block w-52 z-50">
+            <div class="bg-white shadow-xl rounded-xl border border-gray-200/80 py-2">
+              <a class="block px-4 py-2 text-sm text-dark-heading hover:bg-bg-light hover:text-brand-red transition-colors" href="student-registration.html">Student Registration</a>
+              <a class="block px-4 py-2 text-sm text-dark-heading hover:bg-bg-light hover:text-brand-red transition-colors" href="teach-with-arivakam.html">Teacher Registration</a>
+            </div>
+          </div>
+        </div>
+        <button id="hamburger-btn" type="button" class="lg:hidden flex items-center text-dark-heading hover:text-brand-red cursor-pointer" aria-label="Toggle Navigation" aria-expanded="false" aria-controls="mobile-drawer">
           <span class="material-symbols-outlined text-3xl">menu</span>
         </button>
       </div>
     </div>
 
     <!-- Mobile Drawer Navigation -->
-    <div id="mobile-drawer" class="hidden lg:hidden w-full bg-white border-t border-gray-200 py-4 px-6 sm:px-10 md:px-16 shadow-inner">
+    <div id="mobile-drawer" class="hidden lg:hidden w-full bg-white border-t border-gray-200 py-4 px-6 sm:px-10 max-h-[82vh] overflow-y-auto shadow-inner">
       <div class="flex flex-col gap-4">
-        <a class="text-dark-heading font-label-md text-label-md text-brand-red font-bold py-2 transition-colors border-b border-gray-100" href="index.html">Home</a>
-        <a class="text-dark-heading font-label-md text-label-md hover:text-brand-red py-2 transition-colors border-b border-gray-100" href="student-registration.html">Student Registration</a>
-        <a class="text-dark-heading font-label-md text-label-md hover:text-brand-red py-2 transition-colors border-b border-gray-100" href="teach-with-arivakam.html">Teacher Registration</a>
-        <a class="text-dark-heading font-label-md text-label-md hover:text-brand-red py-2 transition-colors border-b border-gray-100" href="upcoming-events.html">Upcoming Events</a>
-        <a class="text-dark-heading font-label-md text-label-md hover:text-brand-red py-2 transition-colors border-b border-gray-100" href="arivakam-community.html">Our Pictures</a>
-        <a class="text-dark-heading font-label-md text-label-md hover:text-brand-red py-2 transition-colors border-b border-gray-100" href="photo-albums.html">Photo Albums</a>
-        <a class="text-dark-heading font-label-md text-label-md hover:text-brand-red py-2 transition-colors border-b border-gray-100" href="advertise-your-business.html">Advertise Business</a>
-        <a class="text-dark-heading font-label-md text-label-md hover:text-brand-red py-2 transition-colors border-b border-gray-100" href="tamil-school-sponsors.html">Our Sponsors</a>
-        <a class="text-dark-heading font-label-md text-label-md hover:text-brand-red py-2 transition-colors border-b border-gray-100" href="volunteer-with-us.html">Volunteer With Us</a>
-        <a class="text-dark-heading font-label-md text-label-md hover:text-brand-red py-2 transition-colors border-b border-gray-100" href="free-learning-materials.html">FREE Learning Materials</a>
-        <a class="sm:hidden text-center border border-dark-heading text-dark-heading py-3 rounded-full font-label-md text-label-md hover:bg-bg-light transition-colors mt-2" href="teach-with-arivakam.html">
-          Become a Teacher
-        </a>
+        <div>
+          <div class="text-[11px] font-bold uppercase tracking-wider text-sub-gray mb-1">Explore</div>
+          <div class="flex flex-col">
+            <a class="text-brand-red font-bold py-2 transition-colors border-b border-gray-100 text-sm" href="index.html" aria-current="page">Home</a>
+            <a class="text-dark-heading font-medium hover:text-brand-red py-2 transition-colors border-b border-gray-100 text-sm" href="programs.html">Programs</a>
+            <a class="text-dark-heading font-medium hover:text-brand-red py-2 transition-colors border-b border-gray-100 text-sm" href="free-learning-materials.html">Resources</a>
+            <a class="text-dark-heading font-medium hover:text-brand-red py-2 transition-colors border-b border-gray-100 text-sm" href="contact.html">Contact</a>
+          </div>
+        </div>
+
+        <div>
+          <div class="text-[11px] font-bold uppercase tracking-wider text-sub-gray mb-1">About &amp; Community</div>
+          <div class="flex flex-col">
+            <a class="text-dark-heading font-medium hover:text-brand-red py-2 transition-colors border-b border-gray-100 text-sm" href="about-us.html">About Us</a>
+            <a class="text-dark-heading font-medium hover:text-brand-red py-2 transition-colors border-b border-gray-100 text-sm" href="upcoming-events.html">Events &amp; Calendar</a>
+            <a class="text-dark-heading font-medium hover:text-brand-red py-2 transition-colors border-b border-gray-100 text-sm" href="gallery.html">Gallery</a>
+            <a class="text-dark-heading font-medium hover:text-brand-red py-2 transition-colors border-b border-gray-100 text-sm" href="index.html#locations-section">Find a School</a>
+          </div>
+        </div>
+
+        <div>
+          <div class="text-[11px] font-bold uppercase tracking-wider text-sub-gray mb-1">Get Involved</div>
+          <div class="flex flex-col">
+            <a class="text-dark-heading font-medium hover:text-brand-red py-2 transition-colors border-b border-gray-100 text-sm" href="teach-with-arivakam.html">Teach With Us</a>
+            <a class="text-dark-heading font-medium hover:text-brand-red py-2 transition-colors border-b border-gray-100 text-sm" href="get-involved.html#volunteer">Volunteer With Us</a>
+            <a class="text-dark-heading font-medium hover:text-brand-red py-2 transition-colors border-b border-gray-100 text-sm" href="get-involved.html#sponsorship">Sponsorship &amp; Advertising</a>
+            <a class="text-dark-heading font-medium hover:text-brand-red py-2 transition-colors border-b border-gray-100 text-sm" href="tamil-school-sponsors.html">Our Sponsors</a>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+          <a class="text-center bg-btn-red text-white py-3 rounded-full font-bold text-sm shadow-sm hover:bg-btn-red-dark transition-colors" href="student-registration.html">Student Registration</a>
+          <a class="text-center border border-dark-heading text-dark-heading py-3 rounded-full font-bold text-sm hover:bg-bg-light transition-colors" href="teach-with-arivakam.html">Teacher Registration</a>
+        </div>
       </div>
     </div>
   </nav>
 
-  <main>
+  <main class="overflow-x-hidden">
     <!-- Section 1: Enhanced 2026 Asymmetric Split Hero with 100% Crisp Carousel Display -->
     <section id="hero-carousel-section" class="relative py-12 md:py-16 px-6 sm:px-10 md:px-16 lg:px-20 xl:px-24 bg-white overflow-hidden">
       <!-- Subtle Background Pattern -->
@@ -591,26 +615,26 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-14 items-center">
           
           <!-- Left Column: Content & CTAs -->
-          <div class="lg:col-span-6 xl:col-span-6 flex flex-col justify-center items-start">
+          <div class="lg:col-span-6 xl:col-span-6 min-w-0 flex flex-col justify-center items-start">
             <span class="reveal-on-scroll inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-red/10 text-brand-red font-label-sm text-xs font-semibold mb-5 border border-brand-red/20 shadow-sm hover:border-brand-red/40 transition-all duration-300">
               <span class="w-2 h-2 rounded-full bg-brand-red animate-pulse"></span>
               Preserving Tamil Heritage Since 2008
             </span>
             
-            <h1 class="reveal-on-scroll delay-75 font-bold font-title text-[1rem] sm:text-[1.05rem] text-dark-heading mb-3.5 leading-snug tracking-tight">
-              Empowering the <span class="text-brand-red underline decoration-brand-red/40 underline-offset-4">Next Generation</span> Through Tamil Language, Culture, History and Education
+            <h1 class="reveal-on-scroll delay-75 font-bold font-title text-[1.625rem] sm:text-[1.75rem] md:text-[1.85rem] text-dark-heading mb-3.5 leading-snug tracking-tight">
+              Empowering the <span class="text-brand-red underline decoration-brand-red/40 underline-offset-4">Next Generation</span> Through Tamil Language, Culture, and History
             </h1>
             
             <p class="reveal-on-scroll delay-150 text-sm md:text-base text-body-gray mb-6 leading-relaxed max-w-xl">
-              Arivakam is a registered non-profit Tamil educational organization dedicated to preserving and promoting Tamil language, culture, and history for future generations. Through a structured curriculum designed for children from preschool to Grade 8, as well as beginner-level learners, we help students develop their Tamil language skills, deepen their understanding of their heritage, and build a lasting connection to their cultural roots.
+              Arivakam is a registered non-profit Tamil educational organization dedicated to preserving and promoting Tamil language, culture, and history for future generations. Through a structured curriculum from Preschool to Grade 8, including beginners, we help children build strong language skills and a lasting connection to their roots across North America.
             </p>
 
             <div class="reveal-on-scroll delay-225 flex flex-wrap items-center gap-3 w-full sm:w-auto">
-              <a href="student-registration.html" class="bg-btn-red text-white px-7 py-3.5 rounded-xl font-label-md text-xs sm:text-sm font-bold hover:bg-btn-red-dark hover:shadow-lg transition-all inline-flex items-center justify-center gap-2 shadow-md hover:scale-105 active:scale-95 duration-200 btn-shimmer-sweep whitespace-nowrap">
+              <a href="student-registration.html" class="w-full sm:w-auto bg-btn-red text-white px-6 sm:px-7 py-3.5 rounded-xl font-label-md text-xs sm:text-sm font-bold hover:bg-btn-red-dark hover:shadow-lg transition-all inline-flex items-center justify-center gap-2 shadow-md hover:scale-105 active:scale-95 duration-200 btn-shimmer-sweep">
                 <span>Register for Tamil Classes</span>
                 <span class="material-symbols-outlined text-base">arrow_forward</span>
               </a>
-              <a href="teach-with-arivakam.html" class="border-2 border-dark-heading text-dark-heading px-6 py-3 rounded-xl font-label-md text-xs sm:text-sm font-bold hover:bg-bg-light transition-all inline-flex items-center justify-center gap-2 hover:scale-105 active:scale-95 duration-200 whitespace-nowrap">
+              <a href="teach-with-arivakam.html" class="w-full sm:w-auto border-2 border-dark-heading text-dark-heading px-6 py-3 rounded-xl font-label-md text-xs sm:text-sm font-bold hover:bg-bg-light transition-all inline-flex items-center justify-center gap-2 hover:scale-105 active:scale-95 duration-200">
                 <span>Become an Arivakam Teacher</span>
                 <span class="material-symbols-outlined text-base">arrow_forward</span>
               </a>
@@ -686,41 +710,41 @@
                   <span class="material-symbols-outlined text-2xl">history_edu</span>
                 </div>
                 <div>
-                  <div class="font-bold text-2xl text-dark-heading font-title leading-none mb-1"><span class="counter-number text-brand-red" data-target="18">18</span>+ Years</div>
-                  <div class="text-xs text-body-gray font-medium">Of Teaching &amp; Preserving Heritage</div>
+                  <div class="font-bold text-xl text-dark-heading font-title leading-none mb-1">Since <span class="text-brand-red">2008</span></div>
+                  <div class="text-xs text-body-gray font-medium">Preschool – Grade 8 &amp; Beginner Levels</div>
                 </div>
               </div>
 
               <!-- Metric 2 -->
               <div class="flex items-center gap-4 pt-3 sm:pt-0 sm:px-4">
                 <div class="w-12 h-12 rounded-xl bg-brand-red/10 text-brand-red flex items-center justify-center shrink-0">
-                  <span class="material-symbols-outlined text-2xl">school</span>
+                  <span class="material-symbols-outlined text-2xl">location_city</span>
                 </div>
                 <div>
-                  <div class="font-bold text-base text-dark-heading font-title leading-tight mb-1">Preschool – Grade 8</div>
-                  <div class="text-xs text-body-gray font-medium">&amp; Beginner Levels &bull; Ages 4–14</div>
+                  <div class="font-bold text-2xl text-dark-heading font-title leading-none mb-1"><span class="counter-number text-brand-red" data-target="200">200</span>+ Schools</div>
+                  <div class="text-xs text-body-gray font-medium">Across North America</div>
                 </div>
               </div>
 
               <!-- Metric 3 -->
               <div class="flex items-center gap-4 pt-3 sm:pt-0 sm:px-4">
                 <div class="w-12 h-12 rounded-xl bg-brand-red/10 text-brand-red flex items-center justify-center shrink-0">
-                  <span class="material-symbols-outlined text-2xl">public</span>
+                  <span class="material-symbols-outlined text-2xl">groups</span>
                 </div>
                 <div>
-                  <div class="font-bold text-2xl text-dark-heading font-title leading-none mb-1"><span class="counter-number text-brand-red" data-target="14">14</span>+ Countries</div>
-                  <div class="text-xs text-body-gray font-medium">Global Tamil Learning Community</div>
+                  <div class="font-bold text-2xl text-dark-heading font-title leading-none mb-1"><span class="counter-number text-brand-red" data-target="6500">6,500</span>+ Students</div>
+                  <div class="text-xs text-body-gray font-medium">North America Learning Community</div>
                 </div>
               </div>
 
               <!-- Metric 4 -->
               <div class="flex items-center gap-4 pt-3 sm:pt-0 sm:px-4">
                 <div class="w-12 h-12 rounded-xl bg-brand-red/10 text-brand-red flex items-center justify-center shrink-0">
-                  <span class="material-symbols-outlined text-2xl">menu_book</span>
+                  <span class="material-symbols-outlined text-2xl">school</span>
                 </div>
                 <div>
-                  <div class="font-bold text-base text-dark-heading font-title leading-tight mb-1">Standardized Curriculum</div>
-                  <div class="text-xs text-body-gray font-medium">Structured Educational Pathway</div>
+                  <div class="font-bold text-2xl text-dark-heading font-title leading-none mb-1"><span class="counter-number text-brand-red" data-target="350">350</span>+ Teachers</div>
+                  <div class="text-xs text-body-gray font-medium">Dedicated Tamil Educators</div>
                 </div>
               </div>
 
@@ -746,42 +770,22 @@
         <div class="flex-1 relative z-10">
           <div class="flex items-center gap-2 mb-4">
             <span class="px-3 py-1 rounded-full bg-brand-red/10 text-brand-red font-label-sm text-xs font-bold uppercase tracking-wider border border-brand-red/20">
-              Enrollment Open 2026 / 2027
+              Student Registration for 2026/2027
             </span>
-            <span class="hidden sm:inline-block text-xs text-body-gray font-medium">• Limited Seats Available</span>
           </div>
 
           <h2 class="font-bold font-headline-md md:font-display-lg text-[30px] md:text-headline-md text-dark-heading mb-4 leading-tight">
-            Register for Tamil Classes Today
+            Give Your Child the Gift of Tamil
           </h2>
 
           <p class="text-body-gray text-[14px] max-w-2xl mb-8 leading-relaxed">
-            Give your child the opportunity to learn Tamil, explore their culture, and stay connected to their roots. Arivakam welcomes students from preschool to Grade 8, including beginners, with a structured curriculum designed to support their learning journey.
+            We welcome students from preschool to Grade 8, including children learning Tamil for the first time. Every student is gently assessed on day one to ensure the right grade placement and supportive learning materials.
           </p>
-
-          <!-- Key Banner Features Grid -->
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
-            <div class="flex items-center gap-3 bg-white/80 backdrop-blur-sm p-3.5 rounded-xl border border-gray-200 shadow-sm hover:border-brand-red/30 transition-all">
-              <span class="material-symbols-outlined text-brand-red text-xl">auto_stories</span>
-              <span class="text-xs font-bold text-dark-heading">Pre-school - Grade 8 &amp; Beginner Levels</span>
-            </div>
-            <div class="flex items-center gap-3 bg-white/80 backdrop-blur-sm p-3.5 rounded-xl border border-gray-200 shadow-sm hover:border-brand-red/30 transition-all">
-              <span class="material-symbols-outlined text-brand-red text-xl">location_on</span>
-              <span class="text-xs font-bold text-dark-heading"><span class="counter-number font-bold text-brand-red" data-target="200">200</span>+ Locations</span>
-            </div>
-            <div class="flex items-center gap-3 bg-white/80 backdrop-blur-sm p-3.5 rounded-xl border border-gray-200 shadow-sm hover:border-brand-red/30 transition-all">
-              <span class="material-symbols-outlined text-brand-red text-xl">workspace_premium</span>
-              <span class="text-xs font-bold text-dark-heading">Structured Tamil Curriculum</span>
-            </div>
-          </div>
 
           <div class="flex flex-col sm:flex-row gap-4">
             <a href="student-registration.html" class="bg-btn-red text-white px-8 py-4 rounded-xl font-label-md text-label-md font-bold hover:bg-btn-red-dark hover:shadow-lg transition-all inline-flex items-center justify-center gap-2 shadow-md hover:scale-105 active:scale-95 duration-200 btn-shimmer-sweep">
-              <span>Sign up / Register</span>
+              <span>Register Now</span>
               <span class="material-symbols-outlined text-base">arrow_forward</span>
-            </a>
-            <a href="free-learning-materials.html" class="border border-gray-300 text-dark-heading px-6 py-4 rounded-xl font-label-md text-label-md font-semibold hover:bg-bg-light transition-all inline-flex items-center justify-center gap-2 hover:scale-105 active:scale-95 duration-200">
-              <span>View Free Sample Curriculum</span>
             </a>
           </div>
         </div>
@@ -804,16 +808,12 @@
     <!-- Section 3: Enhanced Promotional Video Presentation -->
     <section class="py-section-gap px-6 sm:px-10 md:px-16 lg:px-20 xl:px-24 bg-bg-light relative overflow-hidden">
       <div class="reveal-scale max-w-screen-2xl mx-auto text-center relative z-10">
-        <div class="mb-12">
-          <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-red/10 text-brand-red font-label-sm text-xs font-semibold mb-4 border border-brand-red/20 shadow-sm">
-            <span class="material-symbols-outlined text-base text-brand-red">play_circle</span>
-            Official Academy Presentation
-          </span>
-          <h2 class="font-bold font-headline-md text-[30px] md:text-headline-md text-dark-heading mb-stack-sm leading-tight">
-            Learn More About Our Journey
+        <div class="mb-10">
+          <h2 class="font-bold font-headline-md text-[30px] md:text-headline-md text-dark-heading leading-tight mb-3">
+            Discover Arivakam
           </h2>
-          <p class="font-body-md text-sm md:text-body-md text-body-gray max-w-2xl mx-auto leading-relaxed">
-            Discover how Arivakam is helping the next generation learn Tamil, embrace their cultural heritage, and stay connected to their roots while growing in knowledge and confidence.
+          <p class="font-sans text-sm md:text-base text-body-gray max-w-2xl mx-auto leading-relaxed">
+            Explore how Arivakam helps children learn Tamil language, culture, and history with confidence.
           </p>
         </div>
 
@@ -836,14 +836,11 @@
     <section class="py-section-gap px-6 sm:px-10 md:px-16 lg:px-20 xl:px-24 bg-white font-sans">
       <div class="max-w-screen-2xl mx-auto">
         <div class="reveal-on-scroll text-center mb-section-gap">
-          <span class="inline-block px-4 py-1.5 rounded-full bg-bg-light text-dark-heading font-label-sm text-xs font-semibold mb-3 border border-gray-200 font-sans">
-            Since 2008 • <span class="counter-number font-bold text-brand-red" data-target="18">18</span>+ Years of Educational Excellence
-          </span>
           <h2 class="font-serif font-bold font-headline-md md:font-display-lg text-[30px] md:text-headline-md text-dark-heading mb-stack-sm leading-tight">
-            Why Choose Arivakam Tamil Cultural Academy?
+            Why Choose Arivakam?
           </h2>
           <p class="font-sans font-body-md text-sm md:text-body-md text-body-gray max-w-2xl mx-auto leading-relaxed">
-            At Arivakam, we believe learning Tamil is about more than language. It is about understanding our history, celebrating our culture, and staying connected to our roots. Through structured learning and a shared love for Tamil heritage, we help the next generation carry their language and traditions forward.
+            Our Tamil education brings language, culture and history together.
           </p>
         </div>
 
@@ -857,12 +854,11 @@
                   <div class="w-11 h-11 rounded-2xl bg-brand-red/10 text-brand-red flex items-center justify-center shrink-0 font-bold group-hover:scale-110 transition-transform">
                     <span class="material-symbols-outlined text-2xl">verified_user</span>
                   </div>
-                  <h3 class="font-serif font-bold text-xl md:text-2xl text-dark-heading leading-tight">Registered Non-Profit &amp; Structured Curriculum</h3>
+                  <h3 class="font-serif font-bold text-xl md:text-2xl text-dark-heading leading-tight">Structured Learning</h3>
                 </div>
-                <span class="px-3 py-1 rounded-full bg-bg-light text-xs font-semibold text-dark-heading shrink-0">Structured Syllabus</span>
               </div>
               <p class="font-sans font-body-md text-sm md:text-base text-body-gray leading-relaxed">
-                As a registered non-profit educational organization, Arivakam is dedicated to providing quality Tamil education to the next generation. Our structured curriculum supports students from preschool to Grade 8, helping them develop their Tamil reading, writing, and language skills while deepening their understanding of Tamil culture, history, and heritage.
+                A clear, age-appropriate curriculum that supports students at every stage from Preschool to Grade 8. Guided lessons build reading, writing, speaking, and listening skills with confidence.
               </p>
             </div>
             <!-- Image Fills 100% Remaining Vertical Height of Frame -->
@@ -880,10 +876,10 @@
                   <div class="w-10 h-10 rounded-xl bg-brand-red/10 flex items-center justify-center shrink-0 text-brand-red group-hover:scale-110 transition-transform">
                     <span class="material-symbols-outlined text-xl">auto_awesome</span>
                   </div>
-                  <h3 class="font-serif text-lg md:text-xl font-bold text-dark-heading leading-tight">Well-Rounded Tamil Education</h3>
+                  <h3 class="font-serif text-lg md:text-xl font-bold text-dark-heading leading-tight">Learning Beyond the Classroom</h3>
                 </div>
                 <p class="font-sans text-xs md:text-sm text-body-gray leading-relaxed mb-3">
-                  At Arivakam, students learn more than just the Tamil language. Through classroom activities, cultural events, competitions, and Vaakai, students explore Tamil culture and history in engaging ways. These experiences help them appreciate their heritage, build confidence, and stay connected to their roots.
+                  Annual speech, spelling, and art competitions, Vaakai stage performances, student exhibitions, and sports meets give children joyful opportunities to discover their talents.
                 </p>
               </div>
               <div class="relative overflow-hidden rounded-xl border border-black/5 shadow-inner">
@@ -896,12 +892,12 @@
               <div class="relative z-10">
                 <div class="flex items-center gap-3 mb-2.5">
                   <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center shrink-0 text-brand-red group-hover:scale-110 transition-transform">
-                    <span class="material-symbols-outlined text-xl">temple_hindu</span>
+                    <span class="material-symbols-outlined text-xl">diversity_3</span>
                   </div>
-                  <h3 class="font-serif text-lg md:text-xl font-bold text-white leading-tight">Heritage &amp; Cultural Identity</h3>
+                  <h3 class="font-serif text-lg md:text-xl font-bold text-white leading-tight">A Connection to Tamil Heritage</h3>
                 </div>
                 <p class="font-sans text-xs md:text-sm text-white/80 leading-relaxed mb-3">
-                  We help students build confidence, develop a strong sense of identity, and take pride in their Tamil roots. Through learning about their language, culture, and history, students develop a deeper connection to their heritage and carry it forward for future generations.
+                  Students explore Tamil history, literature, and cultural traditions throughout the year, developing pride in their identity and lasting friendships in the community.
                 </p>
               </div>
               <div class="relative z-10 overflow-hidden rounded-xl border border-white/15 shadow-inner">
@@ -913,25 +909,22 @@
       </div>
     </section>
 
-    <!-- Section 5: Our Educational Programs & Cultural Activities -->
-    <section class="py-section-gap px-6 sm:px-10 md:px-16 lg:px-20 xl:px-24 bg-bg-light">
+    <!-- Section 5: Our Programs -->
+    <section id="programs-section" class="py-section-gap px-6 sm:px-10 md:px-16 lg:px-20 xl:px-24 bg-bg-light">
       <div class="max-w-screen-2xl mx-auto">
         <div class="reveal-on-scroll text-center mb-section-gap">
-          <span class="inline-block px-4 py-1.5 rounded-full bg-white text-dark-heading font-label-sm text-xs font-semibold mb-3 border border-gray-200 shadow-sm">
-            Enrichment &amp; Academics
-          </span>
           <h2 class="font-bold font-headline-md text-[30px] md:text-headline-md text-dark-heading mb-stack-sm leading-tight">
-            Our Educational Programs &amp; Cultural Activities
+            Our Programs
           </h2>
           <p class="font-body-md text-sm md:text-body-md text-body-gray max-w-3xl mx-auto leading-relaxed">
-            Learning goes beyond the classroom. We provide opportunities for children to learn Tamil, explore their heritage, develop their talents, and build lasting connections with their community.
+            Students learn Tamil in class and have opportunities to take part in competitions, cultural performances and activities throughout the year.
           </p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           
-          <!-- Program 1: Tamil Language, Culture and History Education (Featured Lead Card: 2 cols on lg) -->
-          <div onclick="openSlideSheet(0)" onkeydown="if(event.key==='Enter'||event.key===' ')openSlideSheet(0)" role="button" tabindex="0" class="reveal-on-scroll delay-75 lg:col-span-2 bg-gradient-to-br from-white via-white to-brand-red/[0.03] rounded-3xl p-7 md:p-8 border border-brand-red/20 shadow-md hover:shadow-2xl hover:-translate-y-1.5 hover:border-brand-red/40 transition-all duration-300 group flex flex-col justify-between cursor-pointer focus:outline-none focus:ring-2 focus:ring-brand-red/50">
+          <!-- Program 1: Tamil Language, Culture and History -->
+          <div class="reveal-on-scroll delay-75 lg:col-span-2 bg-gradient-to-br from-white via-white to-brand-red/[0.03] rounded-3xl p-7 md:p-8 border border-brand-red/20 shadow-md hover:shadow-2xl hover:-translate-y-1.5 hover:border-brand-red/40 transition-all duration-300 group flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-4">
                 <div class="w-12 h-12 rounded-2xl bg-brand-red/10 flex items-center justify-center text-brand-red group-hover:bg-brand-red group-hover:text-white transition-colors shadow-sm">
@@ -939,190 +932,187 @@
                 </div>
                 <span class="px-3 py-1 rounded-full bg-brand-red/10 text-brand-red text-xs font-bold border border-brand-red/20 uppercase tracking-wide">Core Academic Foundation</span>
               </div>
-              <h3 class="font-bold font-headline-sm text-xl md:text-2xl text-dark-heading mb-3 group-hover:text-brand-red transition-colors">Tamil Language, Culture and History Education</h3>
-              <p class="text-body-gray text-sm md:text-base leading-relaxed mb-3">
-                Our structured curriculum supports students from preschool to Grade 8, including beginners. Students develop their Tamil reading, writing, vocabulary, comprehension, and language skills through guided learning and age-appropriate educational materials.
-              </p>
+              <h3 class="font-bold font-headline-sm text-xl md:text-2xl text-dark-heading mb-3 group-hover:text-brand-red transition-colors">Tamil Language, Culture and History</h3>
               <p class="text-body-gray text-sm md:text-base leading-relaxed">
-                Students discover Tamil history, and cultural heritage through engaging lessons, classroom activities, cultural celebrations, and special programs that help them stay connected to their roots.
+                Learn to read, write, speak and understand Tamil while exploring Tamil culture and history.
               </p>
             </div>
             <div class="pt-4 mt-4 border-t border-gray-100 flex flex-wrap items-center justify-between gap-3 text-xs">
               <div class="flex items-center gap-1.5 font-semibold text-brand-red">
                 <span class="material-symbols-outlined text-sm">check_circle</span>
-                <span>Preschool to Grade 8 &bull; Comprehensive Syllabus &bull; Cultural Immersion</span>
+                <span>Preschool to Grade 8 &bull; Comprehensive Syllabus</span>
               </div>
-              <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-brand-red/10 text-brand-red text-xs font-bold border border-brand-red/30 shadow-[0_0_12px_rgba(217,4,41,0.22)] group-hover:shadow-[0_0_20px_rgba(217,4,41,0.5)] group-hover:bg-brand-red group-hover:text-white group-hover:border-brand-red transition-all duration-300 shrink-0"><span>View</span><span class="material-symbols-outlined text-sm group-hover:translate-x-0.5 transition-transform">arrow_forward</span></span>
+              <a href="programs.html#tamil-language" onclick="event.stopPropagation()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-brand-red/10 text-brand-red text-xs font-bold border border-brand-red/30 hover:bg-brand-red hover:text-white hover:border-brand-red transition-all duration-300 shrink-0"><span>Learn More</span><span class="material-symbols-outlined text-sm">arrow_forward</span></a>
             </div>
           </div>
 
           <!-- Program 2: Speech, Spelling and Art Competitions -->
-          <div onclick="openSlideSheet(1)" onkeydown="if(event.key==='Enter'||event.key===' ')openSlideSheet(1)" role="button" tabindex="0" class="reveal-on-scroll delay-150 bg-white rounded-3xl p-7 border border-gray-200 shadow-sm hover:shadow-xl hover:-translate-y-1.5 hover:border-brand-red/30 transition-all duration-300 group flex flex-col justify-between cursor-pointer focus:outline-none focus:ring-2 focus:ring-brand-red/50">
+          <div class="reveal-on-scroll delay-150 bg-white rounded-3xl p-7 border border-gray-200 shadow-sm hover:shadow-xl hover:-translate-y-1.5 hover:border-brand-red/30 transition-all duration-300 group flex flex-col justify-between">
             <div>
               <div class="w-12 h-12 rounded-2xl bg-brand-red/10 flex items-center justify-center mb-5 text-brand-red group-hover:bg-brand-red group-hover:text-white transition-colors shadow-sm">
                 <span class="material-symbols-outlined text-2xl">emoji_events</span>
               </div>
               <h3 class="font-bold font-headline-sm text-lg text-dark-heading mb-2.5 group-hover:text-brand-red transition-colors">Speech, Spelling and Art Competitions</h3>
               <p class="text-body-gray text-sm leading-relaxed">
-                We encourage students to discover their talents and build confidence through spelling, speech, and art competitions.
+                Students develop confidence and creativity through our annual speech, spelling and art competitions.
               </p>
             </div>
             <div class="pt-4 mt-4 border-t border-gray-100 flex items-center justify-between text-xs">
               <span class="font-medium text-body-gray">Talent Discovery &bull; Stage Confidence</span>
-              <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-brand-red/10 text-brand-red text-xs font-bold border border-brand-red/30 shadow-[0_0_12px_rgba(217,4,41,0.22)] group-hover:shadow-[0_0_20px_rgba(217,4,41,0.5)] group-hover:bg-brand-red group-hover:text-white group-hover:border-brand-red transition-all duration-300 shrink-0"><span>View</span><span class="material-symbols-outlined text-sm group-hover:translate-x-0.5 transition-transform">arrow_forward</span></span>
+              <a href="programs.html#competitions" onclick="event.stopPropagation()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-brand-red/10 text-brand-red text-xs font-bold border border-brand-red/30 hover:bg-brand-red hover:text-white hover:border-brand-red transition-all duration-300 shrink-0"><span>Learn More</span><span class="material-symbols-outlined text-sm">arrow_forward</span></a>
             </div>
           </div>
 
           <!-- Program 3: International Examinations -->
-          <div onclick="openSlideSheet(2)" onkeydown="if(event.key==='Enter'||event.key===' ')openSlideSheet(2)" role="button" tabindex="0" class="reveal-on-scroll delay-75 bg-white rounded-3xl p-7 border border-gray-200 shadow-sm hover:shadow-xl hover:-translate-y-1.5 hover:border-brand-red/30 transition-all duration-300 group flex flex-col justify-between cursor-pointer focus:outline-none focus:ring-2 focus:ring-brand-red/50">
+          <div class="reveal-on-scroll delay-75 bg-white rounded-3xl p-7 border border-gray-200 shadow-sm hover:shadow-xl hover:-translate-y-1.5 hover:border-brand-red/30 transition-all duration-300 group flex flex-col justify-between">
             <div>
               <div class="w-12 h-12 rounded-2xl bg-brand-red/10 flex items-center justify-center mb-5 text-brand-red group-hover:bg-brand-red group-hover:text-white transition-colors shadow-sm">
                 <span class="material-symbols-outlined text-2xl">verified</span>
               </div>
               <h3 class="font-bold font-headline-sm text-lg text-dark-heading mb-2.5 group-hover:text-brand-red transition-colors">International Examinations</h3>
               <p class="text-body-gray text-sm leading-relaxed">
-                Through the International Curriculum for Educational Development of Tamils (ICEDT), Arivakam provides a standardized Tamil education curriculum followed across 14+ countries. Students participate in internationally coordinated final examinations and comprehensive assessments in speaking, listening, reading and writing, allowing them to demonstrate their knowledge, strengthen their language skills and track their academic progress.
+                Arivakam provides a standardized Tamil education curriculum followed across 14+ countries through the International Curriculum for Educational Development of Tamils (ICEDT).
               </p>
             </div>
             <div class="pt-4 mt-4 border-t border-gray-100 flex items-center justify-between text-xs">
               <span class="font-medium text-body-gray">Progress Evaluation &bull; Skill Mastery</span>
-              <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-brand-red/10 text-brand-red text-xs font-bold border border-brand-red/30 shadow-[0_0_12px_rgba(217,4,41,0.22)] group-hover:shadow-[0_0_20px_rgba(217,4,41,0.5)] group-hover:bg-brand-red group-hover:text-white group-hover:border-brand-red transition-all duration-300 shrink-0"><span>View</span><span class="material-symbols-outlined text-sm group-hover:translate-x-0.5 transition-transform">arrow_forward</span></span>
+              <a href="programs.html#icedt" onclick="event.stopPropagation()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-brand-red/10 text-brand-red text-xs font-bold border border-brand-red/30 hover:bg-brand-red hover:text-white hover:border-brand-red transition-all duration-300 shrink-0"><span>Learn More</span><span class="material-symbols-outlined text-sm">arrow_forward</span></a>
             </div>
           </div>
 
           <!-- Program 4: Vaakai -->
-          <div onclick="openSlideSheet(3)" onkeydown="if(event.key==='Enter'||event.key===' ')openSlideSheet(3)" role="button" tabindex="0" class="reveal-on-scroll delay-150 bg-white rounded-3xl p-7 border border-gray-200 shadow-sm hover:shadow-xl hover:-translate-y-1.5 hover:border-brand-red/30 transition-all duration-300 group flex flex-col justify-between cursor-pointer focus:outline-none focus:ring-2 focus:ring-brand-red/50">
+          <div class="reveal-on-scroll delay-150 bg-white rounded-3xl p-7 border border-gray-200 shadow-sm hover:shadow-xl hover:-translate-y-1.5 hover:border-brand-red/30 transition-all duration-300 group flex flex-col justify-between">
             <div>
               <div class="w-12 h-12 rounded-2xl bg-brand-red/10 flex items-center justify-center mb-5 text-brand-red group-hover:bg-brand-red group-hover:text-white transition-colors shadow-sm">
                 <span class="material-symbols-outlined text-2xl">theater_comedy</span>
               </div>
               <h3 class="font-bold font-headline-sm text-lg text-dark-heading mb-2.5 group-hover:text-brand-red transition-colors">Vaakai</h3>
               <p class="text-body-gray text-sm leading-relaxed">
-                Through Vaakai, our cultural showcase featuring stage performances, students participate in curriculum-related activities that allow them to showcase their talents, express themselves, and celebrate Tamil language and culture. These performances also provide opportunities for students to build confidence and share their skills with fellow students, teachers, and families.
+                Our annual cultural program, வாகை (Vaakai), brings classroom learning to life on stage.
               </p>
             </div>
             <div class="pt-4 mt-4 border-t border-gray-100 flex items-center justify-between text-xs">
-              <span class="font-medium text-body-gray">Annual Cultural Showcase &bull; Stage Performance</span>
-              <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-brand-red/10 text-brand-red text-xs font-bold border border-brand-red/30 shadow-[0_0_12px_rgba(217,4,41,0.22)] group-hover:shadow-[0_0_20px_rgba(217,4,41,0.5)] group-hover:bg-brand-red group-hover:text-white group-hover:border-brand-red transition-all duration-300 shrink-0"><span>View</span><span class="material-symbols-outlined text-sm group-hover:translate-x-0.5 transition-transform">arrow_forward</span></span>
+              <span class="font-medium text-body-gray">Annual Cultural Showcase</span>
+              <a href="programs.html#vaakai" onclick="event.stopPropagation()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-brand-red/10 text-brand-red text-xs font-bold border border-brand-red/30 hover:bg-brand-red hover:text-white hover:border-brand-red transition-all duration-300 shrink-0"><span>Learn More</span><span class="material-symbols-outlined text-sm">arrow_forward</span></a>
             </div>
           </div>
 
           <!-- Program 5: Student Exhibitions -->
-          <div onclick="openSlideSheet(4)" onkeydown="if(event.key==='Enter'||event.key===' ')openSlideSheet(4)" role="button" tabindex="0" class="reveal-on-scroll delay-225 bg-white rounded-3xl p-7 border border-gray-200 shadow-sm hover:shadow-xl hover:-translate-y-1.5 hover:border-brand-red/30 transition-all duration-300 group flex flex-col justify-between cursor-pointer focus:outline-none focus:ring-2 focus:ring-brand-red/50">
+          <div class="reveal-on-scroll delay-225 bg-white rounded-3xl p-7 border border-gray-200 shadow-sm hover:shadow-xl hover:-translate-y-1.5 hover:border-brand-red/30 transition-all duration-300 group flex flex-col justify-between">
             <div>
               <div class="w-12 h-12 rounded-2xl bg-brand-red/10 flex items-center justify-center mb-5 text-brand-red group-hover:bg-brand-red group-hover:text-white transition-colors shadow-sm">
                 <span class="material-symbols-outlined text-2xl">co_present</span>
               </div>
               <h3 class="font-bold font-headline-sm text-lg text-dark-heading mb-2.5 group-hover:text-brand-red transition-colors">Student Exhibitions</h3>
               <p class="text-body-gray text-sm leading-relaxed">
-                Students in Grade 5 and above have the opportunity to showcase their major projects through engaging student exhibitions. These presentations allow students to demonstrate their knowledge, creativity, research, and communication skills while proudly sharing their work with teachers, fellow students, families and the community.
+                Students in Grade 5 and above present their projects and share what they have learned.
               </p>
             </div>
             <div class="pt-4 mt-4 border-t border-gray-100 flex items-center justify-between text-xs">
-              <span class="font-medium text-body-gray">Grade 5+ &bull; Creative Research &amp; Projects</span>
-              <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-brand-red/10 text-brand-red text-xs font-bold border border-brand-red/30 shadow-[0_0_12px_rgba(217,4,41,0.22)] group-hover:shadow-[0_0_20px_rgba(217,4,41,0.5)] group-hover:bg-brand-red group-hover:text-white group-hover:border-brand-red transition-all duration-300 shrink-0"><span>View</span><span class="material-symbols-outlined text-sm group-hover:translate-x-0.5 transition-transform">arrow_forward</span></span>
+              <span class="font-medium text-body-gray">Grade 5+ &bull; Creative Research</span>
+              <a href="programs.html#exhibitions" onclick="event.stopPropagation()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-brand-red/10 text-brand-red text-xs font-bold border border-brand-red/30 hover:bg-brand-red hover:text-white hover:border-brand-red transition-all duration-300 shrink-0"><span>Learn More</span><span class="material-symbols-outlined text-sm">arrow_forward</span></a>
             </div>
           </div>
 
           <!-- Program 6: Inter-House Sports Meet -->
-          <div onclick="openSlideSheet(5)" onkeydown="if(event.key==='Enter'||event.key===' ')openSlideSheet(5)" role="button" tabindex="0" class="reveal-on-scroll delay-75 bg-white rounded-3xl p-7 border border-gray-200 shadow-sm hover:shadow-xl hover:-translate-y-1.5 hover:border-brand-red/30 transition-all duration-300 group flex flex-col justify-between cursor-pointer focus:outline-none focus:ring-2 focus:ring-brand-red/50">
+          <div class="reveal-on-scroll delay-75 bg-white rounded-3xl p-7 border border-gray-200 shadow-sm hover:shadow-xl hover:-translate-y-1.5 hover:border-brand-red/30 transition-all duration-300 group flex flex-col justify-between">
             <div>
               <div class="w-12 h-12 rounded-2xl bg-brand-red/10 flex items-center justify-center mb-5 text-brand-red group-hover:bg-brand-red group-hover:text-white transition-colors shadow-sm">
                 <span class="material-symbols-outlined text-2xl">sports_score</span>
               </div>
               <h3 class="font-bold font-headline-sm text-lg text-dark-heading mb-2.5 group-hover:text-brand-red transition-colors">Inter-House Sports Meet</h3>
               <p class="text-body-gray text-sm leading-relaxed">
-                Our annual Inter-House Sports Meet brings students together through teamwork, and school spirit. Students represent their respective houses in different colours, participating in exciting track and field sports that encourage sportsmanship, friendship, teamwork, and a strong sense of belonging.
+                Students represent their houses in track and field events, encouraging teamwork, friendship and sportsmanship.
               </p>
             </div>
             <div class="pt-4 mt-4 border-t border-gray-100 flex items-center justify-between text-xs">
-              <span class="font-medium text-body-gray">Athletics &bull; Teamwork &bull; House Colours</span>
-              <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-brand-red/10 text-brand-red text-xs font-bold border border-brand-red/30 shadow-[0_0_12px_rgba(217,4,41,0.22)] group-hover:shadow-[0_0_20px_rgba(217,4,41,0.5)] group-hover:bg-brand-red group-hover:text-white group-hover:border-brand-red transition-all duration-300 shrink-0"><span>View</span><span class="material-symbols-outlined text-sm group-hover:translate-x-0.5 transition-transform">arrow_forward</span></span>
+              <span class="font-medium text-body-gray">Athletics &bull; Teamwork</span>
+              <a href="programs.html#sports-meet" onclick="event.stopPropagation()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-brand-red/10 text-brand-red text-xs font-bold border border-brand-red/30 hover:bg-brand-red hover:text-white hover:border-brand-red transition-all duration-300 shrink-0"><span>Learn More</span><span class="material-symbols-outlined text-sm">arrow_forward</span></a>
             </div>
           </div>
 
           <!-- Program 7: Cultural Summer Classes -->
-          <div onclick="openSlideSheet(6)" onkeydown="if(event.key==='Enter'||event.key===' ')openSlideSheet(6)" role="button" tabindex="0" class="reveal-on-scroll delay-150 bg-white rounded-3xl p-7 border border-gray-200 shadow-sm hover:shadow-xl hover:-translate-y-1.5 hover:border-brand-red/30 transition-all duration-300 group flex flex-col justify-between cursor-pointer focus:outline-none focus:ring-2 focus:ring-brand-red/50">
+          <div class="reveal-on-scroll delay-150 bg-white rounded-3xl p-7 border border-gray-200 shadow-sm hover:shadow-xl hover:-translate-y-1.5 hover:border-brand-red/30 transition-all duration-300 group flex flex-col justify-between">
             <div>
               <div class="w-12 h-12 rounded-2xl bg-brand-red/10 flex items-center justify-center mb-5 text-brand-red group-hover:bg-brand-red group-hover:text-white transition-colors shadow-sm">
                 <span class="material-symbols-outlined text-2xl">wb_sunny</span>
               </div>
               <h3 class="font-bold font-headline-sm text-lg text-dark-heading mb-2.5 group-hover:text-brand-red transition-colors">Cultural Summer Classes</h3>
               <p class="text-body-gray text-sm leading-relaxed">
-                Our Cultural Summer Classes offer a full-day immersive experience where students learn, interact, and participate in activities entirely in Tamil. Through engaging cultural activities, arts, and group experiences, students develop their creativity, build friendships, and strengthen their connection to Tamil language and heritage. Students receive certificates upon completion of the summer program.
+                Children learn, play and interact in Tamil through a full-day summer program.
               </p>
             </div>
             <div class="pt-4 mt-4 border-t border-gray-100 flex items-center justify-between text-xs">
-              <span class="font-medium text-body-gray">Full-Day Immersion &bull; Completion Certificate</span>
-              <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-brand-red/10 text-brand-red text-xs font-bold border border-brand-red/30 shadow-[0_0_12px_rgba(217,4,41,0.22)] group-hover:shadow-[0_0_20px_rgba(217,4,41,0.5)] group-hover:bg-brand-red group-hover:text-white group-hover:border-brand-red transition-all duration-300 shrink-0"><span>View</span><span class="material-symbols-outlined text-sm group-hover:translate-x-0.5 transition-transform">arrow_forward</span></span>
+              <span class="font-medium text-body-gray">Full-Day Immersion</span>
+              <a href="programs.html#summer-classes" onclick="event.stopPropagation()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-brand-red/10 text-brand-red text-xs font-bold border border-brand-red/30 hover:bg-brand-red hover:text-white hover:border-brand-red transition-all duration-300 shrink-0"><span>Learn More</span><span class="material-symbols-outlined text-sm">arrow_forward</span></a>
             </div>
           </div>
 
           <!-- Program 8: Cultural Celebrations & Community Events -->
-          <div onclick="openSlideSheet(7)" onkeydown="if(event.key==='Enter'||event.key===' ')openSlideSheet(7)" role="button" tabindex="0" class="reveal-on-scroll delay-225 bg-white rounded-3xl p-7 border border-gray-200 shadow-sm hover:shadow-xl hover:-translate-y-1.5 hover:border-brand-red/30 transition-all duration-300 group flex flex-col justify-between cursor-pointer focus:outline-none focus:ring-2 focus:ring-brand-red/50">
+          <div class="reveal-on-scroll delay-225 bg-white rounded-3xl p-7 border border-gray-200 shadow-sm hover:shadow-xl hover:-translate-y-1.5 hover:border-brand-red/30 transition-all duration-300 group flex flex-col justify-between">
             <div>
               <div class="w-12 h-12 rounded-2xl bg-brand-red/10 flex items-center justify-center mb-5 text-brand-red group-hover:bg-brand-red group-hover:text-white transition-colors shadow-sm">
                 <span class="material-symbols-outlined text-2xl">festival</span>
               </div>
               <h3 class="font-bold font-headline-sm text-lg text-dark-heading mb-2.5 group-hover:text-brand-red transition-colors">Cultural Celebrations &amp; Community Events</h3>
               <p class="text-body-gray text-sm leading-relaxed">
-                Students, families, and the wider community come together to celebrate occasions such as Pongal, Tamil Heritage Month ceremonies, and other cultural events throughout the year. These celebrations bring our community closer, promote cultural awareness, and help preserve Tamil traditions and heritage for future generations.
+                Students and families celebrate Pongal, Tamil Heritage Month and other cultural occasions together.
               </p>
             </div>
             <div class="pt-4 mt-4 border-t border-gray-100 flex items-center justify-between text-xs">
-              <span class="font-medium text-body-gray">Pongal &bull; Tamil Heritage Month &bull; Community Bond</span>
-              <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-brand-red/10 text-brand-red text-xs font-bold border border-brand-red/30 shadow-[0_0_12px_rgba(217,4,41,0.22)] group-hover:shadow-[0_0_20px_rgba(217,4,41,0.5)] group-hover:bg-brand-red group-hover:text-white group-hover:border-brand-red transition-all duration-300 shrink-0"><span>View</span><span class="material-symbols-outlined text-sm group-hover:translate-x-0.5 transition-transform">arrow_forward</span></span>
+              <span class="font-medium text-body-gray">Pongal &bull; Tamil Heritage Month</span>
+              <a href="programs.html#cultural-celebrations" onclick="event.stopPropagation()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-brand-red/10 text-brand-red text-xs font-bold border border-brand-red/30 hover:bg-brand-red hover:text-white hover:border-brand-red transition-all duration-300 shrink-0"><span>Learn More</span><span class="material-symbols-outlined text-sm">arrow_forward</span></a>
             </div>
           </div>
 
           <!-- Program 9: Prize-Giving & Graduation Ceremonies -->
-          <div onclick="openSlideSheet(8)" onkeydown="if(event.key==='Enter'||event.key===' ')openSlideSheet(8)" role="button" tabindex="0" class="reveal-on-scroll delay-75 bg-white rounded-3xl p-7 border border-gray-200 shadow-sm hover:shadow-xl hover:-translate-y-1.5 hover:border-brand-red/30 transition-all duration-300 group flex flex-col justify-between cursor-pointer focus:outline-none focus:ring-2 focus:ring-brand-red/50">
+          <div class="reveal-on-scroll delay-75 bg-white rounded-3xl p-7 border border-gray-200 shadow-sm hover:shadow-xl hover:-translate-y-1.5 hover:border-brand-red/30 transition-all duration-300 group flex flex-col justify-between">
             <div>
               <div class="w-12 h-12 rounded-2xl bg-brand-red/10 flex items-center justify-center mb-5 text-brand-red group-hover:bg-brand-red group-hover:text-white transition-colors shadow-sm">
                 <span class="material-symbols-outlined text-2xl">school</span>
               </div>
               <h3 class="font-bold font-headline-sm text-lg text-dark-heading mb-2.5 group-hover:text-brand-red transition-colors">Prize-Giving &amp; Graduation Ceremonies</h3>
               <p class="text-body-gray text-sm leading-relaxed">
-                We celebrate our students’ dedication, achievements, and progress through annual prize-giving ceremonies and graduation celebrations, recognizing milestones such as Grade 3, Grade 6, and Grade 8 graduations. Grade 8 graduation is a special highlight, held during Tamil Heritage Month before an audience of over 1,000 people, where students are honoured for their accomplishments.
+                We celebrate students&#39; academic achievements and important milestones in their Tamil education.
               </p>
             </div>
             <div class="pt-4 mt-4 border-t border-gray-100 flex items-center justify-between text-xs">
-              <span class="font-medium text-body-gray">Milestone Recognition &bull; 1,000+ Audience Ceremony</span>
-              <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-brand-red/10 text-brand-red text-xs font-bold border border-brand-red/30 shadow-[0_0_12px_rgba(217,4,41,0.22)] group-hover:shadow-[0_0_20px_rgba(217,4,41,0.5)] group-hover:bg-brand-red group-hover:text-white group-hover:border-brand-red transition-all duration-300 shrink-0"><span>View</span><span class="material-symbols-outlined text-sm group-hover:translate-x-0.5 transition-transform">arrow_forward</span></span>
+              <span class="font-medium text-body-gray">Milestone Recognition</span>
+              <a href="programs.html#graduation" onclick="event.stopPropagation()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-brand-red/10 text-brand-red text-xs font-bold border border-brand-red/30 hover:bg-brand-red hover:text-white hover:border-brand-red transition-all duration-300 shrink-0"><span>Learn More</span><span class="material-symbols-outlined text-sm">arrow_forward</span></a>
             </div>
           </div>
 
           <!-- Program 10: Teacher Development & Educational Seminars -->
-          <div onclick="openSlideSheet(9)" onkeydown="if(event.key==='Enter'||event.key===' ')openSlideSheet(9)" role="button" tabindex="0" class="reveal-on-scroll delay-150 bg-white rounded-3xl p-7 border border-gray-200 shadow-sm hover:shadow-xl hover:-translate-y-1.5 hover:border-brand-red/30 transition-all duration-300 group flex flex-col justify-between cursor-pointer focus:outline-none focus:ring-2 focus:ring-brand-red/50">
+          <div class="reveal-on-scroll delay-150 bg-white rounded-3xl p-7 border border-gray-200 shadow-sm hover:shadow-xl hover:-translate-y-1.5 hover:border-brand-red/30 transition-all duration-300 group flex flex-col justify-between">
             <div>
               <div class="w-12 h-12 rounded-2xl bg-brand-red/10 flex items-center justify-center mb-5 text-brand-red group-hover:bg-brand-red group-hover:text-white transition-colors shadow-sm">
                 <span class="material-symbols-outlined text-2xl">psychology</span>
               </div>
               <h3 class="font-bold font-headline-sm text-lg text-dark-heading mb-2.5 group-hover:text-brand-red transition-colors">Teacher Development &amp; Educational Seminars</h3>
               <p class="text-body-gray text-sm leading-relaxed">
-                We bring our teachers together through annual Teachers’ Seminars, regular workshops, online training sessions, and knowledge-sharing opportunities. These initiatives support continuous professional development, strengthen teaching practices, and provide educators with the resources and guidance they need to deliver quality Tamil education and support students throughout their learning journey.
+                We bring our teachers together through annual Teachers&#39; Seminars, regular workshops, and training sessions to strengthen teaching practices.
               </p>
             </div>
             <div class="pt-4 mt-4 border-t border-gray-100 flex items-center justify-between text-xs">
-              <span class="font-medium text-body-gray">Annual Seminars &bull; Pedagogical Excellence</span>
-              <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-brand-red/10 text-brand-red text-xs font-bold border border-brand-red/30 shadow-[0_0_12px_rgba(217,4,41,0.22)] group-hover:shadow-[0_0_20px_rgba(217,4,41,0.5)] group-hover:bg-brand-red group-hover:text-white group-hover:border-brand-red transition-all duration-300 shrink-0"><span>View</span><span class="material-symbols-outlined text-sm group-hover:translate-x-0.5 transition-transform">arrow_forward</span></span>
+              <span class="font-medium text-body-gray">Annual Seminars &amp; Training</span>
+              <a href="programs.html#teacher-development" onclick="event.stopPropagation()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-brand-red/10 text-brand-red text-xs font-bold border border-brand-red/30 hover:bg-brand-red hover:text-white hover:border-brand-red transition-all duration-300 shrink-0"><span>Learn More</span><span class="material-symbols-outlined text-sm">arrow_forward</span></a>
             </div>
           </div>
 
           <!-- Program 11: A Global Tamil Learning Community -->
-          <div onclick="openSlideSheet(10)" onkeydown="if(event.key==='Enter'||event.key===' ')openSlideSheet(10)" role="button" tabindex="0" class="reveal-on-scroll delay-225 bg-white rounded-3xl p-7 border border-gray-200 shadow-sm hover:shadow-xl hover:-translate-y-1.5 hover:border-brand-red/30 transition-all duration-300 group flex flex-col justify-between cursor-pointer focus:outline-none focus:ring-2 focus:ring-brand-red/50">
+          <div class="reveal-on-scroll delay-225 bg-white rounded-3xl p-7 border border-gray-200 shadow-sm hover:shadow-xl hover:-translate-y-1.5 hover:border-brand-red/30 transition-all duration-300 group flex flex-col justify-between">
             <div>
               <div class="w-12 h-12 rounded-2xl bg-brand-red/10 flex items-center justify-center mb-5 text-brand-red group-hover:bg-brand-red group-hover:text-white transition-colors shadow-sm">
                 <span class="material-symbols-outlined text-2xl">public</span>
               </div>
               <h3 class="font-bold font-headline-sm text-lg text-dark-heading mb-2.5 group-hover:text-brand-red transition-colors">A Global Tamil Learning Community</h3>
               <p class="text-body-gray text-sm leading-relaxed">
-                Through our educational network spanning North America and our connections with Tamil communities worldwide, we bring students together across borders to learn, connect, and celebrate their shared heritage. Our global learning community fosters cultural exchange, lasting friendships, and a deeper appreciation of Tamil language, culture, and traditions, helping preserve our heritage for generations to come.
+                Arivakam is part of an international Tamil educational network connected through a shared curriculum across 14+ countries.
               </p>
             </div>
             <div class="pt-4 mt-4 border-t border-gray-100 flex items-center justify-between text-xs">
-              <span class="font-medium text-body-gray">Worldwide Network &bull; Cultural Exchange</span>
-              <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-brand-red/10 text-brand-red text-xs font-bold border border-brand-red/30 shadow-[0_0_12px_rgba(217,4,41,0.22)] group-hover:shadow-[0_0_20px_rgba(217,4,41,0.5)] group-hover:bg-brand-red group-hover:text-white group-hover:border-brand-red transition-all duration-300 shrink-0"><span>View</span><span class="material-symbols-outlined text-sm group-hover:translate-x-0.5 transition-transform">arrow_forward</span></span>
+              <span class="font-medium text-body-gray">65,000+ Students &bull; 14+ Countries</span>
+              <a href="programs.html#global-community" onclick="event.stopPropagation()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-brand-red/10 text-brand-red text-xs font-bold border border-brand-red/30 hover:bg-brand-red hover:text-white hover:border-brand-red transition-all duration-300 shrink-0"><span>Learn More</span><span class="material-symbols-outlined text-sm">arrow_forward</span></a>
             </div>
           </div>
 
@@ -1131,44 +1121,59 @@
       </div>
     </section>
 
-    <!-- Section 6: Reorganized Regional Academy Locator (8 Official Regions & Nearest Intersection Matcher) -->
+    <!-- Section 6: Find a Tamil School Near You (City-Level Map & Inquiry Form) -->
     <section id="locations-section" class="py-section-gap px-6 sm:px-10 md:px-16 lg:px-20 xl:px-24 bg-white font-sans">
       <div class="max-w-screen-2xl mx-auto">
         
         <!-- Section Header -->
         <div class="reveal-on-scroll text-center max-w-3xl mx-auto mb-12">
-          <span class="inline-block px-4 py-1.5 rounded-full bg-brand-red/10 text-brand-red font-label-sm text-xs font-semibold mb-3 border border-brand-red/20 shadow-sm">
-            39 Verified North American Centers
-          </span>
+          <div class="inline-flex flex-wrap items-center justify-center gap-2 mb-3">
+            <span class="px-4 py-1.5 rounded-full bg-brand-red/10 text-brand-red font-label-sm text-xs font-semibold border border-brand-red/20 shadow-sm">
+              200+ Schools Across North America
+            </span>
+            <span class="px-4 py-1.5 rounded-full bg-bg-light text-dark-heading font-label-sm text-xs font-semibold border border-gray-200 shadow-sm">
+              39+ Cities &amp; Regions Served
+            </span>
+          </div>
           <h2 class="font-serif font-headline-sm text-[30px] md:text-headline-md text-dark-heading mb-3 leading-tight">
-            Find an Academy Near You
+            Find a Tamil School Near You
           </h2>
           <p class="font-sans text-xs md:text-sm text-body-gray leading-relaxed max-w-2xl mx-auto">
-            Explore our accredited teaching centers across North America, offering accessible in-person and online Tamil education.
+            Tell us where you live, and we can help you find a suitable class.
           </p>
         </div>
 
         <div class="reveal-scale bg-white rounded-3xl shadow-xl border border-gray-200 overflow-hidden flex flex-col lg:flex-row">
           
-          <!-- Left Panel: Nearest Major Intersection Form & Coordinator Dispatch (Width: lg:w-5/12) -->
+          <!-- Left Panel: Location Inquiry Form (Width: lg:w-5/12) -->
           <div class="p-6 md:p-8 lg:p-10 lg:w-5/12 flex flex-col justify-between bg-bg-light border-r border-gray-200">
             <div>
-              <div class="flex items-center gap-2 mb-2">
-                <span class="w-8 h-8 rounded-xl bg-brand-red/10 text-brand-red flex items-center justify-center">
-                  <span class="material-symbols-outlined text-lg">near_me</span>
-                </span>
-                <h3 class="font-bold text-base md:text-lg text-dark-heading font-serif">Find Nearest Location</h3>
-              </div>
+              <h3 class="font-bold text-base md:text-lg text-dark-heading font-serif mb-2">Location Inquiry</h3>
               <p class="text-xs text-body-gray mb-5 leading-relaxed">
-                Provide your city and nearest intersection. Our administration team will match your address to the closest neighborhood center.
+                Complete the form below or select a city on the map, and our team will help match your child to a nearby class.
               </p>
 
-              <!-- Parent Intersection Form -->
+              <!-- Location Inquiry Form -->
               <form id="intersection-locator-form" onsubmit="handleIntersectionSubmit(event)" class="space-y-4">
                 
-                <!-- City / Region Dropdown (8 PDF Regional Groupings) -->
+                <!-- Parent or Guardian Name -->
                 <div>
-                  <label for="locator-city-select" class="block text-xs font-bold text-dark-heading uppercase tracking-wider mb-1">Select City / Region *</label>
+                  <label for="locator-parent-name" class="block text-xs font-bold text-dark-heading uppercase tracking-wider mb-1">Parent or Guardian Name *</label>
+                  <input type="text" id="locator-parent-name" required placeholder="Full Name" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-gray-300 text-xs text-dark-heading focus:border-brand-red focus:outline-none focus:ring-1 focus:ring-brand-red transition-all input-focus-glow">
+                </div>
+
+                <!-- Nearest Major Intersection -->
+                <div>
+                  <label for="locator-intersection-input" class="block text-xs font-bold text-dark-heading uppercase tracking-wider mb-1">Nearest Major Intersection *</label>
+                  <div class="relative">
+                    <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-sub-gray text-base">alt_route</span>
+                    <input type="text" id="locator-intersection-input" required placeholder="e.g. Markham Rd &amp; Sheppard Ave" class="w-full pl-9 pr-3.5 py-2.5 rounded-xl bg-white border border-gray-300 text-xs text-dark-heading focus:border-brand-red focus:outline-none focus:ring-1 focus:ring-brand-red transition-all input-focus-glow">
+                  </div>
+                </div>
+
+                <!-- City or Region Search/Select -->
+                <div>
+                  <label for="locator-city-select" class="block text-xs font-bold text-dark-heading uppercase tracking-wider mb-1">City or Region *</label>
                   <select id="locator-city-select" required class="w-full py-2.5 px-3.5 rounded-xl bg-white border border-gray-300 text-dark-heading font-sans text-xs font-semibold focus:border-brand-red focus:outline-none focus:ring-1 focus:ring-brand-red transition-all cursor-pointer input-focus-glow" onchange="syncRegionFromDropdown(this.value)">
                     <option value="">-- Choose Your City or Region --</option>
                     
@@ -1248,31 +1253,15 @@
                   </select>
                 </div>
 
-                <!-- Nearest Major Intersection Input -->
+                <!-- Phone -->
                 <div>
-                  <label for="locator-intersection-input" class="block text-xs font-bold text-dark-heading uppercase tracking-wider mb-1">Nearest Major Intersection *</label>
-                  <div class="relative">
-                    <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-sub-gray text-base">alt_route</span>
-                    <input type="text" id="locator-intersection-input" required placeholder="e.g. Markham Rd &amp; Sheppard Ave or Brimley &amp; Finch" class="w-full pl-9 pr-3.5 py-2.5 rounded-xl bg-white border border-gray-300 text-xs text-dark-heading focus:border-brand-red focus:outline-none focus:ring-1 focus:ring-brand-red transition-all input-focus-glow">
-                  </div>
-                  <span class="text-[10px] text-body-gray mt-1 block">Allows us to assign your child to the nearest neighborhood classroom.</span>
-                </div>
-
-                <!-- Parent Name -->
-                <div>
-                  <label for="locator-parent-name" class="block text-xs font-bold text-dark-heading uppercase tracking-wider mb-1">Parent / Guardian Name *</label>
-                  <input type="text" id="locator-parent-name" required placeholder="Full Name" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-gray-300 text-xs text-dark-heading focus:border-brand-red focus:outline-none focus:ring-1 focus:ring-brand-red transition-all input-focus-glow">
-                </div>
-
-                <!-- Phone / Email -->
-                <div>
-                  <label for="locator-contact" class="block text-xs font-bold text-dark-heading uppercase tracking-wider mb-1">Phone Number or Email *</label>
-                  <input type="text" id="locator-contact" required placeholder="(416) 000-0000 or email@domain.com" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-gray-300 text-xs text-dark-heading focus:border-brand-red focus:outline-none focus:ring-1 focus:ring-brand-red transition-all input-focus-glow">
+                  <label for="locator-contact" class="block text-xs font-bold text-dark-heading uppercase tracking-wider mb-1">Phone *</label>
+                  <input type="tel" id="locator-contact" required placeholder="(416) 000-0000" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-gray-300 text-xs text-dark-heading focus:border-brand-red focus:outline-none focus:ring-1 focus:ring-brand-red transition-all input-focus-glow">
                 </div>
 
                 <!-- Submit Button -->
                 <button type="submit" class="w-full bg-btn-red hover:bg-btn-red-dark text-white font-bold py-3.5 px-4 rounded-xl text-xs sm:text-sm shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer hover:scale-[1.01] active:scale-[0.99] btn-shimmer-sweep mt-2">
-                  <span>Find My Nearest Center &amp; Schedule</span>
+                  <span>Submit</span>
                   <span class="material-symbols-outlined text-base">arrow_forward</span>
                 </button>
               </form>
@@ -1282,8 +1271,8 @@
                 <div class="flex items-start gap-2.5">
                   <span class="material-symbols-outlined text-emerald-600 text-xl shrink-0">check_circle</span>
                   <div class="text-xs leading-relaxed">
-                    <strong class="font-bold block mb-0.5">Details Submitted Successfully!</strong>
-                    Our admissions coordinator is reviewing your nearest intersection and will contact you within 24 hours with your closest neighborhood classroom address, teacher assignment, and schedule.
+                    <strong class="font-bold block mb-0.5">Submitted Successfully!</strong>
+                    Thank you for your inquiry. Our administration team will contact you with suitable class details shortly.
                   </div>
                 </div>
               </div>
@@ -1297,17 +1286,17 @@
             </div>
           </div>
 
-          <!-- Right Panel: Full-Bleed Expansive Interactive Regional Map Display (Width: lg:w-7/12) -->
+          <!-- Right Panel: Full-Bleed Expansive Interactive City Map Display (Width: lg:w-7/12) -->
           <div class="lg:w-7/12 relative min-h-[480px] lg:min-h-[580px] bg-gray-100 flex flex-col overflow-hidden">
-            <!-- Floating Frosted Glass Location Badge -->
+            <!-- Floating Frosted Glass City Badge -->
             <div class="absolute top-4 left-4 right-4 z-[1000] bg-brand-navy/90 backdrop-blur-md px-4 py-3 rounded-2xl border border-white/20 text-white flex items-center shadow-xl text-xs pointer-events-auto">
               <div class="flex items-center gap-2.5 min-w-0">
                 <span class="w-8 h-8 rounded-xl bg-brand-red/20 text-brand-red border border-brand-red/30 flex items-center justify-center shrink-0">
                   <span class="material-symbols-outlined text-base">location_on</span>
                 </span>
                 <div class="min-w-0">
-                  <div id="selected-branch-badge-name" class="font-bold text-xs sm:text-sm text-white truncate">Scarborough Teaching Centers</div>
-                  <div id="selected-branch-badge-sub" class="text-[10px] sm:text-[11px] text-gray-300 truncate">705 Progress Avenue, Unit 105, Scarborough ON</div>
+                  <div id="selected-branch-badge-name" class="font-bold text-xs sm:text-sm text-white truncate">Scarborough, ON</div>
+                  <div id="selected-branch-badge-sub" class="text-[10px] sm:text-[11px] text-gray-300 truncate">Arivakam classes available in this city</div>
                 </div>
               </div>
             </div>
@@ -1337,14 +1326,11 @@
     <section class="py-section-gap px-6 sm:px-10 md:px-16 lg:px-20 xl:px-24 bg-bg-light relative overflow-hidden font-sans">
       <div class="max-w-screen-2xl mx-auto relative z-10">
         <div class="reveal-on-scroll text-center mb-section-gap">
-          <span class="inline-block px-4 py-1.5 rounded-full bg-brand-red/10 text-brand-red font-label-sm text-xs font-semibold mb-3 border border-brand-red/20">
-            Verified Parent Testimonials
-          </span>
           <h2 class="font-serif font-headline-md text-[30px] md:text-headline-md text-dark-heading mb-stack-sm leading-tight">
-            What Parents Say About Arivakam
+            Testimonials
           </h2>
           <p class="font-sans font-body-md text-sm md:text-body-md text-body-gray max-w-2xl mx-auto leading-relaxed">
-            Watch genuine video testimonials from parents sharing their experience with Arivakam Tamil Cultural Academy.
+            Hear directly from Arivakam families about their experience with Tamil education.
           </p>
         </div>
 
@@ -1506,12 +1492,9 @@
     <section class="py-section-gap px-6 sm:px-10 md:px-16 lg:px-20 xl:px-24 bg-brand-navy text-white font-sans">
       <div class="max-w-screen-2xl mx-auto">
         <div class="reveal-on-scroll text-center mb-12">
-          <span class="inline-block px-4 py-1.5 rounded-full bg-brand-red/20 text-white text-xs font-semibold mb-3 border border-brand-red/30">
-            Academy Events &amp; Memories
-          </span>
-          <h2 class="font-serif font-headline-md text-[30px] md:text-headline-md text-white mb-stack-sm">Our Community Highlights</h2>
+          <h2 class="font-serif font-headline-md text-[30px] md:text-headline-md text-white mb-stack-sm">Life At Arivakam</h2>
           <p class="font-sans font-body-md text-sm md:text-body-md text-white/80 max-w-2xl mx-auto leading-relaxed">
-            Click any photo below to expand it into full-screen view.
+            Explore moments from our classrooms, competitions, cultural celebrations and special events.
           </p>
         </div>
 
@@ -1616,7 +1599,7 @@
         </div>
 
         <div class="reveal-on-scroll text-center">
-          <a href="arivakam-community.html" class="bg-btn-red text-white px-8 py-3.5 rounded-full font-label-md text-label-md font-bold hover:bg-btn-red-dark shadow-lg hover:shadow-xl transition-all inline-flex items-center gap-2 hover:scale-105 active:scale-95 btn-shimmer-sweep">
+          <a href="gallery.html#videos" class="bg-btn-red text-white px-8 py-3.5 rounded-full font-label-md text-label-md font-bold hover:bg-btn-red-dark shadow-lg hover:shadow-xl transition-all inline-flex items-center gap-2 hover:scale-105 active:scale-95 btn-shimmer-sweep">
             <span>View Complete Photo Gallery</span>
             <span class="material-symbols-outlined text-lg">collections</span>
           </a>
@@ -1776,9 +1759,9 @@
           <span class="inline-block px-4 py-1.5 rounded-full bg-brand-red/10 text-brand-red text-xs font-semibold mb-4 border border-brand-red/20 w-fit">
             Reach Out To Arivakam
           </span>
-          <h2 class="font-serif font-headline-md text-[30px] md:text-headline-md text-dark-heading mb-4 leading-tight">Get in Touch With Our Administration</h2>
+          <h2 class="font-serif font-headline-md text-[30px] md:text-headline-md text-dark-heading mb-4 leading-tight">Get in Touch With Us</h2>
           <p class="font-sans text-body-gray text-sm md:text-body-md mb-8 leading-relaxed">
-            Have questions regarding student registration, class schedules across our 39 centers, corporate sponsorships, or teaching opportunities? Send us a message and our administration team will reply within 24 hours.
+            Have questions about registration, classes, events or teaching opportunities? Get in touch with our team.
           </p>
 
           <div class="space-y-4">
@@ -1853,7 +1836,7 @@
             </div>
 
             <button type="submit" class="w-full bg-brand-red hover:bg-brand-red-dark text-white font-bold py-4 rounded-xl text-sm shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer hover:scale-[1.01] active:scale-[0.99] btn-shimmer-sweep">
-              <span>Send Inquiry Message</span>
+              <span>Send Message</span>
               <span class="material-symbols-outlined text-base">send</span>
             </button>
           </form>
@@ -1862,7 +1845,7 @@
             <div class="w-12 h-12 bg-emerald-500 text-white rounded-full flex items-center justify-center mx-auto mb-3 text-2xl shadow-md">✓</div>
             <h4 class="font-serif font-bold text-lg text-emerald-900 mb-1">Message Sent Successfully!</h4>
             <p class="font-sans text-xs text-emerald-800 leading-relaxed">
-              Thank you for contacting Arivakam Tamil Cultural Academy. Our administration team will review your message and reply within 24 hours.
+              Thank you for contacting Arivakam. Our team will get back to you.
             </p>
           </div>
         </div>
@@ -1871,14 +1854,14 @@
     </section>
   </main>
 
-  <!-- Standardized Footer (Matching teach-with-arivakam.html & student-registration.html) -->
+      <!-- Standardized Footer -->
   <footer class="bg-brand-navy text-white pt-16 pb-8 border-t border-gray-800">
     <div class="max-w-screen-2xl mx-auto px-6 sm:px-10 md:px-16 lg:px-20 xl:px-24">
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-gray-800">
         <div>
           <img src="./Arivakam Logo.avif" alt="Arivakam Logo" class="h-12 w-auto mb-4 object-contain" decoding="async">
           <p class="text-xs text-gray-400 leading-relaxed mb-4">
-            Arivakam Tamil Cultural Academy is a registered non-profit educational institution dedicated to Tamil language, culture, and history for future generations across North America since 2008.
+            Arivakam Tamil Cultural Academy is a non-profit organization dedicated to preserving and promoting Tamil language, culture and history through education since 2008.
           </p>
           <div class="flex items-center gap-2.5">
             <a href="https://www.facebook.com/arivakam.canada/" target="_blank" rel="noopener" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-gray-300 hover:bg-brand-red hover:text-white transition-all border border-white/15 hover:scale-110" aria-label="Facebook">
@@ -1901,21 +1884,20 @@
         <div>
           <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-4 border-l-2 border-brand-red pl-2">Quick Links</h4>
           <ul class="space-y-2 text-xs text-gray-300">
-            <li><a href="index.html" class="text-brand-red font-bold">Home</a></li>
-            <li><a href="student-registration.html" class="hover:text-brand-red transition-colors">Student Registration</a></li>
-            <li><a href="teach-with-arivakam.html" class="hover:text-brand-red transition-colors">Become a Teacher</a></li>
-            <li><a href="upcoming-events.html" class="hover:text-brand-red transition-colors">Upcoming Events</a></li>
-            <li><a href="free-learning-materials.html" class="hover:text-brand-red transition-colors">FREE Learning Materials</a></li>
-            <li><a href="contact.html" class="hover:text-brand-red transition-colors">Contact Us</a></li>
+            <li><a href="about-us.html" class="hover:text-brand-red transition-colors">About Us</a></li>
+            <li><a href="student-registration.html" class="hover:text-brand-red transition-colors">Registration</a></li>
+            <li><a href="index.html#programs-section" class="hover:text-brand-red transition-colors">Programs</a></li>
+            <li><a href="upcoming-events.html" class="hover:text-brand-red transition-colors">Events</a></li>
+            <li><a href="free-learning-materials.html" class="hover:text-brand-red transition-colors">Free Resources</a></li>
+            <li><a href="contact.html" class="hover:text-brand-red transition-colors">Contact</a></li>
           </ul>
         </div>
         <div>
-          <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-4 border-l-2 border-brand-red pl-2">Community &amp; Partners</h4>
+          <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-4 border-l-2 border-brand-red pl-2">Get Involved</h4>
           <ul class="space-y-2 text-xs text-gray-300">
-            <li><a href="arivakam-community.html" class="hover:text-brand-red transition-colors">Our Pictures &amp; Gallery</a></li>
-            <li><a href="photo-albums.html" class="hover:text-brand-red transition-colors">Photo Albums</a></li>
-            <li><a href="volunteer-with-us.html" class="hover:text-brand-red transition-colors">Volunteer With Us</a></li>
-            <li><a href="advertise-your-business.html" class="hover:text-brand-red transition-colors">Sponsor Our Events</a></li>
+            <li><a href="teach-with-arivakam.html" class="hover:text-brand-red transition-colors">Teach With Us</a></li>
+            <li><a href="get-involved.html#volunteer" class="hover:text-brand-red transition-colors">Volunteer</a></li>
+            <li><a href="get-involved.html#sponsorship" class="hover:text-brand-red transition-colors">Sponsorship</a></li>
             <li><a href="tamil-school-sponsors.html" class="hover:text-brand-red transition-colors">Our Sponsors</a></li>
           </ul>
         </div>
@@ -1932,7 +1914,7 @@
           </div>
         </div>
       </div>
-            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-gray-500 gap-4">
+      <div class="pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-gray-500 gap-4">
         <div>2026 © Arivakam Tamil Cultural Academy. All Rights Reserved.</div>
         <div class="flex gap-4">
           <a href="contact.html" class="hover:text-white transition-colors">Contact Us</a>
@@ -2264,7 +2246,7 @@
 
       function buildPopupHtml(loc) {
         return `
-          <div class="p-3.5 max-w-[250px] font-sans">
+          <div class="p-3.5 max-w-[240px] font-sans">
             <div class="flex items-center gap-1.5 mb-1.5">
               <span class="w-2 h-2 rounded-full bg-brand-red inline-block"></span>
               <span class="text-[10px] font-bold uppercase tracking-wider text-brand-red">${loc.regionName}</span>
@@ -2272,10 +2254,10 @@
             <h4 class="font-bold text-sm text-dark-heading mb-1 leading-snug">${loc.name}</h4>
             <p class="text-[11px] text-body-gray mb-3 flex items-start gap-1 leading-snug">
               <span class="material-symbols-outlined text-[13px] text-brand-red shrink-0 mt-0.5">location_on</span>
-              <span>${loc.address}</span>
+              <span>Arivakam classes available in this city. Submit an inquiry for nearby class details.</span>
             </p>
             <button type="button" onclick="selectLocationAndFocusForm('${loc.id}')" class="w-full py-1.5 px-3 rounded-lg bg-btn-red hover:bg-btn-red-dark text-white text-[11px] font-bold shadow-xs transition-all flex items-center justify-center gap-1 cursor-pointer">
-              <span>Select This Location</span>
+              <span>Inquire About This City</span>
               <span class="material-symbols-outlined text-[12px]">arrow_forward</span>
             </button>
           </div>
@@ -2310,14 +2292,14 @@
           select.value = locId;
         }
 
-        // 2. Update Frosted Glass Badge
+        // 2. Update Frosted Glass Badge (City-level only, no street address)
         const badgeName = document.getElementById("selected-branch-badge-name");
         const badgeSub = document.getElementById("selected-branch-badge-sub");
         if (badgeName) {
-          badgeName.textContent = loc.name + (loc.isHeadOffice ? " (Head Office & Centers)" : " Teaching Center");
+          badgeName.textContent = loc.name;
         }
         if (badgeSub) {
-          badgeSub.textContent = loc.address;
+          badgeSub.textContent = loc.regionName + " • Arivakam classes available";
         }
 
         // 3. Update Pin Visual Highlight
@@ -2646,277 +2628,33 @@
         if (e.key === "ArrowRight") navigateGalleryLightbox(1);
       }
     });
-  
-    
-
-    
-
-
-    
-    // ==========================================
-    // Polished Slide-Over Side Sheet Logic (Amazon-Style Gallery & 3 Paragraphs)
-    // ==========================================
-    const slideSheetProgramsData = [{"id": 0, "title": "Tamil Language, Culture and History Education", "badge": "Core Academic Foundation", "icon": "menu_book", "age": "Preschool to Grade 8 (Ages 4\u201314)", "paragraphs": ["Our structured curriculum supports students from preschool to Grade 8, including beginners and intermediate learners. Students systematically develop their Tamil reading, writing, vocabulary, grammar, and listening comprehension skills through guided instruction and age-appropriate educational materials designed specifically for youth in North America.", "Learning goes deep into Tamil cultural history and timeless traditions through engaging storytelling, classroom activities, festive celebrations, and historical lessons. Students explore classical heritage, ancient Tamil literature, and cultural values that help them build a strong, authentic connection to their ancestral roots.", "Our multi-tiered academic pathway guides each child through natural developmental milestones\u2014advancing from preschool letter recognition and phonics to advanced literary analysis, creative writing, and public speaking in Grade 8, ensuring lifelong fluency and cultural pride."], "photos": [{"src": "img/preschool.avif", "alt": "Preschool Phonics & Script Class"}, {"src": "img/primary.avif", "alt": "Primary Classroom Interactive Learning"}, {"src": "img/intermediate.avif", "alt": "Senior Grade 8 Academic Discussion"}], "tags": ["Preschool to Grade 8", "Comprehensive Syllabus", "Phonics & Script", "Cultural Immersion"]}, {"id": 1, "title": "Speech, Spelling and Art Competitions", "badge": "Talent Discovery & Confidence", "icon": "emoji_events", "age": "Preschool to Grade 8 (All Ages)", "paragraphs": ["We encourage students to discover their innate talents and build enduring self-confidence through our annual spelling bees, speech competitions, and fine art contests. These events provide children with a positive platform to celebrate their creativity and hard work.", "Through multi-stage competitions held across regional campuses, students expand their Tamil vocabulary, memorize classical proverbs, master pronunciation, and create artwork inspired by Tamil culture, literature, and seasonal heritage festivals.", "Participation fosters poised stage presence, public presentation courage, and articulate self-expression from an early age\u2014empowering students to become confident communicators both inside the classroom and within the wider community."], "photos": [{"src": "img/speach.avif", "alt": "Youth Oratory & Tamil Speech Competition"}, {"src": "img/art.avif", "alt": "Student Fine Art & Creative Showcase"}, {"src": "img/intermediate.avif", "alt": "Competition Award Presentation"}], "tags": ["Oratory Excellence", "Tamil Spelling Bee", "Creative Fine Arts", "Stage Poise"]}, {"id": 2, "title": "International Examinations (ICEDT)", "badge": "ICEDT Global Certification", "icon": "verified", "age": "Grade 1 to Grade 8 (Ages 6\u201314+)", "paragraphs": ["Through the International Curriculum for Educational Development of Tamils (ICEDT), Arivakam provides a standardized Tamil education curriculum followed across 14+ countries worldwide. This curriculum establishes uniform academic benchmarks and rigorous pedagogical standards for Tamil learners globally.", "Students participate in internationally coordinated annual final examinations and comprehensive assessments evaluating speaking fluency, listening comprehension, structured reading, and written expression, allowing them to benchmark their knowledge against international standards.", "Upon successful completion, students receive globally recognized official certificates and diplomas that validate their language mastery, providing valuable academic credentials that honor their dedication and language achievements."], "photos": [{"src": "img/intermediate.avif", "alt": "International ICEDT Exam Session"}, {"src": "img/interactive.avif", "alt": "Standardized Curriculum Review"}, {"src": "img/primary.avif", "alt": "Language Proficiency Testing"}], "tags": ["14+ Countries", "Standardized Assessment", "Global Credentials", "Official Diploma"]}, {"id": 3, "title": "Vaakai Cultural Showcase", "badge": "Annual Cultural Showcase", "icon": "theater_comedy", "age": "All Grade Levels (Ages 4\u201314)", "paragraphs": ["Vaakai is Arivakam's premier annual cultural showcase featuring theatrical stage performances, musical interpretations, and dramatic recitations where students celebrate Tamil language and performing arts before vibrant community audiences.", "Through Vaakai, classroom learning comes alive on stage. Students participate in curriculum-related skits, traditional folk dance, classical poetry enactment, and choral singing, allowing them to express themselves with pride and joy.", "Preparing for and performing on stage strengthens teamwork, stage courage, and collaboration among fellow students, teachers, and families, creating treasured childhood memories and deepening their love for Tamil heritage."], "photos": [{"src": "img/drama.avif", "alt": "Traditional Stage Drama Performance"}, {"src": "img/festivals.avif", "alt": "Vaakai Annual Cultural Showcase"}, {"src": "img/speach.avif", "alt": "Stage Recitation & Musical Ensemble"}], "tags": ["Annual Showcase", "Stage Drama", "Musical Expressions", "Family Audience"]}, {"id": 4, "title": "Student Exhibitions", "badge": "Grade 5+ Creative Research", "icon": "co_present", "age": "Grade 5 and Above (Ages 10\u201314)", "paragraphs": ["Students in Grade 5 and above undertake engaging project-based inquiry through our annual Student Exhibitions, investigating key topics in Tamil literature, historical architecture, science, and diaspora geography.", "Students synthesize their research into bilingual display boards, handcrafted models, interactive digital slides, and oral defenses presented to panels of teachers, fellow students, and visiting parents.", "This hands-on academic milestone strengthens independent critical thinking, research methodologies, and articulate communication, giving senior students confidence in defending their ideas and proudly sharing their scholarship."], "photos": [{"src": "img/interactive.avif", "alt": "Student Research Exhibition Display"}, {"src": "img/primary.avif", "alt": "Oral Presentation to Evaluators"}, {"src": "img/art.avif", "alt": "Historical Architectural Project Model"}], "tags": ["Grade 5+", "Independent Research", "Oral Presentations", "Critical Inquiry"]}, {"id": 5, "title": "Inter-House Sports Meet", "badge": "Athletics & Team Spirit", "icon": "sports_score", "age": "All Students & Families (Ages 4\u201314)", "paragraphs": ["Our annual Inter-House Sports Meet brings together students, educators, and families for an exhilarating day of athletic competition, healthy physical activity, and vibrant school community spirit.", "Students represent their designated school houses in distinct house colours, competing in track and field sprints, relay races, tug-of-war, and fun teamwork games that encourage sportsmanship, mutual encouragement, and fair play.", "Beyond athletic medals and awards, the sports meet fosters lasting friendships across different classes, builds leadership and resilience, and strengthens the sense of shared community belonging across all our academy branches."], "photos": [{"src": "img/intermediate.avif", "alt": "Inter-House Track & Field Events"}, {"src": "img/interactive.avif", "alt": "Teamwork & House Spirit Relays"}, {"src": "img/festivals.avif", "alt": "Sports Meet Award Ceremony"}], "tags": ["House Colours", "Track & Field", "Sportsmanship", "Team Camaraderie"]}, {"id": 6, "title": "Cultural Summer Classes", "badge": "Full-Day Summer Immersion", "icon": "wb_sunny", "age": "Ages 4\u201312 (Summer Break)", "paragraphs": ["Our Cultural Summer Classes provide an immersive, full-day learning adventure where children interact, play, and learn entirely in Tamil during their school vacation months in a fun and supportive environment.", "The summer curriculum blends language reinforcement with interactive folk arts, traditional games, cultural crafts, storytelling, musical workshops, and collaborative group projects that keep children engaged every day.", "Through constant daily immersion, students accelerate their conversational fluency, forge lifelong friendships with fellow Tamil youth, and proudly receive official certificates of completion recognizing their summer achievements."], "photos": [{"src": "img/preschool.avif", "alt": "Summer Camp Interactive Tamil Learning"}, {"src": "img/interactive.avif", "alt": "Hands-on Cultural Arts & Crafts"}, {"src": "img/art.avif", "alt": "Creative Summer Painting Workshop"}], "tags": ["Full-Day Immersion", "Traditional Crafts", "Conversational Tamil", "Summer Certificate"]}, {"id": 7, "title": "Cultural Celebrations & Community Events", "badge": "Heritage & Traditions", "icon": "festival", "age": "Family & Community (All Ages)", "paragraphs": ["Throughout the academic year, students, parents, and community members gather to celebrate major cultural occasions including Thai Pongal, Tamil New Year, and seasonal literary anniversaries.", "A special highlight is our widespread participation in Tamil Heritage Month celebrations across municipalities and school boards, featuring student exhibitions, cultural workshops, and public community assemblies.", "These celebrations foster intergenerational connection between elders and youth, deepen pride in our shared heritage, and ensure sacred cultural traditions are preserved and celebrated for generations to come."], "photos": [{"src": "img/festivals.avif", "alt": "Thai Pongal Cultural Gathering"}, {"src": "img/drama.avif", "alt": "Tamil Heritage Month Celebrations"}, {"src": "img/speach.avif", "alt": "Community Cultural Assembly"}], "tags": ["Thai Pongal", "Tamil Heritage Month", "Intergenerational Bonds", "Community Traditions"]}, {"id": 8, "title": "Prize-Giving & Graduation Ceremonies", "badge": "Academic Milestones", "icon": "school", "age": "Grade 3, 6 & 8 Milestones", "paragraphs": ["We honor student dedication, academic excellence, and consistent effort through formal annual prize-giving ceremonies and advancement celebrations, recognizing milestones such as Grade 3, Grade 6, and Grade 8 graduations.", "Students receive awards for academic proficiency, perfect attendance, competition placements, and civic leadership, celebrating the milestones of their bilingual educational journey.", "Grade 8 Graduation is a celebrated highlight, held during Tamil Heritage Month before an audience of over 1,000 community members, where graduating youth are formally honored with ceremonial diplomas and awards."], "photos": [{"src": "img/intermediate.avif", "alt": "Grade 8 Graduation Ceremony"}, {"src": "img/speach.avif", "alt": "Annual Prize-Giving Presentation"}, {"src": "img/primary.avif", "alt": "Grade 3 Milestone Advancement"}], "tags": ["Grade 8 Graduation", "1,000+ Audience", "Annual Awards", "Ceremonial Diplomas"]}, {"id": 9, "title": "Teacher Development & Educational Seminars", "badge": "Pedagogical Excellence", "icon": "psychology", "age": "Faculty & Educators", "paragraphs": ["Arivakam is dedicated to instructional excellence through continuous professional development for our teaching staff, combining traditional Tamil language mastery with modern North American teaching methodologies.", "Our annual Teachers\u2019 Seminars, quarterly pedagogical workshops, and knowledge-sharing forums explore second-language acquisition techniques, child psychology, digital learning tools, and inclusive classroom strategies.", "These initiatives empower educators with updated curriculum resources, standardized assessment rubrics, and supportive peer mentorship to deliver high-quality, inspiring Tamil education across all campuses."], "photos": [{"src": "img/teachers.avif", "alt": "Annual Arivakam Teachers Seminar"}, {"src": "img/intermediate.avif", "alt": "Pedagogical Training Workshop"}, {"src": "img/interactive.avif", "alt": "Curriculum Review & Mentorship"}], "tags": ["Annual Seminars", "Modern Pedagogy", "Certified Educators", "Standardized Methods"]}, {"id": 10, "title": "A Global Tamil Learning Community", "badge": "Worldwide Network", "icon": "public", "age": "Global Tamil Youth (Worldwide)", "paragraphs": ["Through our educational network spanning dozens of cities across Canada, the United States, and partner institutions worldwide, Arivakam unites Tamil youth across geographic boundaries to share learning and celebrate their identity.", "Students engage in cross-regional virtual classrooms, international pen-pal exchanges, and collaborative projects connecting diaspora children across North America, the UK, Europe, and Asia.", "This global learning community fosters international friendships, intercultural understanding, and an enduring appreciation for Tamil language and culture, ensuring our heritage thrives globally for future generations."], "photos": [{"src": "img/festivals.avif", "alt": "Global Tamil Youth Conference"}, {"src": "img/primary.avif", "alt": "Cross-Border Virtual Class Exchange"}, {"src": "img/intermediate.avif", "alt": "International Student Network"}], "tags": ["Worldwide Network", "North America Hub", "Youth Connections", "Heritage Preservation"]}];
-    let currentSlideSheetIndex = 0;
-    let activeThumbnailIndex = 0;
-
-    function swapSlideSheetHeroPhoto(photoIndex) {
-      const prog = slideSheetProgramsData[currentSlideSheetIndex];
-      if (!prog || !prog.photos || !prog.photos[photoIndex]) return;
-
-      activeThumbnailIndex = photoIndex;
-      const heroImg = document.getElementById('slide-sheet-hero-img');
-      const heroCaption = document.getElementById('slide-sheet-hero-caption');
-
-      if (heroImg) {
-        heroImg.style.opacity = '0.3';
-        setTimeout(() => {
-          heroImg.src = prog.photos[photoIndex].src;
-          heroImg.alt = prog.photos[photoIndex].alt;
-          heroImg.style.opacity = '1';
-        }, 120);
-      }
-      if (heroCaption) {
-        heroCaption.textContent = prog.photos[photoIndex].alt;
-      }
-
-      // Re-render the 2 secondary stacked thumbnails so the clicked photo moves into the hero!
-      const thumbsContainer = document.getElementById('slide-sheet-thumbs');
-      if (thumbsContainer && prog.photos) {
-        const secondaryPhotos = [];
-        prog.photos.forEach((ph, pIdx) => {
-          if (pIdx !== activeThumbnailIndex) {
-            secondaryPhotos.push({ photo: ph, originalIndex: pIdx });
-          }
-        });
-
-        thumbsContainer.innerHTML = secondaryPhotos.slice(0, 2).map((item) => {
-          return `
-            <button type="button" onclick="swapSlideSheetHeroPhoto(${item.originalIndex})" class="h-full w-full relative overflow-hidden rounded-xl bg-gray-100 border border-gray-200 hover:border-brand-red/80 hover:ring-2 hover:ring-brand-red/20 shadow-xs cursor-pointer transition-all duration-200 group" title="Click to view: ${item.photo.alt}">
-              <img src="${item.photo.src}" alt="${item.photo.alt}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-              <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors duration-200"></div>
-              <span class="absolute bottom-1.5 left-1.5 right-1.5 bg-black/70 backdrop-blur-xs text-white text-[9px] px-1.5 py-0.5 rounded truncate text-left pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-200">
-                ${item.photo.alt}
-              </span>
-            </button>
-          `;
-        }).join('');
-      }
-    }
-
-    function renderSlideSheetContent(prog, idx) {
-      activeThumbnailIndex = 0;
-      const scrollContainer = document.getElementById('slide-sheet-content-scroll');
-      const badge = document.getElementById('slide-sheet-badge');
-      const age = document.getElementById('slide-sheet-age');
-      const title = document.getElementById('slide-sheet-title');
-      const heroImg = document.getElementById('slide-sheet-hero-img');
-      const heroCaption = document.getElementById('slide-sheet-hero-caption');
-      const thumbsContainer = document.getElementById('slide-sheet-thumbs');
-      const paragraphsContainer = document.getElementById('slide-sheet-paragraphs');
-      const tags = document.getElementById('slide-sheet-tags');
-
-      if (badge) badge.textContent = prog.badge;
-      if (age) age.textContent = prog.age;
-      if (title) title.textContent = prog.title;
-
-      // 1. Featured Big Hero Image (defaults to first photo)
-      const firstPhoto = (prog.photos && prog.photos[0]) || { src: 'img/preschool.avif', alt: prog.title };
-      if (heroImg) {
-        heroImg.src = firstPhoto.src;
-        heroImg.alt = firstPhoto.alt;
-      }
-      if (heroCaption) heroCaption.textContent = firstPhoto.alt;
-
-      // 2. Interactive Bento Secondary Photos (2 Stacked Cards on the right)
-      if (thumbsContainer && prog.photos) {
-        const secondaryPhotos = [];
-        prog.photos.forEach((ph, pIdx) => {
-          if (pIdx !== activeThumbnailIndex) {
-            secondaryPhotos.push({ photo: ph, originalIndex: pIdx });
-          }
-        });
-
-        thumbsContainer.innerHTML = secondaryPhotos.slice(0, 2).map((item) => {
-          return `
-            <button type="button" onclick="swapSlideSheetHeroPhoto(${item.originalIndex})" class="h-full w-full relative overflow-hidden rounded-xl bg-gray-100 border border-gray-200 hover:border-brand-red/80 hover:ring-2 hover:ring-brand-red/20 shadow-xs cursor-pointer transition-all duration-200 group" title="Click to view: ${item.photo.alt}">
-              <img src="${item.photo.src}" alt="${item.photo.alt}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-              <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors duration-200"></div>
-              <span class="absolute bottom-1.5 left-1.5 right-1.5 bg-black/70 backdrop-blur-xs text-white text-[9px] px-1.5 py-0.5 rounded truncate text-left pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-200">
-                ${item.photo.alt}
-              </span>
-            </button>
-          `;
-        }).join('');
-      }
-
-      // 3. Exactly 3 Structured Detail Paragraphs with Legible Typography
-      if (paragraphsContainer && prog.paragraphs) {
-        paragraphsContainer.innerHTML = prog.paragraphs.map((p, pIdx) => {
-          // Paragraph 2 styled in a clean compact accent box
-          if (pIdx === 1) {
-            return `
-              <div class="p-3.5 sm:p-4 rounded-xl bg-brand-red/[0.04] border-l-3 border-brand-red border border-gray-100 my-2">
-                <p class="leading-relaxed text-dark-heading/90 font-medium text-xs sm:text-[13px]">${p}</p>
-              </div>
-            `;
-          }
-          return `<p class="leading-relaxed text-body-gray text-xs sm:text-[13px]">${p}</p>`;
-        }).join('');
-      }
-
-      // 4. Focus Area Tags
-      if (tags && prog.tags) {
-        tags.innerHTML = prog.tags.map(t => `
-          <span class="px-2.5 py-1 rounded-md bg-gray-100 text-dark-heading text-xs font-medium">${t}</span>
-        `).join('');
-      }
-
-      if (scrollContainer) scrollContainer.scrollTop = 0;
-    }
-
-    function openSlideSheet(index) {
-      currentSlideSheetIndex = (index + slideSheetProgramsData.length) % slideSheetProgramsData.length;
-      const prog = slideSheetProgramsData[currentSlideSheetIndex];
-      if (!prog) return;
-
-      renderSlideSheetContent(prog, currentSlideSheetIndex);
-
-      const backdrop = document.getElementById('slide-sheet-backdrop');
-      const panel = document.getElementById('slide-sheet-panel');
-
-      if (backdrop && panel) {
-        backdrop.classList.remove('pointer-events-none');
-        void backdrop.offsetWidth; // Force reflow
-        backdrop.classList.add('opacity-100');
-        backdrop.classList.remove('opacity-0');
-        panel.classList.remove('translate-x-full');
-        panel.classList.add('translate-x-0');
-        if (window.arivakamLenis) window.arivakamLenis.stop();
-      }
-    }
-
-    function closeSlideSheet() {
-      const backdrop = document.getElementById('slide-sheet-backdrop');
-      const panel = document.getElementById('slide-sheet-panel');
-
-      if (backdrop && panel) {
-        panel.classList.add('translate-x-full');
-        panel.classList.remove('translate-x-0');
-        backdrop.classList.add('opacity-0');
-        backdrop.classList.remove('opacity-100');
-        setTimeout(() => {
-          backdrop.classList.add('pointer-events-none');
-          if (window.arivakamLenis) window.arivakamLenis.start();
-        }, 500);
-      }
-    }
-
-    function handleSlideSheetBackdropClick(e) {
-      const panel = document.getElementById('slide-sheet-panel');
-      if (panel && !panel.contains(e.target)) {
-        closeSlideSheet();
-      }
-    }
-
-    // Keyboard Shortcut for Side Sheet: Escape to close
-    document.addEventListener('keydown', (e) => {
-      const backdrop = document.getElementById('slide-sheet-backdrop');
-      if (backdrop && !backdrop.classList.contains('pointer-events-none')) {
-        if (e.key === 'Escape') {
-          closeSlideSheet();
-        }
-      }
-    });
 </script>
 
-        <!-- Polished Slide-Over Side Sheet Container (Zero-Shift Lock, Responsive Typography & Smooth Scroll) -->
-  <div id="slide-sheet-backdrop" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300 ease-out font-sans will-change-[opacity] transform-gpu" onclick="handleSlideSheetBackdropClick(event)" aria-hidden="true">
-    <div id="slide-sheet-panel" class="fixed right-0 top-0 bottom-0 h-full max-h-screen w-[90%] sm:w-[580px] md:w-[640px] lg:w-[680px] bg-white shadow-2xl z-50 flex flex-col justify-start transform translate-x-full transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] overflow-hidden will-change-transform transform-gpu" role="dialog" aria-modal="true" aria-labelledby="slide-sheet-title">
-      
-      <!-- Top Sticky Header: Compact Badge & Close Button -->
-      <div class="px-4 py-3 sm:px-6 sm:py-3.5 border-b border-gray-100 flex items-center justify-between gap-3 bg-white z-10 shrink-0">
-        <span id="slide-sheet-badge" class="px-3 py-0.5 rounded-full bg-brand-red/10 text-brand-red text-[11px] sm:text-xs font-bold border border-brand-red/20 uppercase tracking-wide truncate max-w-[80%]">Core Academic Foundation</span>
-        
-        <button type="button" onclick="closeSlideSheet()" class="w-8 h-8 rounded-full bg-gray-100 hover:bg-brand-red hover:text-white text-gray-500 flex items-center justify-center transition-all cursor-pointer shadow-xs shrink-0" aria-label="Close side sheet">
-          <span class="material-symbols-outlined text-lg">close</span>
-        </button>
-      </div>
+<!-- Full-Screen Photo Gallery Lightbox Modal -->
+<div id="gallery-lightbox-modal" onclick="if (event.target === this) closeImageLightbox()" class="hidden fixed inset-0 z-[100] bg-black/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-8" role="dialog" aria-modal="true" aria-labelledby="gallery-lightbox-title">
+  <button type="button" onclick="closeImageLightbox()" aria-label="Close photo lightbox" class="absolute top-4 right-4 sm:top-6 sm:right-6 z-20 w-11 h-11 rounded-full bg-white/15 hover:bg-brand-red text-white flex items-center justify-center transition-colors cursor-pointer">
+    <span class="material-symbols-outlined text-2xl">close</span>
+  </button>
 
-      <!-- Scrollable Body: min-h-0 + data-lenis-prevent ensures 100% working touch and mouse scroll -->
-      <div id="slide-sheet-content-scroll" data-lenis-prevent="true" class="flex-1 min-h-0 overflow-y-auto overscroll-contain p-4 sm:p-6 space-y-4" style="-webkit-overflow-scrolling: touch; touch-action: pan-y;">
-        
-        <!-- Apple/Airbnb Style Interactive 3-Photo Bento Mosaic -->
-        <div id="slide-sheet-bento" class="grid grid-cols-3 gap-2.5 h-44 sm:h-52 w-full">
-          <!-- Main Featured Photo (Spans 2 columns) -->
-          <div id="slide-sheet-bento-hero-wrap" class="col-span-2 h-full relative group overflow-hidden rounded-2xl bg-gray-100 border border-gray-200/90 shadow-xs cursor-pointer" onclick="swapSlideSheetHeroPhoto(0)">
-            <img id="slide-sheet-hero-img" src="img/preschool.avif" alt="Featured Photo" class="w-full h-full object-cover transition-opacity duration-200 group-hover:scale-102">
-            <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent pointer-events-none"></div>
-            <span id="slide-sheet-hero-caption" class="absolute bottom-2.5 left-2.5 bg-black/65 backdrop-blur-xs text-white text-[10px] sm:text-[11px] px-2.5 py-1 rounded-md font-medium truncate max-w-[90%] shadow-xs">Preschool Phonics &amp; Script Class</span>
-            <span class="absolute top-2.5 left-2.5 bg-brand-red text-white text-[9px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider shadow-xs flex items-center gap-1">
-              <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span> Featured
-            </span>
-          </div>
+  <button type="button" onclick="navigateGalleryLightbox(-1)" aria-label="Previous photo" class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white/15 hover:bg-brand-red text-white flex items-center justify-center transition-colors cursor-pointer">
+    <span class="material-symbols-outlined text-2xl">chevron_left</span>
+  </button>
 
-          <!-- 2 Stacked Secondary Photos (1 Column, 2 Rows) -->
-          <div id="slide-sheet-thumbs" class="col-span-1 grid grid-rows-2 gap-2.5 h-full">
-            <!-- Dynamically populated 2 stacked clickable photo cards -->
-          </div>
-        </div>
+  <button type="button" onclick="navigateGalleryLightbox(1)" aria-label="Next photo" class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white/15 hover:bg-brand-red text-white flex items-center justify-center transition-colors cursor-pointer">
+    <span class="material-symbols-outlined text-2xl">chevron_right</span>
+  </button>
 
-        <!-- Title & Target Age with Proportional Typography -->
-        <div class="pt-1">
-          <span id="slide-sheet-age" class="text-xs font-bold text-brand-red uppercase tracking-wider block mb-1">Preschool to Grade 8 (Ages 4–14)</span>
-          <h3 id="slide-sheet-title" class="font-serif font-bold text-xl sm:text-2xl text-dark-heading mb-3 leading-snug">Tamil Language, Culture and History Education</h3>
-          
-          <!-- 3 Structured Detail Paragraphs with Clean Font Sizes -->
-          <div id="slide-sheet-paragraphs" class="text-body-gray text-xs sm:text-[13px] leading-relaxed space-y-3">
-            <!-- Populated dynamically with 3 distinct paragraphs -->
-          </div>
-        </div>
-
-        <!-- Key Curriculum Focus Tags -->
-        <div class="pt-3 border-t border-gray-100 pb-2">
-          <h4 class="text-[11px] font-bold uppercase tracking-wider text-dark-heading mb-2">Key Focus Areas &amp; Syllabus:</h4>
-          <div id="slide-sheet-tags" class="flex flex-wrap gap-2">
-            <!-- Populated dynamically -->
-          </div>
-        </div>
-
-      </div>
-
-    </div>
-  </div>
-
-  <!-- Full-Screen Photo Gallery Lightbox Modal -->
-  <div id="gallery-lightbox-modal" class="fixed inset-0 z-50 bg-black/95 backdrop-blur-xl hidden flex flex-col justify-between p-4 md:p-8 font-sans transition-opacity duration-300">
-    <div class="flex justify-between items-center z-10 max-w-screen-2xl mx-auto w-full">
+  <div class="inline-flex flex-col items-center gap-4 max-w-[90vw]">
+    <img id="gallery-lightbox-img" src="" alt="Arivakam Gallery Highlight" class="max-h-[80vh] max-w-[90vw] w-auto h-auto object-contain rounded-2xl border border-white/15 shadow-2xl">
+    <div class="flex flex-wrap items-center justify-between gap-4 w-full px-1 text-white">
       <div class="flex items-center gap-3">
-        <span id="gallery-lightbox-badge" class="px-3 py-1 rounded-full bg-brand-red/20 text-brand-red text-xs font-bold border border-brand-red/30">Stage Performance</span>
-        <span id="gallery-lightbox-title" class="font-serif font-bold text-white text-base md:text-xl">Traditional Stage Drama</span>
+        <span id="gallery-lightbox-badge" class="px-3 py-1 rounded-full bg-brand-red text-white text-xs font-bold uppercase tracking-wider"></span>
+        <h3 id="gallery-lightbox-title" class="text-base sm:text-lg font-bold font-title"></h3>
       </div>
-      <button onclick="closeImageLightbox()" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-all border border-white/15 cursor-pointer" aria-label="Close Lightbox">
-        <span class="material-symbols-outlined text-xl">close</span>
-      </button>
-    </div>
-
-    <div class="relative flex-1 flex items-center justify-center my-4 overflow-hidden max-w-screen-2xl mx-auto w-full">
-      <button onclick="navigateGalleryLightbox(-1)" class="absolute left-2 md:left-6 z-20 w-12 h-12 rounded-full bg-black/60 hover:bg-brand-red text-white flex items-center justify-center backdrop-blur-md border border-white/20 transition-all shadow-xl cursor-pointer" aria-label="Previous image">
-        <span class="material-symbols-outlined text-2xl">chevron_left</span>
-      </button>
-
-      <img id="gallery-lightbox-img" class="max-w-full max-h-[78vh] object-contain rounded-2xl shadow-2xl border border-white/15 transition-all duration-300" src="" alt="Expanded View" decoding="async">
-
-      <button onclick="navigateGalleryLightbox(1)" class="absolute right-2 md:right-6 z-20 w-12 h-12 rounded-full bg-black/60 hover:bg-brand-red text-white flex items-center justify-center backdrop-blur-md border border-white/20 transition-all shadow-xl cursor-pointer" aria-label="Next image">
-        <span class="material-symbols-outlined text-2xl">chevron_right</span>
-      </button>
-    </div>
-
-    <div class="flex justify-between items-center text-xs text-white/70 z-10 max-w-screen-2xl mx-auto w-full pt-2 border-t border-white/10">
-      <span id="gallery-lightbox-counter" class="font-semibold text-white">Photo 1 of 8</span>
-      <span class="font-bold text-brand-red">Arivakam Tamil Cultural Academy Highlights</span>
+      <span id="gallery-lightbox-counter" class="text-xs sm:text-sm text-gray-300 font-medium"></span>
     </div>
   </div>
+</div>
 
 </body>
 </html>

@@ -193,9 +193,90 @@
       animation: drift linear infinite;
       pointer-events: none;
     }
+    /* Leaflet Interactive Map Custom Styling */
+    #all-locations-map {
+      background-color: #f3f4f6;
+    }
+    .leaflet-container {
+      font-family: 'Inter', sans-serif !important;
+    }
+    .arivakam-custom-pin-container {
+      background: transparent !important;
+      border: none !important;
+    }
+    .arivakam-map-pin {
+      cursor: pointer;
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), filter 0.25s ease;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.3));
+    }
+    .arivakam-map-pin:hover {
+      transform: scale(1.22) translateY(-4px);
+      filter: drop-shadow(0 8px 14px rgba(237, 28, 41, 0.45));
+      z-index: 9999 !important;
+    }
+    .arivakam-map-pin.active-pin {
+      transform: scale(1.3) translateY(-6px);
+      filter: drop-shadow(0 10px 18px rgba(237, 28, 41, 0.65));
+      z-index: 10000 !important;
+    }
+    .arivakam-pin-pulse {
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(237, 28, 41, 0.45);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      animation: arivakam-pulse 2s infinite ease-out;
+      pointer-events: none;
+    }
+    @keyframes arivakam-pulse {
+      0% { transform: translate(-50%, -50%) scale(0.6); opacity: 0.9; }
+      100% { transform: translate(-50%, -50%) scale(2.6); opacity: 0; }
+    }
+    /* Custom Leaflet Popup Styling */
+    .arivakam-popup .leaflet-popup-content-wrapper {
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(10px);
+      border-radius: 16px;
+      padding: 0;
+      box-shadow: 0 16px 32px -8px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(0, 0, 0, 0.05);
+      overflow: hidden;
+    }
+    .arivakam-popup .leaflet-popup-content {
+      margin: 0 !important;
+      line-height: 1.4;
+      font-family: 'Inter', sans-serif;
+      width: 240px !important;
+      overflow: visible !important;
+    }
+    .arivakam-popup .leaflet-popup-tip {
+      background: #ffffff;
+    }
+    .arivakam-popup a.leaflet-popup-close-button {
+      top: 10px;
+      right: 10px;
+      color: #6b7280;
+      font-size: 18px;
+      padding: 4px;
+      transition: color 0.2s;
+    }
+    .arivakam-popup a.leaflet-popup-close-button:hover {
+      color: #ed1c29;
+    }
+    .arivakam-popup button {
+      visibility: visible !important;
+      opacity: 1 !important;
+      display: flex !important;
+    }
+      html, body { overflow-x: hidden; max-width: 100%; }
   </style>
+  <!-- Leaflet Interactive Maps Library (Zero API Key, Lightweight & Fast) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 </head>
-<body class="bg-[#fbfcff] text-dark-heading font-sans antialiased pt-20 relative selection:bg-brand-red selection:text-white">
+<body class="bg-[#fbfcff] text-dark-heading font-sans antialiased pt-20 relative selection:bg-brand-red selection:text-white overflow-x-hidden">
 
   <!-- ── Top Reading Scroll Progress Bar ── -->
   <div id="scroll-progress-bar" class="fixed top-0 left-0 w-full h-1 bg-gradient-to-r from-brand-red via-rose-500 to-amber-400 z-[60] origin-left pointer-events-none transform-gpu" style="transform: scaleX(0);"></div>
@@ -208,89 +289,114 @@
   <!-- ══════════════════════════════════════════════════
        TopNavBar Component
   ══════════════════════════════════════════════════ -->
-  <nav class="fixed top-0 w-full z-50 bg-white/95 backdrop-blur-md shadow-sm transition-transform duration-300 ease-out border-b border-gray-200 will-change-transform">
-    <div class="flex justify-between items-center px-6 sm:px-10 md:px-16 lg:px-20 xl:px-24 py-4 max-w-screen-2xl mx-auto">
-      <div class="flex items-center">
+      <!-- TopNavBar Component -->
+  <nav class="fixed top-0 w-full z-50 bg-white/95 backdrop-blur-md shadow-sm transition-transform duration-300 ease-out border-b border-gray-200 will-change-transform" aria-label="Main Navigation">
+    <div class="flex justify-between items-center px-4 sm:px-6 lg:px-8 xl:px-14 py-3.5 max-w-screen-2xl mx-auto">
+      <div class="flex items-center shrink-0">
         <a href="index.html" class="transition-transform hover:scale-105 duration-300">
-          <img alt="Arivakam Logo" class="h-14 w-auto object-contain" src="./Arivakam Logo.avif" decoding="async">
+          <img alt="Arivakam Logo" class="h-11 xl:h-14 w-auto object-contain" src="./Arivakam Logo.avif" decoding="async">
         </a>
       </div>
 
-      <!-- Desktop Navigation links -->
-      <div class="hidden lg:flex gap-6 items-center">
-        <a class="text-dark-heading font-medium text-sm hover:text-brand-red transition-colors pb-1" href="index.html">Home</a>
-        
-        <!-- Registration Dropdown -->
+      <!-- Desktop Navigation Links (6 Standard Top-Level Items) -->
+      <div class="hidden lg:flex gap-5 xl:gap-7 items-center">
+        <div class="py-2"><a class="inline-flex items-center font-label-md text-sm hover:text-brand-red transition-colors pb-1 whitespace-nowrap text-dark-heading font-medium" href="index.html">Home</a></div>
+
+        <!-- About Dropdown -->
         <div class="relative group py-2">
-          <button class="flex items-center gap-1 text-dark-heading font-medium text-sm hover:text-brand-red transition-colors pb-1">
-            <span>Registration</span>
-            <span class="material-symbols-outlined text-sm transition-transform group-hover:rotate-180">expand_more</span>
+          <button type="button" aria-haspopup="true" aria-expanded="false" class="flex items-center gap-1 font-label-md text-sm hover:text-brand-red transition-colors pb-1 whitespace-nowrap text-dark-heading font-medium cursor-pointer">
+            <span>About</span>
+            <span class="material-symbols-outlined text-base transition-transform group-hover:rotate-180">expand_more</span>
           </button>
-          <div class="absolute top-full left-0 hidden group-hover:block bg-white shadow-xl rounded-2xl border border-gray-200 py-2 w-56 z-50">
-            <a class="block px-4 py-2.5 text-sm text-dark-heading hover:bg-bg-light hover:text-brand-red transition-colors" href="student-registration.html">Student Registration</a>
-            <a class="block px-4 py-2.5 text-sm text-dark-heading hover:bg-bg-light hover:text-brand-red transition-colors" href="teach-with-arivakam.html">Teacher Registration</a>
+          <div class="absolute top-full left-0 pt-1.5 hidden group-hover:block group-focus-within:block w-52 z-50">
+            <div class="bg-white shadow-xl rounded-xl border border-gray-200/80 py-2">
+              <a class="block px-4 py-2 text-sm text-dark-heading hover:bg-bg-light hover:text-brand-red transition-colors" href="about-us.html">About Us</a>
+              <a class="block px-4 py-2 text-sm text-dark-heading hover:bg-bg-light hover:text-brand-red transition-colors" href="upcoming-events.html">Events &amp; Calendar</a>
+              <a class="block px-4 py-2 text-sm text-dark-heading hover:bg-bg-light hover:text-brand-red transition-colors" href="gallery.html">Gallery</a>
+              <a class="block px-4 py-2 text-sm text-dark-heading hover:bg-bg-light hover:text-brand-red transition-colors" href="index.html#locations-section">Find a School</a>
+            </div>
           </div>
         </div>
 
-        <!-- Community Dropdown -->
-        <div class="relative group py-2">
-          <button class="flex items-center gap-1 text-dark-heading font-medium text-sm hover:text-brand-red transition-colors pb-1">
-            <span>Community</span>
-            <span class="material-symbols-outlined text-sm transition-transform group-hover:rotate-180">expand_more</span>
-          </button>
-          <div class="absolute top-full left-0 hidden group-hover:block bg-white shadow-xl rounded-2xl border border-gray-200 py-2 w-56 z-50">
-            <a class="block px-4 py-2.5 text-sm text-dark-heading hover:bg-bg-light hover:text-brand-red transition-colors" href="upcoming-events.html">Upcoming Events</a>
-            <a class="block px-4 py-2.5 text-sm text-dark-heading hover:bg-bg-light hover:text-brand-red transition-colors" href="arivakam-community.html">Our Pictures</a>
-            <a class="block px-4 py-2.5 text-sm text-dark-heading hover:bg-bg-light hover:text-brand-red transition-colors" href="photo-albums.html">Photo Albums</a>
-          </div>
-        </div>
+        <div class="py-2"><a class="inline-flex items-center font-label-md text-sm hover:text-brand-red transition-colors pb-1 whitespace-nowrap text-dark-heading font-medium" href="programs.html">Programs</a></div>
+        <div class="py-2"><a class="inline-flex items-center font-label-md text-sm hover:text-brand-red transition-colors pb-1 whitespace-nowrap text-dark-heading font-medium" href="free-learning-materials.html">Resources</a></div>
 
         <!-- Get Involved Dropdown -->
         <div class="relative group py-2">
-          <button class="flex items-center gap-1 text-dark-heading font-medium text-sm hover:text-brand-red transition-colors pb-1">
+          <button type="button" aria-haspopup="true" aria-expanded="false" class="flex items-center gap-1 font-label-md text-sm hover:text-brand-red transition-colors pb-1 whitespace-nowrap text-dark-heading font-medium cursor-pointer">
             <span>Get Involved</span>
-            <span class="material-symbols-outlined text-sm transition-transform group-hover:rotate-180">expand_more</span>
+            <span class="material-symbols-outlined text-base transition-transform group-hover:rotate-180">expand_more</span>
           </button>
-          <div class="absolute top-full left-0 hidden group-hover:block bg-white shadow-xl rounded-2xl border border-gray-200 py-2 w-56 z-50">
-            <a class="block px-4 py-2.5 text-sm text-dark-heading hover:bg-bg-light hover:text-brand-red transition-colors" href="volunteer-with-us.html">Volunteer With Us</a>
-            <a class="block px-4 py-2.5 text-sm text-dark-heading hover:bg-bg-light hover:text-brand-red transition-colors" href="advertise-your-business.html">Advertise Business</a>
-            <a class="block px-4 py-2.5 text-sm text-dark-heading hover:bg-bg-light hover:text-brand-red transition-colors" href="tamil-school-sponsors.html">Our Sponsors</a>
+          <div class="absolute top-full left-0 pt-1.5 hidden group-hover:block group-focus-within:block w-56 z-50">
+            <div class="bg-white shadow-xl rounded-xl border border-gray-200/80 py-2">
+              <a class="block px-4 py-2 text-sm text-dark-heading hover:bg-bg-light hover:text-brand-red transition-colors" href="teach-with-arivakam.html">Teach With Us</a>
+              <a class="block px-4 py-2 text-sm text-dark-heading hover:bg-bg-light hover:text-brand-red transition-colors" href="get-involved.html#volunteer">Volunteer With Us</a>
+              <a class="block px-4 py-2 text-sm text-dark-heading hover:bg-bg-light hover:text-brand-red transition-colors" href="get-involved.html#sponsorship">Sponsorship &amp; Advertising</a>
+              <a class="block px-4 py-2 text-sm text-dark-heading hover:bg-bg-light hover:text-brand-red transition-colors" href="tamil-school-sponsors.html">Our Sponsors</a>
+            </div>
           </div>
         </div>
 
-        <a class="text-dark-heading font-medium text-sm hover:text-brand-red transition-colors pb-1" href="free-learning-materials.html">FREE Materials</a>
+        <div class="py-2"><a class="inline-flex items-center font-label-md text-sm hover:text-brand-red transition-colors pb-1 whitespace-nowrap text-brand-red border-b-2 border-brand-red font-semibold" href="contact.html" aria-current="page">Contact</a></div>
       </div>
 
-      <!-- Action Buttons & Hamburger Menu -->
-      <div class="flex items-center gap-4">
-        <a href="teach-with-arivakam.html" class="hidden sm:block border border-dark-heading text-dark-heading px-5 py-2 rounded-full font-semibold text-xs hover:bg-bg-light hover:border-brand-red hover:text-brand-red transition-all duration-300 whitespace-nowrap shadow-sm hover:shadow-md">
-          Become a Teacher
-        </a>
-        <a href="student-registration.html" class="bg-btn-red hover:bg-btn-red-dark text-white px-5 py-2 rounded-full font-bold text-xs transition-all shadow-md hover:shadow-lg whitespace-nowrap hover:scale-105 active:scale-95 duration-200 btn-shimmer-sweep">
-          Register Now
-        </a>
-        <button id="hamburger-btn" class="lg:hidden flex items-center text-dark-heading hover:text-brand-red focus:outline-none" aria-label="Toggle Navigation">
+      <!-- Register Now Dropdown CTA & Hamburger -->
+      <div class="flex items-center gap-3 shrink-0">
+        <div class="relative group py-1 hidden sm:block">
+          <a href="student-registration.html" aria-haspopup="true" class="bg-btn-red hover:bg-btn-red-dark text-white px-4 xl:px-5 py-2.5 rounded-full font-label-md text-xs xl:text-sm font-bold transition-all shadow-md hover:shadow-lg whitespace-nowrap inline-flex items-center gap-1 duration-200 btn-shimmer-sweep">
+            <span>Register Now</span>
+            <span class="material-symbols-outlined text-sm transition-transform group-hover:rotate-180">expand_more</span>
+          </a>
+          <div class="absolute top-full right-0 pt-1.5 hidden group-hover:block group-focus-within:block w-52 z-50">
+            <div class="bg-white shadow-xl rounded-xl border border-gray-200/80 py-2">
+              <a class="block px-4 py-2 text-sm text-dark-heading hover:bg-bg-light hover:text-brand-red transition-colors" href="student-registration.html">Student Registration</a>
+              <a class="block px-4 py-2 text-sm text-dark-heading hover:bg-bg-light hover:text-brand-red transition-colors" href="teach-with-arivakam.html">Teacher Registration</a>
+            </div>
+          </div>
+        </div>
+        <button id="hamburger-btn" type="button" class="lg:hidden flex items-center text-dark-heading hover:text-brand-red cursor-pointer" aria-label="Toggle Navigation" aria-expanded="false" aria-controls="mobile-drawer">
           <span class="material-symbols-outlined text-3xl">menu</span>
         </button>
       </div>
     </div>
 
     <!-- Mobile Drawer Navigation -->
-    <div id="mobile-drawer" class="hidden lg:hidden w-full bg-white border-t border-gray-200 py-4 px-6 sm:px-10 shadow-xl max-h-[80vh] overflow-y-auto">
-      <div class="flex flex-col gap-2">
-        <a class="text-dark-heading font-semibold text-sm hover:text-brand-red py-2.5 border-b border-gray-100" href="index.html">Home</a>
-        <a class="text-dark-heading font-semibold text-sm hover:text-brand-red py-2.5 border-b border-gray-100" href="student-registration.html">Student Registration</a>
-        <a class="text-dark-heading font-semibold text-sm hover:text-brand-red py-2.5 border-b border-gray-100" href="teach-with-arivakam.html">Teacher Registration</a>
-        <a class="text-dark-heading font-semibold text-sm hover:text-brand-red py-2.5 border-b border-gray-100" href="upcoming-events.html">Upcoming Events</a>
-        <a class="text-dark-heading font-semibold text-sm hover:text-brand-red py-2.5 border-b border-gray-100" href="arivakam-community.html">Our Pictures</a>
-        <a class="text-dark-heading font-semibold text-sm hover:text-brand-red py-2.5 border-b border-gray-100" href="photo-albums.html">Photo Albums</a>
-        <a class="text-dark-heading font-semibold text-sm hover:text-brand-red py-2.5 border-b border-gray-100" href="volunteer-with-us.html">Volunteer With Us</a>
-        <a class="text-dark-heading font-semibold text-sm hover:text-brand-red py-2.5 border-b border-gray-100" href="advertise-your-business.html">Advertise Business</a>
-        <a class="text-dark-heading font-semibold text-sm hover:text-brand-red py-2.5 border-b border-gray-100" href="tamil-school-sponsors.html">Our Sponsors</a>
-        <a class="text-dark-heading font-semibold text-sm hover:text-brand-red py-2.5 border-b border-gray-100" href="free-learning-materials.html">FREE Learning Materials</a>
-        <a class="sm:hidden text-center border border-dark-heading text-dark-heading py-2.5 rounded-full font-bold text-xs hover:bg-bg-light transition-colors mt-2" href="teach-with-arivakam.html">
-          Become a Teacher
-        </a>
+    <div id="mobile-drawer" class="hidden lg:hidden w-full bg-white border-t border-gray-200 py-4 px-6 sm:px-10 max-h-[82vh] overflow-y-auto shadow-inner">
+      <div class="flex flex-col gap-4">
+        <div>
+          <div class="text-[11px] font-bold uppercase tracking-wider text-sub-gray mb-1">Explore</div>
+          <div class="flex flex-col">
+            <a class="text-dark-heading font-medium hover:text-brand-red py-2 transition-colors border-b border-gray-100 text-sm" href="index.html">Home</a>
+            <a class="text-dark-heading font-medium hover:text-brand-red py-2 transition-colors border-b border-gray-100 text-sm" href="programs.html">Programs</a>
+            <a class="text-dark-heading font-medium hover:text-brand-red py-2 transition-colors border-b border-gray-100 text-sm" href="free-learning-materials.html">Resources</a>
+            <a class="text-brand-red font-bold py-2 transition-colors border-b border-gray-100 text-sm" href="contact.html" aria-current="page">Contact</a>
+          </div>
+        </div>
+
+        <div>
+          <div class="text-[11px] font-bold uppercase tracking-wider text-sub-gray mb-1">About &amp; Community</div>
+          <div class="flex flex-col">
+            <a class="text-dark-heading font-medium hover:text-brand-red py-2 transition-colors border-b border-gray-100 text-sm" href="about-us.html">About Us</a>
+            <a class="text-dark-heading font-medium hover:text-brand-red py-2 transition-colors border-b border-gray-100 text-sm" href="upcoming-events.html">Events &amp; Calendar</a>
+            <a class="text-dark-heading font-medium hover:text-brand-red py-2 transition-colors border-b border-gray-100 text-sm" href="gallery.html">Gallery</a>
+            <a class="text-dark-heading font-medium hover:text-brand-red py-2 transition-colors border-b border-gray-100 text-sm" href="index.html#locations-section">Find a School</a>
+          </div>
+        </div>
+
+        <div>
+          <div class="text-[11px] font-bold uppercase tracking-wider text-sub-gray mb-1">Get Involved</div>
+          <div class="flex flex-col">
+            <a class="text-dark-heading font-medium hover:text-brand-red py-2 transition-colors border-b border-gray-100 text-sm" href="teach-with-arivakam.html">Teach With Us</a>
+            <a class="text-dark-heading font-medium hover:text-brand-red py-2 transition-colors border-b border-gray-100 text-sm" href="get-involved.html#volunteer">Volunteer With Us</a>
+            <a class="text-dark-heading font-medium hover:text-brand-red py-2 transition-colors border-b border-gray-100 text-sm" href="get-involved.html#sponsorship">Sponsorship &amp; Advertising</a>
+            <a class="text-dark-heading font-medium hover:text-brand-red py-2 transition-colors border-b border-gray-100 text-sm" href="tamil-school-sponsors.html">Our Sponsors</a>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+          <a class="text-center bg-btn-red text-white py-3 rounded-full font-bold text-sm shadow-sm hover:bg-btn-red-dark transition-colors" href="student-registration.html">Student Registration</a>
+          <a class="text-center border border-dark-heading text-dark-heading py-3 rounded-full font-bold text-sm hover:bg-bg-light transition-colors" href="teach-with-arivakam.html">Teacher Registration</a>
+        </div>
       </div>
     </div>
   </nav>
@@ -312,61 +418,37 @@
       <div class="flex flex-wrap items-center gap-3">
         <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-red/15 text-brand-red text-xs font-bold border border-brand-red/30 backdrop-blur-md shadow-sm">
           <span class="w-2 h-2 rounded-full bg-brand-red animate-ping"></span>
-          We Welcome Your Inquiries
-        </span>
-        <span class="px-3.5 py-1 rounded-full bg-white/10 text-gray-300 text-xs font-medium border border-white/15">
-          18+ Years Serving Diaspora Families Since 2008
+          Get In Touch
         </span>
       </div>
 
       <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold font-title leading-tight tracking-tight">
-        Connect With <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-red via-rose-400 to-amber-300">Arivakam Academy</span>
+        Contact <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-red via-rose-400 to-amber-300">Us</span>
       </h1>
       
       <p class="text-gray-300 text-base md:text-lg max-w-3xl leading-relaxed">
-        Whether you have questions about student enrollment, curriculum standards, teacher career opportunities, campus locations, or sponsoring community cultural events, our dedicated administration team is here for you.
+        Have a question about Tamil classes, registration, events or getting involved? We're happy to help.
       </p>
-
-      <!-- Key Contact Stats -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 max-w-4xl">
-        <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5 backdrop-blur-sm">
-          <div class="text-brand-red font-bold text-xs uppercase tracking-wider">Fast Response</div>
-          <div class="text-white text-xs font-medium mt-0.5">Within 24 Hours</div>
-        </div>
-        <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5 backdrop-blur-sm">
-          <div class="text-brand-red font-bold text-xs uppercase tracking-wider">Central Phone</div>
-          <div class="text-white text-xs font-medium mt-0.5">416-849-9890</div>
-        </div>
-        <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5 backdrop-blur-sm">
-          <div class="text-brand-red font-bold text-xs uppercase tracking-wider">Active Campus Hubs</div>
-          <div class="text-white text-xs font-medium mt-0.5">30+ Across GTA &amp; Virtual</div>
-        </div>
-        <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5 backdrop-blur-sm">
-          <div class="text-brand-red font-bold text-xs uppercase tracking-wider">Office Hours</div>
-          <div class="text-white text-xs font-medium mt-0.5">Mon–Fri 9am–5pm EST</div>
-        </div>
-      </div>
     </div>
   </section>
 
   <!-- ══════════════════════════════════════════════════
-       4 Contact Channels Strip
+       3 Contact Channels Strip
   ══════════════════════════════════════════════════ -->
   <section class="py-12 md:py-16 px-6 sm:px-10 md:px-16 lg:px-20 xl:px-24 -mt-10 relative z-20">
-    <div class="max-w-screen-2xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+    <div class="max-w-screen-2xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-6">
       
-      <!-- Card 1: Phone -->
+      <!-- Card 1: Call Us -->
       <div class="bg-white rounded-3xl p-6 border border-gray-200/80 shadow-lg running-border-card reveal-on-scroll">
         <div class="w-12 h-12 rounded-2xl bg-brand-red/10 text-brand-red flex items-center justify-center mb-4">
           <span class="material-symbols-outlined text-2xl">call</span>
         </div>
-        <span class="text-[11px] font-bold uppercase tracking-wider text-brand-red">Telephone Support</span>
+        <span class="text-[11px] font-bold uppercase tracking-wider text-brand-red">Call Us</span>
         <h3 class="text-lg font-bold font-title text-dark-heading mt-1">416-849-9890</h3>
         <p class="text-xs text-body-gray mt-2 leading-relaxed">
-          Direct telephone helpline for admissions, class questions, and teacher coordination.
+          Speak with our head office team for questions about classes, registration, or programs.
         </p>
-        <div class="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-xs">
-          <span class="text-sub-gray font-medium">Fax: 416-613-1890</span>
+        <div class="mt-4 pt-3 border-t border-gray-100 flex items-center justify-end text-xs">
           <a href="tel:4168499890" class="text-brand-red font-bold hover:underline flex items-center gap-1">
             <span>Call Now</span>
             <span class="material-symbols-outlined text-xs">arrow_forward</span>
@@ -374,18 +456,17 @@
         </div>
       </div>
 
-      <!-- Card 2: Email -->
+      <!-- Card 2: Email Us -->
       <div class="bg-white rounded-3xl p-6 border border-gray-200/80 shadow-lg running-border-card reveal-on-scroll delay-75">
         <div class="w-12 h-12 rounded-2xl bg-blue-500/10 text-blue-600 flex items-center justify-center mb-4">
           <span class="material-symbols-outlined text-2xl">mail</span>
         </div>
-        <span class="text-[11px] font-bold uppercase tracking-wider text-blue-600">Email Inquiries</span>
+        <span class="text-[11px] font-bold uppercase tracking-wider text-blue-600">Email Us</span>
         <h3 class="text-lg font-bold font-title text-dark-heading mt-1">info@arivakam.org</h3>
         <p class="text-xs text-body-gray mt-2 leading-relaxed">
-          Submit curriculum inquiries, registration requests, or event collaboration proposals.
+          Send us your questions about enrollment, events, teaching, or volunteering.
         </p>
-        <div class="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-xs">
-          <span class="text-sub-gray font-medium">Response within 24h</span>
+        <div class="mt-4 pt-3 border-t border-gray-100 flex items-center justify-end text-xs">
           <a href="mailto:info@arivakam.org" class="text-brand-red font-bold hover:underline flex items-center gap-1">
             <span>Send Email</span>
             <span class="material-symbols-outlined text-xs">arrow_forward</span>
@@ -398,34 +479,18 @@
         <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 text-emerald-600 flex items-center justify-center mb-4">
           <span class="material-symbols-outlined text-2xl">location_on</span>
         </div>
-        <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-600">Head Office Campus</span>
+        <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-600">Head Office</span>
         <h3 class="text-lg font-bold font-title text-dark-heading mt-1">Scarborough, ON</h3>
         <p class="text-xs text-body-gray mt-2 leading-relaxed">
-          Scarborough, ON M1H 2X1, Greater Toronto Area, Ontario, Canada.
+          705 Progress Avenue, Unit 105, Scarborough, ON M1H 2X1, Canada
         </p>
         <div class="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-xs">
-          <span class="text-sub-gray font-medium">Non-Profit Reg. 13C47C</span>
-          <a href="#campus-directory" class="text-brand-red font-bold hover:underline flex items-center gap-1">
-            <span>View Hubs</span>
-            <span class="material-symbols-outlined text-xs">arrow_forward</span>
+          <a href="https://maps.google.com/?q=705+Progress+Avenue+Unit+105+Scarborough+ON+M1H+2X1" target="_blank" rel="noopener noreferrer" class="text-brand-red font-bold hover:underline flex items-center gap-1">
+            <span>Get Directions</span>
+            <span class="material-symbols-outlined text-xs">open_in_new</span>
           </a>
-        </div>
-      </div>
-
-      <!-- Card 4: Global Online Academy -->
-      <div class="bg-white rounded-3xl p-6 border border-gray-200/80 shadow-lg running-border-card reveal-on-scroll delay-225">
-        <div class="w-12 h-12 rounded-2xl bg-purple-500/10 text-purple-600 flex items-center justify-center mb-4">
-          <span class="material-symbols-outlined text-2xl">language</span>
-        </div>
-        <span class="text-[11px] font-bold uppercase tracking-wider text-purple-600">Global Virtual Classes</span>
-        <h3 class="text-lg font-bold font-title text-dark-heading mt-1">Worldwide Virtual</h3>
-        <p class="text-xs text-body-gray mt-2 leading-relaxed">
-          Interactive digital classrooms for students across Canada, USA, UK, Europe, &amp; Australia.
-        </p>
-        <div class="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-xs">
-          <span class="text-sub-gray font-medium">Flexible Weekend Times</span>
-          <a href="student-registration.html" class="text-brand-red font-bold hover:underline flex items-center gap-1">
-            <span>Register</span>
+          <a href="about-us.html" class="text-dark-heading font-bold hover:text-brand-red hover:underline flex items-center gap-1">
+            <span>Learn More</span>
             <span class="material-symbols-outlined text-xs">arrow_forward</span>
           </a>
         </div>
@@ -435,23 +500,23 @@
   </section>
 
   <!-- ══════════════════════════════════════════════════
-       Main Inquiries Form & Campus Schedule
+       Main Inquiries Form & Head Office
   ══════════════════════════════════════════════════ -->
-  <section class="py-12 md:py-20 px-6 sm:px-10 md:px-16 lg:px-20 xl:px-24 bg-white">
+  <section class="py-12 md:py-20 px-6 sm:px-10 md:px-16 lg:px-20 xl:px-24 bg-white overflow-x-hidden">
     <div class="max-w-screen-2xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
       
       <!-- Left Column: Form -->
-      <div class="lg:col-span-7 bg-[#fbfbfe] rounded-3xl p-8 md:p-10 border border-gray-200/80 shadow-lg reveal-left">
+      <div class="lg:col-span-7 bg-[#fbfbfe] rounded-3xl p-6 sm:p-8 md:p-10 border border-gray-200/80 shadow-lg reveal-left">
         <div class="space-y-3 mb-8">
           <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-brand-red/10 text-brand-red text-xs font-bold">
             <span class="material-symbols-outlined text-sm">send</span>
-            Direct Admissions &amp; Support Form
+            Send Us a Message
           </span>
           <h2 class="text-2xl sm:text-3xl font-bold font-title text-dark-heading">
-            Send Us an Instant Message
+            Send Us a Message
           </h2>
           <p class="text-body-gray text-xs sm:text-sm leading-relaxed">
-            Fill out the details below and an academy coordinator will follow up with you by phone or email within one business day.
+            Fill out the form below and our team will get back to you.
           </p>
         </div>
 
@@ -459,71 +524,50 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label class="block text-xs font-bold text-dark-heading uppercase tracking-wider mb-1.5" for="contact-name">
-                Your Full Name <span class="text-brand-red">*</span>
+                Name <span class="text-brand-red">*</span>
               </label>
-              <input type="text" id="contact-name" required placeholder="e.g. Priyanthi Selvakumar" class="w-full px-4 py-3 rounded-2xl border border-gray-300 focus:border-brand-red focus:ring-2 focus:ring-brand-red/20 outline-none text-xs transition-all bg-white">
+              <input type="text" id="contact-name" required placeholder="Your Full Name" class="w-full px-4 py-3 rounded-2xl border border-gray-300 focus:border-brand-red focus:ring-2 focus:ring-brand-red/20 outline-none text-xs transition-all bg-white">
             </div>
+            <div>
+              <label class="block text-xs font-bold text-dark-heading uppercase tracking-wider mb-1.5" for="contact-email">
+                Email <span class="text-brand-red">*</span>
+              </label>
+              <input type="email" id="contact-email" required placeholder="name@example.com" class="w-full px-4 py-3 rounded-2xl border border-gray-300 focus:border-brand-red focus:ring-2 focus:ring-brand-red/20 outline-none text-xs transition-all bg-white">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label class="block text-xs font-bold text-dark-heading uppercase tracking-wider mb-1.5" for="contact-phone">
                 Phone Number <span class="text-brand-red">*</span>
               </label>
               <input type="tel" id="contact-phone" required placeholder="e.g. 416-555-0192" class="w-full px-4 py-3 rounded-2xl border border-gray-300 focus:border-brand-red focus:ring-2 focus:ring-brand-red/20 outline-none text-xs transition-all bg-white">
             </div>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label class="block text-xs font-bold text-dark-heading uppercase tracking-wider mb-1.5" for="contact-email">
-                Email Address <span class="text-brand-red">*</span>
-              </label>
-              <input type="email" id="contact-email" required placeholder="name@example.com" class="w-full px-4 py-3 rounded-2xl border border-gray-300 focus:border-brand-red focus:ring-2 focus:ring-brand-red/20 outline-none text-xs transition-all bg-white">
-            </div>
             <div>
               <label class="block text-xs font-bold text-dark-heading uppercase tracking-wider mb-1.5" for="contact-topic">
                 Inquiry Topic <span class="text-brand-red">*</span>
               </label>
               <select id="contact-topic" required class="w-full px-4 py-3 rounded-2xl border border-gray-300 focus:border-brand-red focus:ring-2 focus:ring-brand-red/20 outline-none text-xs transition-all bg-white">
-                <option value="student-admission">Student Admission &amp; Grade Placement</option>
-                <option value="teach-registration">Teacher Career Application</option>
-                <option value="volunteer-hours">High School Volunteer Hours</option>
-                <option value="sponsorship">Event Sponsorship &amp; Advertising</option>
-                <option value="speech-competition">Speech &amp; Art Competitions</option>
-                <option value="other-general">General Academy Inquiry</option>
+                <option value="registration-classes">Registration and Classes</option>
+                <option value="teaching">Teaching</option>
+                <option value="volunteering">Volunteering</option>
+                <option value="events-competitions">Events and Competitions</option>
+                <option value="sponsorship">Sponsorship</option>
+                <option value="general-inquiry">General Inquiry</option>
               </select>
             </div>
           </div>
 
           <div>
-            <label class="block text-xs font-bold text-dark-heading uppercase tracking-wider mb-1.5" for="contact-location">
-              Preferred Campus Hub
-            </label>
-            <select id="contact-location" class="w-full px-4 py-3 rounded-2xl border border-gray-300 focus:border-brand-red focus:ring-2 focus:ring-brand-red/20 outline-none text-xs transition-all bg-white">
-              <option value="scarborough">Scarborough Central Campus</option>
-              <option value="markham">Markham &amp; Unionville Hub</option>
-              <option value="brampton">Brampton &amp; Peel Hub</option>
-              <option value="mississauga">Mississauga Campus</option>
-              <option value="virtual-canada">Global Virtual Academy (Canada / USA / Worldwide)</option>
-              <option value="not-sure">I'm Not Sure Yet / Need Advice</option>
-            </select>
-          </div>
-
-          <div>
             <label class="block text-xs font-bold text-dark-heading uppercase tracking-wider mb-1.5" for="contact-message">
-              How Can We Help You? <span class="text-brand-red">*</span>
+              Message <span class="text-brand-red">*</span>
             </label>
-            <textarea id="contact-message" rows="4" required placeholder="Please let us know your child's age, prior Tamil background, or any specific questions about our classes or events..." class="w-full px-4 py-3 rounded-2xl border border-gray-300 focus:border-brand-red focus:ring-2 focus:ring-brand-red/20 outline-none text-xs transition-all bg-white"></textarea>
-          </div>
-
-          <div class="flex items-center gap-3">
-            <input type="checkbox" id="contact-consent" required class="rounded border-gray-300 text-brand-red focus:ring-brand-red">
-            <label for="contact-consent" class="text-[11px] text-body-gray">
-              I consent to Arivakam contacting me regarding my inquiry pursuant to the <a href="privacy-policy.html" class="text-brand-red underline">Privacy Policy</a>.
-            </label>
+            <textarea id="contact-message" rows="4" required placeholder="How can we help you?" class="w-full px-4 py-3 rounded-2xl border border-gray-300 focus:border-brand-red focus:ring-2 focus:ring-brand-red/20 outline-none text-xs transition-all bg-white"></textarea>
           </div>
 
           <button type="submit" id="submit-btn" class="w-full py-3.5 px-6 rounded-2xl bg-btn-red hover:bg-btn-red-dark text-white font-bold text-xs uppercase tracking-wider shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2 btn-shimmer-sweep active:scale-98">
             <span class="material-symbols-outlined text-base">send</span>
-            <span>Submit Message to Admissions Desk</span>
+            <span>Send Message</span>
           </button>
         </form>
 
@@ -531,15 +575,15 @@
         <div id="contact-success" class="hidden mt-6 p-6 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 space-y-2">
           <div class="flex items-center gap-2 font-bold text-sm">
             <span class="material-symbols-outlined text-emerald-600 text-xl">check_circle</span>
-            Thank you! Your message has been received.
+            Thank you for contacting Arivakam.
           </div>
           <p class="text-xs text-emerald-800 leading-relaxed">
-            Our admissions registrar will review your inquiry and follow up within 24 hours. A copy of this confirmation has been prepared for our team.
+            Your message has been received. Our team will contact you!
           </p>
         </div>
       </div>
 
-      <!-- Right Column: Campus Details & Office Hours -->
+      <!-- Right Column: Head Office Details -->
       <div class="lg:col-span-5 space-y-6 reveal-right">
         
         <!-- Central Office Card -->
@@ -549,41 +593,23 @@
               <span class="material-symbols-outlined text-xl">home_work</span>
             </div>
             <div>
-              <h3 class="font-title text-lg font-bold text-white">Central Head Office</h3>
-              <p class="text-xs text-gray-400">Non-Profit Reg. No. 13C47C</p>
+              <h3 class="font-title text-lg font-bold text-white">Head Office</h3>
+              <p class="text-xs text-gray-400">Arivakam Tamil Cultural Academy</p>
             </div>
           </div>
 
           <div class="space-y-3 text-xs text-gray-200 border-t border-white/10 pt-4 leading-relaxed">
             <div class="flex items-start gap-3">
               <span class="material-symbols-outlined text-brand-red text-base shrink-0 mt-0.5">pin_drop</span>
-              <span>Scarborough, ON M1H 2X1, Greater Toronto Area, Ontario, Canada</span>
+              <span>705 Progress Avenue, Unit 105, Scarborough, ON M1H 2X1, Canada</span>
             </div>
             <div class="flex items-center gap-3">
               <span class="material-symbols-outlined text-brand-red text-base shrink-0">phone</span>
               <span>Tel: 416-849-9890</span>
             </div>
             <div class="flex items-center gap-3">
-              <span class="material-symbols-outlined text-brand-red text-base shrink-0">fax</span>
-              <span>Fax: 416-613-1890</span>
-            </div>
-            <div class="flex items-center gap-3">
               <span class="material-symbols-outlined text-brand-red text-base shrink-0">mail</span>
               <span>Email: <a href="mailto:info@arivakam.org" class="text-brand-red hover:underline">info@arivakam.org</a></span>
-            </div>
-          </div>
-
-          <div class="mt-6 pt-4 border-t border-white/10">
-            <h4 class="font-bold text-xs uppercase tracking-wider text-amber-300 mb-2">Weekly Office Hours</h4>
-            <div class="space-y-1.5 text-xs text-gray-300">
-              <div class="flex justify-between">
-                <span>Monday – Friday:</span>
-                <span class="font-semibold text-white">9:00 AM – 5:00 PM EST</span>
-              </div>
-              <div class="flex justify-between">
-                <span>Saturday – Sunday:</span>
-                <span class="font-semibold text-white">8:30 AM – 4:00 PM (Class Hours)</span>
-              </div>
             </div>
           </div>
         </div>
@@ -611,103 +637,212 @@
     </div>
   </section>
 
-  <!-- ══════════════════════════════════════════════════
-       Campus Locations Directory
-  ══════════════════════════════════════════════════ -->
-  <section id="campus-directory" class="py-16 md:py-24 px-6 sm:px-10 md:px-16 lg:px-20 xl:px-24 bg-[#f8f9fc]">
-    <div class="max-w-screen-2xl mx-auto space-y-10">
-      
-      <div class="text-center max-w-2xl mx-auto space-y-3">
-        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-red/10 text-brand-red text-xs font-bold">
-          <span class="material-symbols-outlined text-sm">hub</span>
-          Regional Presence
-        </span>
-        <h2 class="text-3xl sm:text-4xl font-bold font-title text-dark-heading">
-          Our Greater Toronto Campus Hubs
-        </h2>
-        <p class="text-body-gray text-xs sm:text-sm leading-relaxed">
-          Over 30 class centers and digital pods serving community families across Ontario and international students online.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+    <!-- Section 6: Find a Tamil School Near You (City-Level Map & Inquiry Form) -->
+    <section id="locations-section" class="py-section-gap px-6 sm:px-10 md:px-16 lg:px-20 xl:px-24 bg-white font-sans">
+      <div class="max-w-screen-2xl mx-auto">
         
-        <!-- Scarborough Hub -->
-        <div class="bg-white rounded-3xl p-6 border border-gray-200/80 shadow-md running-border-card reveal-on-scroll">
-          <div class="flex items-center justify-between mb-3">
-            <span class="px-3 py-1 rounded-full bg-brand-red/10 text-brand-red text-[11px] font-bold">East GTA</span>
-            <span class="material-symbols-outlined text-brand-red">school</span>
+        <!-- Section Header -->
+        <div class="reveal-on-scroll text-center max-w-3xl mx-auto mb-12">
+          <div class="inline-flex flex-wrap items-center justify-center gap-2 mb-3">
+            <span class="px-4 py-1.5 rounded-full bg-brand-red/10 text-brand-red font-label-sm text-xs font-semibold border border-brand-red/20 shadow-sm">
+              200+ Schools Across North America
+            </span>
+            <span class="px-4 py-1.5 rounded-full bg-bg-light text-dark-heading font-label-sm text-xs font-semibold border border-gray-200 shadow-sm">
+              39+ Cities &amp; Regions Served
+            </span>
           </div>
-          <h3 class="font-title text-lg font-bold text-dark-heading">Scarborough Hub</h3>
-          <p class="text-xs text-body-gray mt-1 leading-relaxed">
-            Central administrative academy with beginner, intermediate, and Grade 8 graduation divisions.
+          <h2 class="font-serif font-headline-sm text-[30px] md:text-headline-md text-dark-heading mb-3 leading-tight">
+            Find a Tamil School Near You
+          </h2>
+          <p class="font-sans text-xs md:text-sm text-body-gray leading-relaxed max-w-2xl mx-auto">
+            Tell us where you live, and we can help you find a suitable class.
           </p>
-          <div class="mt-4 pt-3 border-t border-gray-100 text-xs text-dark-heading space-y-1">
-            <div class="font-semibold">Schedule: Saturday &amp; Sunday</div>
-            <div class="text-sub-gray">Morning: 9:00 AM – 12:00 PM</div>
-            <div class="text-sub-gray">Afternoon: 1:00 PM – 4:00 PM</div>
-          </div>
         </div>
 
-        <!-- Markham Hub -->
-        <div class="bg-white rounded-3xl p-6 border border-gray-200/80 shadow-md running-border-card reveal-on-scroll delay-75">
-          <div class="flex items-center justify-between mb-3">
-            <span class="px-3 py-1 rounded-full bg-blue-500/10 text-blue-600 text-[11px] font-bold">York Region</span>
-            <span class="material-symbols-outlined text-blue-600">school</span>
-          </div>
-          <h3 class="font-title text-lg font-bold text-dark-heading">Markham &amp; Unionville</h3>
-          <p class="text-xs text-body-gray mt-1 leading-relaxed">
-            Serving families in Markham, Stouffville, and Richmond Hill with intensive grammar and speaking modules.
-          </p>
-          <div class="mt-4 pt-3 border-t border-gray-100 text-xs text-dark-heading space-y-1">
-            <div class="font-semibold">Schedule: Saturday Mornings</div>
-            <div class="text-sub-gray">Class Pods: Grades 1 through 8</div>
-            <div class="text-sub-gray">Speech &amp; Oratory Coaching</div>
-          </div>
-        </div>
+        <div class="reveal-scale bg-white rounded-3xl shadow-xl border border-gray-200 overflow-hidden flex flex-col lg:flex-row">
+          
+          <!-- Left Panel: Location Inquiry Form (Width: lg:w-5/12) -->
+          <div class="p-6 md:p-8 lg:p-10 lg:w-5/12 flex flex-col justify-between bg-bg-light border-r border-gray-200">
+            <div>
+              <h3 class="font-bold text-base md:text-lg text-dark-heading font-serif mb-2">Location Inquiry</h3>
+              <p class="text-xs text-body-gray mb-5 leading-relaxed">
+                Complete the form below or select a city on the map, and our team will help match your child to a nearby class.
+              </p>
 
-        <!-- Peel Hub -->
-        <div class="bg-white rounded-3xl p-6 border border-gray-200/80 shadow-md running-border-card reveal-on-scroll delay-150">
-          <div class="flex items-center justify-between mb-3">
-            <span class="px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-600 text-[11px] font-bold">West GTA</span>
-            <span class="material-symbols-outlined text-emerald-600">school</span>
-          </div>
-          <h3 class="font-title text-lg font-bold text-dark-heading">Brampton &amp; Mississauga</h3>
-          <p class="text-xs text-body-gray mt-1 leading-relaxed">
-            Accessible facilities for Peel Region students with active cultural performance and arts components.
-          </p>
-          <div class="mt-4 pt-3 border-t border-gray-100 text-xs text-dark-heading space-y-1">
-            <div class="font-semibold">Schedule: Sunday Mornings</div>
-            <div class="text-sub-gray">Morning: 9:30 AM – 12:30 PM</div>
-            <div class="text-sub-gray">Cultural Dance &amp; Choir Labs</div>
-          </div>
-        </div>
+              <!-- Location Inquiry Form -->
+              <form id="intersection-locator-form" onsubmit="handleIntersectionSubmit(event)" class="space-y-4">
+                
+                <!-- Parent or Guardian Name -->
+                <div>
+                  <label for="locator-parent-name" class="block text-xs font-bold text-dark-heading uppercase tracking-wider mb-1">Parent or Guardian Name *</label>
+                  <input type="text" id="locator-parent-name" required placeholder="Full Name" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-gray-300 text-xs text-dark-heading focus:border-brand-red focus:outline-none focus:ring-1 focus:ring-brand-red transition-all input-focus-glow">
+                </div>
 
-        <!-- Global Virtual Hub -->
-        <div class="bg-white rounded-3xl p-6 border border-gray-200/80 shadow-md running-border-card reveal-on-scroll delay-225">
-          <div class="flex items-center justify-between mb-3">
-            <span class="px-3 py-1 rounded-full bg-purple-500/10 text-purple-600 text-[11px] font-bold">International</span>
-            <span class="material-symbols-outlined text-purple-600">devices</span>
-          </div>
-          <h3 class="font-title text-lg font-bold text-dark-heading">Global Virtual Campus</h3>
-          <p class="text-xs text-body-gray mt-1 leading-relaxed">
-            Live interactive digital learning with certified Tamil teachers for international &amp; remote students.
-          </p>
-          <div class="mt-4 pt-3 border-t border-gray-100 text-xs text-dark-heading space-y-1">
-            <div class="font-semibold">Schedule: Flexible Timezones</div>
-            <div class="text-sub-gray">EST, CST, PST, &amp; GMT Batches</div>
-            <div class="text-sub-gray">Small group 6:1 student ratio</div>
-          </div>
-        </div>
+                <!-- Nearest Major Intersection -->
+                <div>
+                  <label for="locator-intersection-input" class="block text-xs font-bold text-dark-heading uppercase tracking-wider mb-1">Nearest Major Intersection *</label>
+                  <div class="relative">
+                    <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-sub-gray text-base">alt_route</span>
+                    <input type="text" id="locator-intersection-input" required placeholder="e.g. Markham Rd &amp; Sheppard Ave" class="w-full pl-9 pr-3.5 py-2.5 rounded-xl bg-white border border-gray-300 text-xs text-dark-heading focus:border-brand-red focus:outline-none focus:ring-1 focus:ring-brand-red transition-all input-focus-glow">
+                  </div>
+                </div>
 
+                <!-- City or Region Search/Select -->
+                <div>
+                  <label for="locator-city-select" class="block text-xs font-bold text-dark-heading uppercase tracking-wider mb-1">City or Region *</label>
+                  <select id="locator-city-select" required class="w-full py-2.5 px-3.5 rounded-xl bg-white border border-gray-300 text-dark-heading font-sans text-xs font-semibold focus:border-brand-red focus:outline-none focus:ring-1 focus:ring-brand-red transition-all cursor-pointer input-focus-glow" onchange="syncRegionFromDropdown(this.value)">
+                    <option value="">-- Choose Your City or Region --</option>
+                    
+                    <optgroup label="GTA &amp; Surrounding Areas">
+                      <option value="Scarborough" data-map="Scarborough ON Canada" selected>Scarborough, ON (Multiple Locations)</option>
+                      <option value="North York" data-map="North York Toronto ON Canada">North York, ON</option>
+                      <option value="Toronto Downtown" data-map="Downtown Toronto ON Canada">Toronto (Downtown), ON</option>
+                      <option value="Markham" data-map="Markham ON Canada">Markham, ON</option>
+                      <option value="Richmond Hill" data-map="Richmond Hill ON Canada">Richmond Hill, ON</option>
+                      <option value="Vaughan" data-map="Vaughan ON Canada">Vaughan, ON</option>
+                      <option value="Stouffville" data-map="Stouffville ON Canada">Stouffville, ON</option>
+                      <option value="Etobicoke" data-map="Etobicoke Toronto ON Canada">Etobicoke, ON</option>
+                    </optgroup>
+
+                    <optgroup label="Durham Region">
+                      <option value="Ajax" data-map="Ajax ON Canada">Ajax, ON</option>
+                      <option value="Pickering" data-map="Pickering ON Canada">Pickering, ON</option>
+                      <option value="Whitby" data-map="Whitby ON Canada">Whitby, ON</option>
+                      <option value="Oshawa" data-map="Oshawa ON Canada">Oshawa, ON</option>
+                      <option value="Courtice" data-map="Courtice ON Canada">Courtice, ON</option>
+                      <option value="Bowmanville" data-map="Bowmanville ON Canada">Bowmanville, ON</option>
+                      <option value="Newcastle" data-map="Newcastle ON Canada">Newcastle, ON</option>
+                    </optgroup>
+
+                    <optgroup label="Peel Region">
+                      <option value="Brampton" data-map="Brampton ON Canada">Brampton, ON</option>
+                      <option value="Mississauga" data-map="Mississauga ON Canada">Mississauga, ON</option>
+                      <option value="Caledon" data-map="Caledon ON Canada">Caledon, ON</option>
+                    </optgroup>
+
+                    <optgroup label="Simcoe Region">
+                      <option value="Barrie" data-map="Barrie ON Canada">Barrie, ON</option>
+                      <option value="Keswick" data-map="Keswick ON Canada">Keswick, ON</option>
+                      <option value="Innisfil" data-map="Innisfil ON Canada">Innisfil, ON</option>
+                      <option value="Bradford" data-map="Bradford ON Canada">Bradford, ON</option>
+                      <option value="Alliston" data-map="Alliston ON Canada">Alliston, ON</option>
+                    </optgroup>
+
+                    <optgroup label="Other Ontario Locations">
+                      <option value="Milton" data-map="Milton ON Canada">Milton, ON</option>
+                      <option value="Orangeville" data-map="Orangeville ON Canada">Orangeville, ON</option>
+                      <option value="Shelburne" data-map="Shelburne ON Canada">Shelburne, ON</option>
+                      <option value="Amaranth" data-map="Amaranth ON Canada">Amaranth, ON</option>
+                      <option value="Dundalk" data-map="Dundalk ON Canada">Dundalk, ON</option>
+                      <option value="Kitchener" data-map="Kitchener ON Canada">Kitchener, ON</option>
+                      <option value="Cambridge" data-map="Cambridge ON Canada">Cambridge, ON</option>
+                      <option value="Woodstock" data-map="Woodstock ON Canada">Woodstock, ON</option>
+                      <option value="Hamilton" data-map="Hamilton ON Canada">Hamilton, ON</option>
+                      <option value="Peterborough" data-map="Peterborough ON Canada">Peterborough, ON</option>
+                    </optgroup>
+
+                    <optgroup label="Other Canadian Provinces">
+                      <option value="Ottawa" data-map="Ottawa ON Canada">Ottawa, Ontario</option>
+                      <option value="Windsor" data-map="Windsor ON Canada">Windsor, Ontario</option>
+                      <option value="London" data-map="London ON Canada">London, Ontario</option>
+                      <option value="Cornwall" data-map="Cornwall ON Canada">Cornwall, Ontario</option>
+                      <option value="Burlington" data-map="Burlington ON Canada">Burlington, Ontario</option>
+                      <option value="Guelph" data-map="Guelph ON Canada">Guelph, Ontario</option>
+                      <option value="Montreal" data-map="Montreal QC Canada">Montreal, Quebec</option>
+                      <option value="Edmonton" data-map="Edmonton AB Canada">Edmonton, Alberta</option>
+                      <option value="Calgary" data-map="Calgary AB Canada">Calgary, Alberta</option>
+                      <option value="Winnipeg" data-map="Winnipeg MB Canada">Winnipeg, Manitoba</option>
+                      <option value="Saskatoon" data-map="Saskatoon SK Canada">Saskatoon, Saskatchewan</option>
+                      <option value="Vancouver" data-map="Vancouver BC Canada">Vancouver, British Columbia</option>
+                    </optgroup>
+
+                    <optgroup label="United States (USA)">
+                      <option value="Pittsburgh" data-map="Pittsburgh PA USA">Pittsburgh, USA</option>
+                      <option value="New Jersey" data-map="Edison New Jersey USA">New Jersey, USA</option>
+                      <option value="Niagara Falls USA" data-map="Niagara Falls NY USA">Niagara Falls, USA</option>
+                      <option value="Buffalo" data-map="Buffalo NY USA">Buffalo, USA</option>
+                    </optgroup>
+
+                    <optgroup label="ONLINE Virtual Academy">
+                      <option value="ONLINE" data-map="705 Progress Ave Scarborough ON Canada">ONLINE Virtual Live Zoom Classes</option>
+                    </optgroup>
+                  </select>
+                </div>
+
+                <!-- Phone -->
+                <div>
+                  <label for="locator-contact" class="block text-xs font-bold text-dark-heading uppercase tracking-wider mb-1">Phone *</label>
+                  <input type="tel" id="locator-contact" required placeholder="(416) 000-0000" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-gray-300 text-xs text-dark-heading focus:border-brand-red focus:outline-none focus:ring-1 focus:ring-brand-red transition-all input-focus-glow">
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="w-full bg-btn-red hover:bg-btn-red-dark text-white font-bold py-3.5 px-4 rounded-xl text-xs sm:text-sm shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer hover:scale-[1.01] active:scale-[0.99] btn-shimmer-sweep mt-2">
+                  <span>Submit</span>
+                  <span class="material-symbols-outlined text-base">arrow_forward</span>
+                </button>
+              </form>
+
+              <!-- Success Alert Box -->
+              <div id="locator-success-box" class="hidden mt-4 bg-emerald-50 border border-emerald-300 rounded-2xl p-4 text-emerald-900 transition-all">
+                <div class="flex items-start gap-2.5">
+                  <span class="material-symbols-outlined text-emerald-600 text-xl shrink-0">check_circle</span>
+                  <div class="text-xs leading-relaxed">
+                    <strong class="font-bold block mb-0.5">Submitted Successfully!</strong>
+                    Thank you for your inquiry. Our administration team will contact you with suitable class details shortly.
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Head Office Quick Info Note -->
+            <div class="pt-4 mt-4 border-t border-gray-200 text-xs text-body-gray flex items-center gap-2">
+              <span class="material-symbols-outlined text-brand-red text-sm">home_pin</span>
+              <span><strong>Head Office:</strong> 705 Progress Ave, Unit 105, Scarborough ON</span>
+            </div>
+          </div>
+
+          <!-- Right Panel: Full-Bleed Expansive Interactive City Map Display (Width: lg:w-7/12) -->
+          <div class="lg:w-7/12 relative min-h-[480px] lg:min-h-[580px] bg-gray-100 flex flex-col overflow-hidden">
+            <!-- Floating Frosted Glass City Badge -->
+            <div class="absolute top-4 left-4 right-4 z-[1000] bg-brand-navy/90 backdrop-blur-md px-4 py-3 rounded-2xl border border-white/20 text-white flex items-center shadow-xl text-xs pointer-events-auto">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="w-8 h-8 rounded-xl bg-brand-red/20 text-brand-red border border-brand-red/30 flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-base">location_on</span>
+                </span>
+                <div class="min-w-0">
+                  <div id="selected-branch-badge-name" class="font-bold text-xs sm:text-sm text-white truncate">Scarborough, ON</div>
+                  <div id="selected-branch-badge-sub" class="text-[10px] sm:text-[11px] text-gray-300 truncate">Arivakam classes available in this city</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Floating Scope Quick Switcher Pills (Bottom Right) -->
+            <div class="absolute bottom-4 right-4 z-[1000] flex flex-wrap gap-1 p-1 bg-white/95 backdrop-blur-md rounded-2xl border border-gray-200/80 shadow-lg pointer-events-auto text-xs">
+              <button type="button" onclick="setMapScope('gta')" id="scope-btn-gta" class="scope-pill-btn px-2.5 py-1 rounded-xl font-bold transition-all bg-brand-red text-white shadow-xs cursor-pointer">
+                GTA &amp; Surroundings (23)
+              </button>
+              <button type="button" onclick="setMapScope('ontario')" id="scope-btn-ontario" class="scope-pill-btn px-2.5 py-1 rounded-xl font-medium transition-all text-body-gray hover:text-dark-heading hover:bg-gray-100 cursor-pointer">
+                All Ontario (33)
+              </button>
+              <button type="button" onclick="setMapScope('all')" id="scope-btn-all" class="scope-pill-btn px-2.5 py-1 rounded-xl font-medium transition-all text-body-gray hover:text-dark-heading hover:bg-gray-100 cursor-pointer">
+                All North America (39)
+              </button>
+            </div>
+            
+            <!-- Leaflet Interactive Multi-Pin Map Canvas -->
+            <div id="all-locations-map" data-lenis-prevent="true" class="w-full h-full min-h-[480px] lg:min-h-[580px] flex-1 z-0"></div>
+          </div>
+
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+
 
   <!-- ══════════════════════════════════════════════════
        Frequently Asked Questions Accordion
   ══════════════════════════════════════════════════ -->
-  <section class="py-16 md:py-24 px-6 sm:px-10 md:px-16 lg:px-20 xl:px-24 bg-white">
+  <section class="py-16 md:py-24 px-6 sm:px-10 md:px-16 lg:px-20 xl:px-24 bg-[#f8f9fc]">
     <div class="max-w-screen-xl mx-auto space-y-10">
       
       <div class="text-center max-w-2xl mx-auto space-y-3">
@@ -728,44 +863,125 @@
         <!-- FAQ 1 -->
         <div class="border border-gray-200 rounded-2xl p-5 hover:border-brand-red/30 transition-all bg-white shadow-sm">
           <button class="w-full text-left font-bold text-sm text-dark-heading flex justify-between items-center" onclick="toggleFaq(this)">
-            <span>What age can children begin learning Tamil at Arivakam?</span>
+            <span>When Do Your Classes Take Place?</span>
             <span class="material-symbols-outlined text-brand-red text-xl transition-transform">expand_more</span>
           </button>
-          <div class="mt-3 text-xs text-body-gray leading-relaxed hidden">
-            Children can enroll starting from age 3 in our Mazhalai (Preschool/Junior Kindergarten) introductory pods. We utilize song, phonics, and play-based pedagogy before progressing into structured writing.
+          <div class="mt-3 text-xs text-body-gray leading-relaxed hidden space-y-1.5">
+            <p>Class times depend on which school you join.</p>
+            <p>Our classes can take place in the evenings during weekdays, or mornings, afternoons or evenings on weekends.</p>
           </div>
         </div>
 
         <!-- FAQ 2 -->
         <div class="border border-gray-200 rounded-2xl p-5 hover:border-brand-red/30 transition-all bg-white shadow-sm">
           <button class="w-full text-left font-bold text-sm text-dark-heading flex justify-between items-center" onclick="toggleFaq(this)">
-            <span>Are lessons conducted in-person, online, or both?</span>
+            <span>My Child Did Not Learn Tamil When They Were Younger, Can They Still Join?</span>
             <span class="material-symbols-outlined text-brand-red text-xl transition-transform">expand_more</span>
           </button>
-          <div class="mt-3 text-xs text-body-gray leading-relaxed hidden">
-            We provide both in-person weekend classes across our Greater Toronto Area locations (Scarborough, Markham, Brampton, Mississauga) and fully interactive online virtual classes for students located elsewhere across North America.
+          <div class="mt-3 text-xs text-body-gray leading-relaxed hidden space-y-1.5">
+            <p>Yes! We accept students from preschool to grade 8.</p>
+            <p>Students will be evaluated by their teacher on the first day to see their grade level.</p>
+            <p>For students who are beginning their Tamil education at an older age, we have beginner friendly books.</p>
           </div>
         </div>
 
         <!-- FAQ 3 -->
         <div class="border border-gray-200 rounded-2xl p-5 hover:border-brand-red/30 transition-all bg-white shadow-sm">
           <button class="w-full text-left font-bold text-sm text-dark-heading flex justify-between items-center" onclick="toggleFaq(this)">
-            <span>Can high school volunteers earn authenticated community hours?</span>
+            <span>How Can I Check The Progress Of My Child?</span>
             <span class="material-symbols-outlined text-brand-red text-xl transition-transform">expand_more</span>
           </button>
-          <div class="mt-3 text-xs text-body-gray leading-relaxed hidden">
-            Yes! High school students can volunteer as teacher aides, classroom coordinators, or event hosts and receive official signed verification letters fulfilling the 40-hour Ontario High School graduation requirement.
+          <div class="mt-3 text-xs text-body-gray leading-relaxed hidden space-y-1.5">
+            <p>We hold Parent Teacher Conferences to ensure parents are up to date with their child’s progress in our schools.</p>
+            <p>If you have questions about your child’s progress you can <a href="contact.html" class="text-brand-red font-semibold hover:underline">contact</a> your students' teacher or our head office anytime.</p>
           </div>
         </div>
 
         <!-- FAQ 4 -->
         <div class="border border-gray-200 rounded-2xl p-5 hover:border-brand-red/30 transition-all bg-white shadow-sm">
           <button class="w-full text-left font-bold text-sm text-dark-heading flex justify-between items-center" onclick="toggleFaq(this)">
-            <span>How are tuition fees handled and are tax receipts provided?</span>
+            <span>Do You Have Online Classes?</span>
             <span class="material-symbols-outlined text-brand-red text-xl transition-transform">expand_more</span>
           </button>
           <div class="mt-3 text-xs text-body-gray leading-relaxed hidden">
-            Arivakam Tamil Cultural Academy is a registered non-profit educational institution (Reg. No. 13C47C). Official receipts are provided for all registrations and tuition payments.
+            Yes, we offer in-person and online classes.
+          </div>
+        </div>
+
+        <!-- FAQ 5 -->
+        <div class="border border-gray-200 rounded-2xl p-5 hover:border-brand-red/30 transition-all bg-white shadow-sm">
+          <button class="w-full text-left font-bold text-sm text-dark-heading flex justify-between items-center" onclick="toggleFaq(this)">
+            <span>I Feel My Child Needs More Support In Class.</span>
+            <span class="material-symbols-outlined text-brand-red text-xl transition-transform">expand_more</span>
+          </button>
+          <div class="mt-3 text-xs text-body-gray leading-relaxed hidden">
+            If you notice your child is experiencing difficulty, please <a href="contact.html" class="text-brand-red font-semibold hover:underline">contact us</a> so we can see how to best support your child.
+          </div>
+        </div>
+
+        <!-- FAQ 6 -->
+        <div class="border border-gray-200 rounded-2xl p-5 hover:border-brand-red/30 transition-all bg-white shadow-sm">
+          <button class="w-full text-left font-bold text-sm text-dark-heading flex justify-between items-center" onclick="toggleFaq(this)">
+            <span>Can I Change My Child’s School?</span>
+            <span class="material-symbols-outlined text-brand-red text-xl transition-transform">expand_more</span>
+          </button>
+          <div class="mt-3 text-xs text-body-gray leading-relaxed hidden">
+            Yes. If you would like to change your child's school please <a href="contact.html" class="text-brand-red font-semibold hover:underline">contact our head office</a>.
+          </div>
+        </div>
+
+        <!-- FAQ 7 -->
+        <div class="border border-gray-200 rounded-2xl p-5 hover:border-brand-red/30 transition-all bg-white shadow-sm">
+          <button class="w-full text-left font-bold text-sm text-dark-heading flex justify-between items-center" onclick="toggleFaq(this)">
+            <span>Do You Have Training For Your Teachers?</span>
+            <span class="material-symbols-outlined text-brand-red text-xl transition-transform">expand_more</span>
+          </button>
+          <div class="mt-3 text-xs text-body-gray leading-relaxed hidden">
+            Yes! We have seminars and training for our teachers with topics ranging from: Tamil, teaching and technology.
+          </div>
+        </div>
+
+        <!-- FAQ 8 -->
+        <div class="border border-gray-200 rounded-2xl p-5 hover:border-brand-red/30 transition-all bg-white shadow-sm">
+          <button class="w-full text-left font-bold text-sm text-dark-heading flex justify-between items-center" onclick="toggleFaq(this)">
+            <span>How Do I Become A Teacher At Arivakam?</span>
+            <span class="material-symbols-outlined text-brand-red text-xl transition-transform">expand_more</span>
+          </button>
+          <div class="mt-3 text-xs text-body-gray leading-relaxed hidden">
+            Please <a href="teach-with-arivakam.html" class="text-brand-red font-semibold hover:underline">click here to register to become a teacher</a> and our head office will contact you.
+          </div>
+        </div>
+
+        <!-- FAQ 9 -->
+        <div class="border border-gray-200 rounded-2xl p-5 hover:border-brand-red/30 transition-all bg-white shadow-sm">
+          <button class="w-full text-left font-bold text-sm text-dark-heading flex justify-between items-center" onclick="toggleFaq(this)">
+            <span>When Do Your Workshops, Exams, Events And Competitions Take Place?</span>
+            <span class="material-symbols-outlined text-brand-red text-xl transition-transform">expand_more</span>
+          </button>
+          <div class="mt-3 text-xs text-body-gray leading-relaxed hidden">
+            You can find important dates in your child’s agenda, as well as “<a href="upcoming-events.html" class="text-brand-red font-semibold hover:underline">Upcoming Events</a>” section on our website.
+          </div>
+        </div>
+
+        <!-- FAQ 10 -->
+        <div class="border border-gray-200 rounded-2xl p-5 hover:border-brand-red/30 transition-all bg-white shadow-sm">
+          <button class="w-full text-left font-bold text-sm text-dark-heading flex justify-between items-center" onclick="toggleFaq(this)">
+            <span>How Do I Register My Child For Tamil School?</span>
+            <span class="material-symbols-outlined text-brand-red text-xl transition-transform">expand_more</span>
+          </button>
+          <div class="mt-3 text-xs text-body-gray leading-relaxed hidden">
+            <a href="student-registration.html" class="text-brand-red font-semibold hover:underline">Click here to complete the student registration form</a>. Once the form is complete, our head office will contact you.
+          </div>
+        </div>
+
+        <!-- FAQ 11 -->
+        <div class="border border-gray-200 rounded-2xl p-5 hover:border-brand-red/30 transition-all bg-white shadow-sm">
+          <button class="w-full text-left font-bold text-sm text-dark-heading flex justify-between items-center" onclick="toggleFaq(this)">
+            <span>Do You Offer Adult Tamil Classes?</span>
+            <span class="material-symbols-outlined text-brand-red text-xl transition-transform">expand_more</span>
+          </button>
+          <div class="mt-3 text-xs text-body-gray leading-relaxed hidden">
+            No. Arivakam’s focus is teaching students preschool to grade 8.
           </div>
         </div>
 
@@ -777,67 +993,67 @@
   <!-- ══════════════════════════════════════════════════
        Footer
   ══════════════════════════════════════════════════ -->
+      <!-- Standardized Footer -->
   <footer class="bg-brand-navy text-white pt-16 pb-8 border-t border-gray-800">
     <div class="max-w-screen-2xl mx-auto px-6 sm:px-10 md:px-16 lg:px-20 xl:px-24">
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-gray-800">
         <div>
-          <a href="index.html">
-            <img src="./Arivakam Logo.avif" alt="Arivakam Logo" class="h-12 w-auto mb-4 object-contain" decoding="async">
-          </a>
+          <img src="./Arivakam Logo.avif" alt="Arivakam Logo" class="h-12 w-auto mb-4 object-contain" decoding="async">
           <p class="text-xs text-gray-400 leading-relaxed mb-4">
-            Arivakam Tamil Cultural Academy is a registered non-profit educational institution dedicated to Tamil language, literature, arts, and cultural heritage across North America since 2008.
+            Arivakam Tamil Cultural Academy is a non-profit organization dedicated to preserving and promoting Tamil language, culture and history through education since 2008.
           </p>
-          <div class="flex items-center gap-2 text-xs text-brand-red font-semibold mb-3">
-            <span class="material-symbols-outlined text-sm">verified_user</span>
-            <span>Non-Profit Cultural Academy Reg. No. 13C47C</span>
-          </div>
           <div class="flex items-center gap-2.5">
-            <a href="https://facebook.com" target="_blank" rel="noopener" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-gray-300 hover:bg-brand-red hover:text-white transition-all border border-white/15" aria-label="Facebook">
+            <a href="https://www.facebook.com/arivakam.canada/" target="_blank" rel="noopener" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-gray-300 hover:bg-brand-red hover:text-white transition-all border border-white/15 hover:scale-110" aria-label="Facebook">
               <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
             </a>
-            <a href="https://instagram.com" target="_blank" rel="noopener" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-gray-300 hover:bg-brand-red hover:text-white transition-all border border-white/15" aria-label="Instagram">
+            <a href="https://www.instagram.com/arivakam/?hl=en" target="_blank" rel="noopener" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-gray-300 hover:bg-brand-red hover:text-white transition-all border border-white/15 hover:scale-110" aria-label="Instagram">
               <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
             </a>
-            <a href="https://youtube.com" target="_blank" rel="noopener" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-gray-300 hover:bg-brand-red hover:text-white transition-all border border-white/15" aria-label="YouTube">
+            <a href="https://www.youtube.com/@ArivakamTamilCulturalAcademy/featured" target="_blank" rel="noopener" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-gray-300 hover:bg-brand-red hover:text-white transition-all border border-white/15 hover:scale-110" aria-label="YouTube">
               <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
             </a>
-            <a href="https://linkedin.com" target="_blank" rel="noopener" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-gray-300 hover:bg-brand-red hover:text-white transition-all border border-white/15" aria-label="LinkedIn">
+            <a href="https://www.linkedin.com/company/arivakam-canada/" target="_blank" rel="noopener" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-gray-300 hover:bg-brand-red hover:text-white transition-all border border-white/15 hover:scale-110" aria-label="LinkedIn">
               <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            </a>
+            <a href="https://www.tiktok.com/@arivakam" target="_blank" rel="noopener" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-gray-300 hover:bg-brand-red hover:text-white transition-all border border-white/15 hover:scale-110" aria-label="TikTok">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.82.57-1.31 1.56-1.27 2.56.02.82.4 1.61 1.05 2.12.78.61 1.83.82 2.78.58 1.11-.27 2.05-1.14 2.37-2.22.18-.58.21-1.2.2-1.81V.02z"/></svg>
             </a>
           </div>
         </div>
         <div>
           <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-4 border-l-2 border-brand-red pl-2">Quick Links</h4>
           <ul class="space-y-2 text-xs text-gray-300">
-            <li><a href="index.html" class="hover:text-brand-red transition-colors">Home</a></li>
-            <li><a href="student-registration.html" class="hover:text-brand-red transition-colors">Student Registration</a></li>
-            <li><a href="teach-with-arivakam.html" class="hover:text-brand-red transition-colors">Become a Teacher</a></li>
-            <li><a href="upcoming-events.html" class="hover:text-brand-red transition-colors">Upcoming Events</a></li>
-            <li><a href="free-learning-materials.html" class="hover:text-brand-red transition-colors">FREE Learning Materials</a></li>
-            <li><a href="contact.html" class="text-brand-red font-bold">Contact Us</a></li>
+            <li><a href="about-us.html" class="hover:text-brand-red transition-colors">About Us</a></li>
+            <li><a href="student-registration.html" class="hover:text-brand-red transition-colors">Registration</a></li>
+            <li><a href="index.html#programs-section" class="hover:text-brand-red transition-colors">Programs</a></li>
+            <li><a href="upcoming-events.html" class="hover:text-brand-red transition-colors">Events</a></li>
+            <li><a href="free-learning-materials.html" class="hover:text-brand-red transition-colors">Free Resources</a></li>
+            <li><a href="contact.html" class="text-brand-red font-bold">Contact</a></li>
           </ul>
         </div>
         <div>
-          <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-4 border-l-2 border-brand-red pl-2">Community &amp; Partners</h4>
+          <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-4 border-l-2 border-brand-red pl-2">Get Involved</h4>
           <ul class="space-y-2 text-xs text-gray-300">
-            <li><a href="arivakam-community.html" class="hover:text-brand-red transition-colors">Our Pictures &amp; Gallery</a></li>
-            <li><a href="photo-albums.html" class="hover:text-brand-red transition-colors">Photo Albums</a></li>
-            <li><a href="volunteer-with-us.html" class="hover:text-brand-red transition-colors">Volunteer With Us</a></li>
-            <li><a href="advertise-your-business.html" class="hover:text-brand-red transition-colors">Sponsor Our Events</a></li>
+            <li><a href="teach-with-arivakam.html" class="hover:text-brand-red transition-colors">Teach With Us</a></li>
+            <li><a href="get-involved.html#volunteer" class="hover:text-brand-red transition-colors">Volunteer</a></li>
+            <li><a href="get-involved.html#sponsorship" class="hover:text-brand-red transition-colors">Sponsorship</a></li>
             <li><a href="tamil-school-sponsors.html" class="hover:text-brand-red transition-colors">Our Sponsors</a></li>
           </ul>
         </div>
         <div>
           <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-4 border-l-2 border-brand-red pl-2">Head Office</h4>
           <div class="text-xs text-gray-300 space-y-2">
+            <p>705 Progress Avenue, Unit 105</p>
             <p>Scarborough, ON M1H 2X1, Canada</p>
             <p>Tel: 416-849-9890 | Fax: 416-613-1890</p>
             <p>Email: <a href="mailto:info@arivakam.org" class="text-brand-red underline">info@arivakam.org</a></p>
-            <p class="pt-2 text-gray-400">Serving Toronto, Scarborough, Markham, Brampton, Mississauga, and Global Online Students.</p>
+            <div class="pt-2">
+              <a href="privacy-policy.html" class="text-gray-400 hover:text-white transition-colors">Privacy Policy</a>
+            </div>
           </div>
         </div>
       </div>
-            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-gray-500 gap-4">
+      <div class="pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-gray-500 gap-4">
         <div>2026 © Arivakam Tamil Cultural Academy. All Rights Reserved.</div>
         <div class="flex gap-4">
           <a href="contact.html" class="hover:text-white transition-colors">Contact Us</a>
@@ -1020,6 +1236,348 @@
         lenis.scrollTo(successBanner, { offset: -120 });
       }, 900);
     }
+  </script>
+
+  <script>
+    (function() {
+      const arivakamLocations = [
+        // GTA & Surrounding Areas (8)
+        { id: "Scarborough", name: "Scarborough", region: "gta", regionName: "GTA & Surroundings", lat: 43.7731, lng: -79.2578, address: "705 Progress Ave, Unit 105, Scarborough ON", isHeadOffice: true },
+        { id: "North York", name: "North York", region: "gta", regionName: "GTA & Surroundings", lat: 43.7615, lng: -79.4111, address: "Yonge & Sheppard Neighborhood Centers, North York ON" },
+        { id: "Toronto Downtown", name: "Toronto (Downtown)", region: "gta", regionName: "GTA & Surroundings", lat: 43.6532, lng: -79.3832, address: "Downtown Toronto Community Classrooms, ON" },
+        { id: "Markham", name: "Markham", region: "gta", regionName: "GTA & Surroundings", lat: 43.8561, lng: -79.3370, address: "McCowan & Hwy 7 Neighborhood Classrooms, Markham ON" },
+        { id: "Richmond Hill", name: "Richmond Hill", region: "gta", regionName: "GTA & Surroundings", lat: 43.8828, lng: -79.4403, address: "Yonge & Major Mackenzie Area, Richmond Hill ON" },
+        { id: "Vaughan", name: "Vaughan", region: "gta", regionName: "GTA & Surroundings", lat: 43.8563, lng: -79.5085, address: "Vaughan Metropolitan Cultural Center, ON" },
+        { id: "Stouffville", name: "Stouffville", region: "gta", regionName: "GTA & Surroundings", lat: 43.9706, lng: -79.2483, address: "Main St & 10th Line Classrooms, Whitchurch-Stouffville ON" },
+        { id: "Etobicoke", name: "Etobicoke", region: "gta", regionName: "GTA & Surroundings", lat: 43.6205, lng: -79.5132, address: "Islington & Bloor West Community Hub, Etobicoke ON" },
+
+        // Durham Region (7)
+        { id: "Ajax", name: "Ajax", region: "durham", regionName: "Durham Region", lat: 43.8509, lng: -79.0204, address: "Harwood Ave & Kingston Rd Center, Ajax ON" },
+        { id: "Pickering", name: "Pickering", region: "durham", regionName: "Durham Region", lat: 43.8384, lng: -79.0868, address: "Pickering Town Centre Community Class, Pickering ON" },
+        { id: "Whitby", name: "Whitby", region: "durham", regionName: "Durham Region", lat: 43.8975, lng: -78.9429, address: "Brock St & Dundas St Classrooms, Whitby ON" },
+        { id: "Oshawa", name: "Oshawa", region: "durham", regionName: "Durham Region", lat: 43.8971, lng: -78.8658, address: "Simcoe St & Bond St Learning Hub, Oshawa ON" },
+        { id: "Courtice", name: "Courtice", region: "durham", regionName: "Durham Region", lat: 43.9103, lng: -78.7844, address: "King St E Community Classes, Courtice ON" },
+        { id: "Bowmanville", name: "Bowmanville", region: "durham", regionName: "Durham Region", lat: 43.9142, lng: -78.6876, address: "Church St & Temperance St, Bowmanville ON" },
+        { id: "Newcastle", name: "Newcastle", region: "durham", regionName: "Durham Region", lat: 43.9056, lng: -78.5912, address: "King Ave Community Hub, Newcastle ON" },
+
+        // Peel Region (3)
+        { id: "Brampton", name: "Brampton", region: "peel", regionName: "Peel Region", lat: 43.7315, lng: -79.7624, address: "Steeles Ave & Hurontario St Classes, Brampton ON" },
+        { id: "Mississauga", name: "Mississauga", region: "peel", regionName: "Peel Region", lat: 43.5890, lng: -79.6441, address: "Square One Area & Dundas St Classrooms, Mississauga ON" },
+        { id: "Caledon", name: "Caledon", region: "peel", regionName: "Peel Region", lat: 43.8644, lng: -79.9984, address: "Airport Rd & Hwy 9 Community Hub, Caledon ON" },
+
+        // Simcoe Region (5)
+        { id: "Barrie", name: "Barrie", region: "simcoe", regionName: "Simcoe Region", lat: 44.3894, lng: -79.6903, address: "Bayfield St & Dunlop St Center, Barrie ON" },
+        { id: "Keswick", name: "Keswick", region: "simcoe", regionName: "Simcoe Region", lat: 44.2289, lng: -79.4627, address: "Queensway S & Glenwoods Ave, Keswick ON" },
+        { id: "Innisfil", name: "Innisfil", region: "simcoe", regionName: "Simcoe Region", lat: 44.3000, lng: -79.5833, address: "Innisfil Beach Rd Learning Hub, Innisfil ON" },
+        { id: "Bradford", name: "Bradford", region: "simcoe", regionName: "Simcoe Region", lat: 44.1167, lng: -79.5667, address: "Holland St W Community Center, Bradford ON" },
+        { id: "Alliston", name: "Alliston", region: "simcoe", regionName: "Simcoe Region", lat: 44.1500, lng: -79.8667, address: "Victoria St E Learning Center, Alliston ON" },
+
+        // Other Ontario Locations (10)
+        { id: "Milton", name: "Milton", region: "ontario", regionName: "Ontario Regional", lat: 43.5183, lng: -79.8774, address: "Main St E & Ontario St S, Milton ON" },
+        { id: "Orangeville", name: "Orangeville", region: "ontario", regionName: "Ontario Regional", lat: 43.9197, lng: -80.0943, address: "Broadway & First St, Orangeville ON" },
+        { id: "Shelburne", name: "Shelburne", region: "ontario", regionName: "Ontario Regional", lat: 44.0792, lng: -80.2044, address: "Main St E & Owen Sound St, Shelburne ON" },
+        { id: "Amaranth", name: "Amaranth", region: "ontario", regionName: "Ontario Regional", lat: 44.0333, lng: -80.1833, address: "County Rd 10 Learning Center, Amaranth ON" },
+        { id: "Dundalk", name: "Dundalk", region: "ontario", regionName: "Ontario Regional", lat: 44.1667, lng: -80.3833, address: "Proton St & Main St, Dundalk ON" },
+        { id: "Kitchener", name: "Kitchener", region: "ontario", regionName: "Ontario Regional", lat: 43.4516, lng: -80.4925, address: "King St E & Fairway Rd Classes, Kitchener ON" },
+        { id: "Cambridge", name: "Cambridge", region: "ontario", regionName: "Ontario Regional", lat: 43.3616, lng: -80.3144, address: "Hespeler Rd & Dundas St, Cambridge ON" },
+        { id: "Woodstock", name: "Woodstock", region: "ontario", regionName: "Ontario Regional", lat: 43.1315, lng: -80.7472, address: "Dundas St & Norwich Ave, Woodstock ON" },
+        { id: "Hamilton", name: "Hamilton", region: "ontario", regionName: "Ontario Regional", lat: 43.2557, lng: -79.8711, address: "Main St W & McMaster Campus Area, Hamilton ON" },
+        { id: "Peterborough", name: "Peterborough", region: "ontario", regionName: "Ontario Regional", lat: 44.3091, lng: -78.3197, address: "George St N & Water St, Peterborough ON" },
+
+        // Other Canadian Provinces (12)
+        { id: "Ottawa", name: "Ottawa", region: "provinces", regionName: "Canadian Provinces", lat: 45.4215, lng: -75.6972, address: "Bank St & Hunt Club Area, Ottawa ON" },
+        { id: "Windsor", name: "Windsor", region: "provinces", regionName: "Canadian Provinces", lat: 42.3149, lng: -83.0364, address: "Ouellette Ave & Tecumseh Rd, Windsor ON" },
+        { id: "London", name: "London", region: "provinces", regionName: "Canadian Provinces", lat: 42.9849, lng: -81.2453, address: "Richmond St & Oxford St, London ON" },
+        { id: "Cornwall", name: "Cornwall", region: "provinces", regionName: "Canadian Provinces", lat: 45.0213, lng: -74.7303, address: "Pitt St & Second St, Cornwall ON" },
+        { id: "Burlington", name: "Burlington", region: "provinces", regionName: "Canadian Provinces", lat: 43.3255, lng: -79.7990, address: "Brant St & Fairview St, Burlington ON" },
+        { id: "Guelph", name: "Guelph", region: "provinces", regionName: "Canadian Provinces", lat: 43.5448, lng: -80.2482, address: "Gordon St & Stone Rd, Guelph ON" },
+        { id: "Montreal", name: "Montreal", region: "provinces", regionName: "Canadian Provinces", lat: 45.5017, lng: -73.5673, address: "Côte-des-Neiges & Parc-Extension, Montreal QC" },
+        { id: "Edmonton", name: "Edmonton", region: "provinces", regionName: "Canadian Provinces", lat: 53.5461, lng: -113.4938, address: "Gateway Blvd & 34th Ave, Edmonton AB" },
+        { id: "Calgary", name: "Calgary", region: "provinces", regionName: "Canadian Provinces", lat: 51.0447, lng: -114.0719, address: "MacLeod Trail & McKnight Blvd, Calgary AB" },
+        { id: "Winnipeg", name: "Winnipeg", region: "provinces", regionName: "Canadian Provinces", lat: 49.8951, lng: -97.1384, address: "Portage Ave & Pembina Hwy, Winnipeg MB" },
+        { id: "Saskatoon", name: "Saskatoon", region: "provinces", regionName: "Canadian Provinces", lat: 52.1332, lng: -106.6700, address: "8th St E & College Dr, Saskatoon SK" },
+        { id: "Vancouver", name: "Vancouver", region: "provinces", regionName: "Canadian Provinces", lat: 49.2827, lng: -123.1207, address: "Broadway & Kingsway Hub, Vancouver BC" },
+
+        // United States (USA) (4)
+        { id: "Pittsburgh", name: "Pittsburgh", region: "usa", regionName: "United States", lat: 40.4406, lng: -79.9959, address: "Penn Hills & Monroeville Area, Pittsburgh PA" },
+        { id: "New Jersey", name: "New Jersey", region: "usa", regionName: "United States", lat: 40.5187, lng: -74.4121, address: "Oak Tree Rd & Route 27 Area, Edison NJ" },
+        { id: "Niagara Falls USA", name: "Niagara Falls (USA)", region: "usa", regionName: "United States", lat: 43.0962, lng: -79.0377, address: "Pine Ave & Main St Area, Niagara Falls NY" },
+        { id: "Buffalo", name: "Buffalo", region: "usa", regionName: "United States", lat: 42.8864, lng: -78.8784, address: "Amherst & Transit Rd Corridor, Buffalo NY" },
+
+        // Online Academy (1)
+        { id: "ONLINE", name: "ONLINE Virtual Academy", region: "online", regionName: "Virtual Worldwide", lat: 43.7731, lng: -79.2578, address: "Live Interactive Certified Teacher Video Classes Worldwide" }
+      ];
+
+      let arivakamMap = null;
+      const locationMarkers = {};
+      let selectedLocationId = "Scarborough";
+
+      window.locationMarkers = locationMarkers;
+
+      function createArivakamPin(isHeadOffice) {
+        const pinColor = "#ed1c29";
+        const pinW = isHeadOffice ? 36 : 28;
+        const pinH = isHeadOffice ? 46 : 38;
+        const svg = `
+          <div class="relative arivakam-map-pin flex items-center justify-center" style="width:${pinW}px; height:${pinH}px;">
+            ${isHeadOffice ? '<div class="arivakam-pin-pulse"></div>' : ''}
+            <svg width="${pinW}" height="${pinH}" viewBox="0 0 32 42" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block;">
+              <defs>
+                <filter id="pin-shadow-${isHeadOffice ? 'hq' : 'std'}" x="-20%" y="-10%" width="140%" height="130%">
+                  <feDropShadow dx="0" dy="2.5" stdDeviation="2" flood-color="rgba(0,0,0,0.35)"/>
+                </filter>
+              </defs>
+              <path d="M16 0C7.163 0 0 7.163 0 16c0 11.2 14.2 24.8 15.1 25.6.5.5 1.3.5 1.8 0 .9-.8 15.1-14.4 15.1-25.6C32 7.163 24.837 0 16 0z" fill="${pinColor}" filter="url(#pin-shadow-${isHeadOffice ? 'hq' : 'std'})"/>
+              <circle cx="16" cy="15" r="7" fill="#ffffff"/>
+              ${isHeadOffice 
+                ? '<polygon points="16,9.5 17.5,13.2 21.5,13.2 18.2,15.8 19.5,19.5 16,17.2 12.5,19.5 13.8,15.8 10.5,13.2 14.5,13.2" fill="#ed1c29"/>' 
+                : '<circle cx="16" cy="15" r="3.2" fill="#ed1c29"/>'}
+            </svg>
+          </div>
+        `;
+        return L.divIcon({
+          className: 'arivakam-custom-pin-container',
+          html: svg,
+          iconSize: [pinW, pinH],
+          iconAnchor: [pinW / 2, pinH - 2],
+          popupAnchor: [0, -(pinH - 4)]
+        });
+      }
+
+      function buildPopupHtml(loc) {
+        return `
+          <div class="p-3.5 max-w-[240px] font-sans">
+            <div class="flex items-center gap-1.5 mb-1.5">
+              <span class="w-2 h-2 rounded-full bg-brand-red inline-block"></span>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-brand-red">${loc.regionName}</span>
+            </div>
+            <h4 class="font-bold text-sm text-dark-heading mb-1 leading-snug">${loc.name}</h4>
+            <p class="text-[11px] text-body-gray mb-3 flex items-start gap-1 leading-snug">
+              <span class="material-symbols-outlined text-[13px] text-brand-red shrink-0 mt-0.5">location_on</span>
+              <span>Arivakam classes available in this city. Submit an inquiry for nearby class details.</span>
+            </p>
+            <button type="button" onclick="selectLocationAndFocusForm('${loc.id}')" class="w-full py-1.5 px-3 rounded-lg bg-btn-red hover:bg-btn-red-dark text-white text-[11px] font-bold shadow-xs transition-all flex items-center justify-center gap-1 cursor-pointer">
+              <span>Inquire About This City</span>
+              <span class="material-symbols-outlined text-[12px]">arrow_forward</span>
+            </button>
+          </div>
+        `;
+      }
+
+      function updateActivePin(locId) {
+        Object.keys(locationMarkers).forEach(id => {
+          const m = locationMarkers[id];
+          const el = m.getElement();
+          if (el) {
+            const pinInner = el.querySelector(".arivakam-map-pin");
+            if (pinInner) {
+              if (id === locId) {
+                pinInner.classList.add("active-pin");
+              } else {
+                pinInner.classList.remove("active-pin");
+              }
+            }
+          }
+        });
+      }
+
+      function selectLocationById(locId, shouldPan = true, zoomLevel = 13) {
+        const loc = arivakamLocations.find(l => l.id === locId);
+        if (!loc) return;
+        selectedLocationId = locId;
+
+        // 1. Update Dropdown
+        const select = document.getElementById("locator-city-select");
+        if (select && select.value !== locId) {
+          select.value = locId;
+        }
+
+        // 2. Update Frosted Glass Badge (City-level only, no street address)
+        const badgeName = document.getElementById("selected-branch-badge-name");
+        const badgeSub = document.getElementById("selected-branch-badge-sub");
+        if (badgeName) {
+          badgeName.textContent = loc.name;
+        }
+        if (badgeSub) {
+          badgeSub.textContent = loc.regionName + " • Arivakam classes available";
+        }
+
+        // 3. Update Pin Visual Highlight
+        updateActivePin(locId);
+
+        // 4. Pan / Fly Map to selected location
+        const marker = locationMarkers[locId];
+        if (arivakamMap && marker) {
+          if (shouldPan) {
+            arivakamMap.flyTo([loc.lat, loc.lng], Math.max(arivakamMap.getZoom(), zoomLevel), {
+              animate: true,
+              duration: 0.8
+            });
+            setTimeout(() => {
+              marker.openPopup();
+            }, 350);
+          } else {
+            marker.openPopup();
+          }
+        }
+      }
+
+      window.selectLocationAndFocusForm = function(locId) {
+        selectLocationById(locId, false);
+        const input = document.getElementById("locator-intersection-input");
+        if (input) {
+          input.focus();
+          input.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      };
+
+      window.syncRegionFromDropdown = function(cityVal) {
+        if (!cityVal) return;
+        selectLocationById(cityVal, true, 13);
+      };
+
+      window.setMapScope = function(scope) {
+        if (!arivakamMap) return;
+
+        // Update scope button styles
+        const btnGta = document.getElementById("scope-btn-gta");
+        const btnOnt = document.getElementById("scope-btn-ontario");
+        const btnAll = document.getElementById("scope-btn-all");
+
+        const activeCls = "scope-pill-btn px-2.5 py-1 rounded-xl font-bold transition-all bg-brand-red text-white shadow-xs cursor-pointer";
+        const inactiveCls = "scope-pill-btn px-2.5 py-1 rounded-xl font-medium transition-all text-body-gray hover:text-dark-heading hover:bg-gray-100 cursor-pointer";
+
+        if (btnGta) btnGta.className = scope === 'gta' ? activeCls : inactiveCls;
+        if (btnOnt) btnOnt.className = scope === 'ontario' ? activeCls : inactiveCls;
+        if (btnAll) btnAll.className = scope === 'all' ? activeCls : inactiveCls;
+
+        let targetLocs = [];
+        if (scope === 'gta') {
+          targetLocs = arivakamLocations.filter(l => ['gta', 'durham', 'peel', 'simcoe'].includes(l.region));
+        } else if (scope === 'ontario') {
+          targetLocs = arivakamLocations.filter(l => l.region !== 'usa' && l.region !== 'provinces');
+        } else {
+          targetLocs = arivakamLocations.filter(l => l.id !== 'ONLINE');
+        }
+
+        const validMarkers = targetLocs.map(l => locationMarkers[l.id]).filter(Boolean);
+        if (validMarkers.length > 0) {
+          const group = L.featureGroup(validMarkers);
+          arivakamMap.fitBounds(group.getBounds(), {
+            padding: [45, 45],
+            maxZoom: scope === 'gta' ? 11 : (scope === 'ontario' ? 9 : 6),
+            animate: true,
+            duration: 0.8
+          });
+        }
+      };
+
+      function initArivakamMap() {
+        const mapEl = document.getElementById("all-locations-map");
+        if (!mapEl || typeof L === "undefined") return;
+
+        // Initialize Map with scrollWheelZoom: false to avoid capturing page scroll
+        arivakamMap = L.map("all-locations-map", {
+          scrollWheelZoom: false,
+          zoomControl: false,
+          attributionControl: false
+        });
+        window.arivakamMap = arivakamMap;
+
+        // OpenStreetMap Standard Tiles (100% Free, zero watermark, high definition)
+        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+          subdomains: ["a", "b", "c"],
+          maxZoom: 19
+        }).addTo(arivakamMap);
+
+        // Zoom Control in Bottom-Left
+        L.control.zoom({ position: "bottomleft" }).addTo(arivakamMap);
+
+        // Subtle attribution in Bottom-Left
+        L.control.attribution({ position: "bottomleft", prefix: false })
+          .addAttribution('&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" class="hover:underline text-[10px] text-gray-500">OpenStreetMap</a>')
+          .addTo(arivakamMap);
+
+        // Add all markers to map
+        arivakamLocations.forEach(loc => {
+          if (loc.id === "ONLINE") return; // Online has no physical pin
+
+          const icon = createArivakamPin(loc.isHeadOffice);
+          const marker = L.marker([loc.lat, loc.lng], {
+            icon: icon,
+            title: loc.name,
+            riseOnHover: true
+          }).addTo(arivakamMap);
+
+          marker.bindPopup(buildPopupHtml(loc), {
+            className: "arivakam-popup",
+            closeButton: true,
+            autoPan: true,
+            autoPanPaddingTopLeft: [20, 95],
+            autoPanPaddingBottomRight: [20, 60],
+            minWidth: 240,
+            maxWidth: 260
+          });
+
+          marker.on("click", () => {
+            selectLocationById(loc.id, false);
+          });
+
+          locationMarkers[loc.id] = marker;
+        });
+
+        // Initial scope: GTA
+        setMapScope("gta");
+
+        // Set default active pin
+        setTimeout(() => {
+          updateActivePin("Scarborough");
+        }, 300);
+
+        // Invalidate size on resize
+        window.addEventListener("resize", () => {
+          if (arivakamMap) arivakamMap.invalidateSize();
+        });
+
+        // Ensure proper rendering when scrolled into view
+        if (window.IntersectionObserver) {
+          const mapSection = document.getElementById("locations-section");
+          if (mapSection) {
+            const mapObserver = new IntersectionObserver((entries, obs) => {
+              entries.forEach(entry => {
+                if (entry.isIntersecting && arivakamMap) {
+                  arivakamMap.invalidateSize();
+                  obs.unobserve(entry.target);
+                }
+              });
+            }, { threshold: 0.1 });
+            mapObserver.observe(mapSection);
+          }
+        }
+      }
+
+      // Initialize Map
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initArivakamMap);
+      } else {
+        initArivakamMap();
+      }
+
+      window.handleIntersectionSubmit = function(e) {
+        e.preventDefault();
+        const successBox = document.getElementById("locator-success-box");
+        if (successBox) {
+          successBox.classList.remove("hidden");
+          successBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+        const interInput = document.getElementById("locator-intersection-input");
+        const nameInput = document.getElementById("locator-parent-name");
+        const contactInput = document.getElementById("locator-contact");
+        if (interInput) interInput.value = "";
+        if (nameInput) nameInput.value = "";
+        if (contactInput) contactInput.value = "";
+      };
+    })();
   </script>
 </body>
 </html>

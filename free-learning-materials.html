@@ -270,9 +270,10 @@
       animation: drift linear infinite;
       pointer-events: none;
     }
+      html, body { overflow-x: hidden; max-width: 100%; }
   </style>
 </head>
-<body class="bg-white text-dark-heading font-body-md antialiased pt-20 relative">
+<body class="bg-white text-dark-heading font-body-md antialiased pt-20 relative overflow-x-hidden">
 
   <!-- ── Top Reading Scroll Progress Bar ── -->
   <div id="scroll-progress-bar" class="fixed top-0 left-0 w-full h-1 bg-gradient-to-r from-brand-red via-rose-500 to-amber-400 z-[60] origin-left pointer-events-none transform-gpu" style="transform: scaleX(0);"></div>
@@ -283,90 +284,114 @@
   </button>
 
   <!-- ── TopNavBar ── -->
-  <nav class="fixed top-0 w-full z-50 bg-white/95 backdrop-blur-md shadow-sm transition-transform duration-300 ease-out border-b border-gray-200 will-change-transform">
-    <div class="flex justify-between items-center px-6 sm:px-10 md:px-16 lg:px-20 xl:px-24 py-4 max-w-screen-2xl mx-auto">
-      <div class="flex items-center">
+      <!-- TopNavBar Component -->
+  <nav class="fixed top-0 w-full z-50 bg-white/95 backdrop-blur-md shadow-sm transition-transform duration-300 ease-out border-b border-gray-200 will-change-transform" aria-label="Main Navigation">
+    <div class="flex justify-between items-center px-4 sm:px-6 lg:px-8 xl:px-14 py-3.5 max-w-screen-2xl mx-auto">
+      <div class="flex items-center shrink-0">
         <a href="index.html" class="transition-transform hover:scale-105 duration-300">
-          <img alt="Arivakam Logo" class="h-14 w-auto object-contain" src="./Arivakam Logo.avif" decoding="async">
+          <img alt="Arivakam Logo" class="h-11 xl:h-14 w-auto object-contain" src="./Arivakam Logo.avif" decoding="async">
         </a>
       </div>
 
-      <!-- Desktop Nav -->
-      <div class="hidden lg:flex gap-6 items-center">
-        <a class="text-dark-heading font-label-md text-label-md hover:text-brand-red transition-colors pb-1" href="index.html">Home</a>
+      <!-- Desktop Navigation Links (6 Standard Top-Level Items) -->
+      <div class="hidden lg:flex gap-5 xl:gap-7 items-center">
+        <div class="py-2"><a class="inline-flex items-center font-label-md text-sm hover:text-brand-red transition-colors pb-1 whitespace-nowrap text-dark-heading font-medium" href="index.html">Home</a></div>
 
-        <!-- Registration Dropdown -->
+        <!-- About Dropdown -->
         <div class="relative group py-2">
-          <button class="flex items-center gap-1 text-dark-heading font-label-md text-label-md hover:text-brand-red transition-colors pb-1">
-            <span>Registration</span>
-            <span class="material-symbols-outlined text-sm transition-transform group-hover:rotate-180">expand_more</span>
+          <button type="button" aria-haspopup="true" aria-expanded="false" class="flex items-center gap-1 font-label-md text-sm hover:text-brand-red transition-colors pb-1 whitespace-nowrap text-dark-heading font-medium cursor-pointer">
+            <span>About</span>
+            <span class="material-symbols-outlined text-base transition-transform group-hover:rotate-180">expand_more</span>
           </button>
-          <div class="absolute top-full left-0 hidden group-hover:block bg-white shadow-lg rounded-xl border border-gray-200 py-2 w-52 z-50">
-            <a class="block px-4 py-2 text-sm text-dark-heading hover:bg-bg-light hover:text-brand-red transition-colors" href="student-registration.html">Student Registration</a>
-            <a class="block px-4 py-2 text-sm text-dark-heading hover:bg-bg-light hover:text-brand-red transition-colors" href="teach-with-arivakam.html">Teacher Registration</a>
+          <div class="absolute top-full left-0 pt-1.5 hidden group-hover:block group-focus-within:block w-52 z-50">
+            <div class="bg-white shadow-xl rounded-xl border border-gray-200/80 py-2">
+              <a class="block px-4 py-2 text-sm text-dark-heading hover:bg-bg-light hover:text-brand-red transition-colors" href="about-us.html">About Us</a>
+              <a class="block px-4 py-2 text-sm text-dark-heading hover:bg-bg-light hover:text-brand-red transition-colors" href="upcoming-events.html">Events &amp; Calendar</a>
+              <a class="block px-4 py-2 text-sm text-dark-heading hover:bg-bg-light hover:text-brand-red transition-colors" href="gallery.html">Gallery</a>
+              <a class="block px-4 py-2 text-sm text-dark-heading hover:bg-bg-light hover:text-brand-red transition-colors" href="index.html#locations-section">Find a School</a>
+            </div>
           </div>
         </div>
 
-        <!-- Community Dropdown -->
-        <div class="relative group py-2">
-          <button class="flex items-center gap-1 text-dark-heading font-label-md text-label-md hover:text-brand-red transition-colors pb-1">
-            <span>Community</span>
-            <span class="material-symbols-outlined text-sm transition-transform group-hover:rotate-180">expand_more</span>
-          </button>
-          <div class="absolute top-full left-0 hidden group-hover:block bg-white shadow-lg rounded-xl border border-gray-200 py-2 w-52 z-50">
-            <a class="block px-4 py-2 text-sm text-dark-heading hover:bg-bg-light hover:text-brand-red transition-colors" href="upcoming-events.html">Upcoming Events</a>
-            <a class="block px-4 py-2 text-sm text-dark-heading hover:bg-bg-light hover:text-brand-red transition-colors" href="arivakam-community.html">Our Pictures</a>
-            <a class="block px-4 py-2 text-sm text-dark-heading hover:bg-bg-light hover:text-brand-red transition-colors" href="photo-albums.html">Photo Albums</a>
-          </div>
-        </div>
+        <div class="py-2"><a class="inline-flex items-center font-label-md text-sm hover:text-brand-red transition-colors pb-1 whitespace-nowrap text-dark-heading font-medium" href="programs.html">Programs</a></div>
+        <div class="py-2"><a class="inline-flex items-center font-label-md text-sm hover:text-brand-red transition-colors pb-1 whitespace-nowrap text-brand-red border-b-2 border-brand-red font-semibold" href="free-learning-materials.html" aria-current="page">Resources</a></div>
 
         <!-- Get Involved Dropdown -->
         <div class="relative group py-2">
-          <button class="flex items-center gap-1 text-dark-heading font-label-md text-label-md hover:text-brand-red transition-colors pb-1">
+          <button type="button" aria-haspopup="true" aria-expanded="false" class="flex items-center gap-1 font-label-md text-sm hover:text-brand-red transition-colors pb-1 whitespace-nowrap text-dark-heading font-medium cursor-pointer">
             <span>Get Involved</span>
-            <span class="material-symbols-outlined text-sm transition-transform group-hover:rotate-180">expand_more</span>
+            <span class="material-symbols-outlined text-base transition-transform group-hover:rotate-180">expand_more</span>
           </button>
-          <div class="absolute top-full left-0 hidden group-hover:block bg-white shadow-lg rounded-xl border border-gray-200 py-2 w-56 z-50">
-            <a class="block px-4 py-2 text-sm text-dark-heading hover:bg-bg-light hover:text-brand-red transition-colors" href="volunteer-with-us.html">Volunteer With Us</a>
-            <a class="block px-4 py-2 text-sm text-dark-heading hover:bg-bg-light hover:text-brand-red transition-colors" href="advertise-your-business.html">Advertise Business</a>
-            <a class="block px-4 py-2 text-sm text-dark-heading hover:bg-bg-light hover:text-brand-red transition-colors" href="tamil-school-sponsors.html">Our Sponsors</a>
+          <div class="absolute top-full left-0 pt-1.5 hidden group-hover:block group-focus-within:block w-56 z-50">
+            <div class="bg-white shadow-xl rounded-xl border border-gray-200/80 py-2">
+              <a class="block px-4 py-2 text-sm text-dark-heading hover:bg-bg-light hover:text-brand-red transition-colors" href="teach-with-arivakam.html">Teach With Us</a>
+              <a class="block px-4 py-2 text-sm text-dark-heading hover:bg-bg-light hover:text-brand-red transition-colors" href="get-involved.html#volunteer">Volunteer With Us</a>
+              <a class="block px-4 py-2 text-sm text-dark-heading hover:bg-bg-light hover:text-brand-red transition-colors" href="get-involved.html#sponsorship">Sponsorship &amp; Advertising</a>
+              <a class="block px-4 py-2 text-sm text-dark-heading hover:bg-bg-light hover:text-brand-red transition-colors" href="tamil-school-sponsors.html">Our Sponsors</a>
+            </div>
           </div>
         </div>
 
-        <!-- Active Link -->
-        <a class="text-brand-red font-semibold font-label-md text-label-md pb-1 border-b-2 border-brand-red" href="free-learning-materials.html">FREE Materials</a>
+        <div class="py-2"><a class="inline-flex items-center font-label-md text-sm hover:text-brand-red transition-colors pb-1 whitespace-nowrap text-dark-heading font-medium" href="contact.html">Contact</a></div>
       </div>
 
-      <!-- Action Buttons & Hamburger -->
-      <div class="flex items-center gap-4">
-        <a href="teach-with-arivakam.html" class="hidden sm:block border border-dark-heading text-dark-heading px-5 py-2 rounded-full font-label-md text-label-md hover:bg-bg-light hover:border-brand-red hover:text-brand-red transition-all duration-300 whitespace-nowrap shadow-sm hover:shadow-md">
-          Become a Teacher
-        </a>
-        <a href="student-registration.html" class="bg-btn-red hover:bg-btn-red-dark text-white px-5 py-2 rounded-full font-label-md text-label-md font-bold transition-all shadow-md hover:shadow-lg whitespace-nowrap hover:scale-105 active:scale-95 duration-200 btn-shimmer-sweep">
-          Register Now
-        </a>
-        <button id="hamburger-btn" class="lg:hidden flex items-center text-dark-heading hover:text-brand-red" aria-label="Toggle Navigation">
+      <!-- Register Now Dropdown CTA & Hamburger -->
+      <div class="flex items-center gap-3 shrink-0">
+        <div class="relative group py-1 hidden sm:block">
+          <a href="student-registration.html" aria-haspopup="true" class="bg-btn-red hover:bg-btn-red-dark text-white px-4 xl:px-5 py-2.5 rounded-full font-label-md text-xs xl:text-sm font-bold transition-all shadow-md hover:shadow-lg whitespace-nowrap inline-flex items-center gap-1 duration-200 btn-shimmer-sweep">
+            <span>Register Now</span>
+            <span class="material-symbols-outlined text-sm transition-transform group-hover:rotate-180">expand_more</span>
+          </a>
+          <div class="absolute top-full right-0 pt-1.5 hidden group-hover:block group-focus-within:block w-52 z-50">
+            <div class="bg-white shadow-xl rounded-xl border border-gray-200/80 py-2">
+              <a class="block px-4 py-2 text-sm text-dark-heading hover:bg-bg-light hover:text-brand-red transition-colors" href="student-registration.html">Student Registration</a>
+              <a class="block px-4 py-2 text-sm text-dark-heading hover:bg-bg-light hover:text-brand-red transition-colors" href="teach-with-arivakam.html">Teacher Registration</a>
+            </div>
+          </div>
+        </div>
+        <button id="hamburger-btn" type="button" class="lg:hidden flex items-center text-dark-heading hover:text-brand-red cursor-pointer" aria-label="Toggle Navigation" aria-expanded="false" aria-controls="mobile-drawer">
           <span class="material-symbols-outlined text-3xl">menu</span>
         </button>
       </div>
     </div>
 
-    <!-- Mobile Drawer -->
-    <div id="mobile-drawer" class="hidden lg:hidden w-full bg-white border-t border-gray-200 py-4 px-6 sm:px-10 md:px-16 shadow-inner">
+    <!-- Mobile Drawer Navigation -->
+    <div id="mobile-drawer" class="hidden lg:hidden w-full bg-white border-t border-gray-200 py-4 px-6 sm:px-10 max-h-[82vh] overflow-y-auto shadow-inner">
       <div class="flex flex-col gap-4">
-        <a class="text-dark-heading font-label-md text-label-md hover:text-brand-red py-2 transition-colors border-b border-gray-100" href="index.html">Home</a>
-        <a class="text-dark-heading font-label-md text-label-md hover:text-brand-red py-2 transition-colors border-b border-gray-100" href="student-registration.html">Student Registration</a>
-        <a class="text-dark-heading font-label-md text-label-md hover:text-brand-red py-2 transition-colors border-b border-gray-100" href="teach-with-arivakam.html">Teacher Registration</a>
-        <a class="text-dark-heading font-label-md text-label-md hover:text-brand-red py-2 transition-colors border-b border-gray-100" href="upcoming-events.html">Upcoming Events</a>
-        <a class="text-dark-heading font-label-md text-label-md hover:text-brand-red py-2 transition-colors border-b border-gray-100" href="arivakam-community.html">Our Pictures</a>
-        <a class="text-dark-heading font-label-md text-label-md hover:text-brand-red py-2 transition-colors border-b border-gray-100" href="photo-albums.html">Photo Albums</a>
-        <a class="text-dark-heading font-label-md text-label-md hover:text-brand-red py-2 transition-colors border-b border-gray-100" href="volunteer-with-us.html">Volunteer With Us</a>
-        <a class="text-dark-heading font-label-md text-label-md hover:text-brand-red py-2 transition-colors border-b border-gray-100" href="advertise-your-business.html">Advertise Business</a>
-        <a class="text-dark-heading font-label-md text-label-md hover:text-brand-red py-2 transition-colors border-b border-gray-100" href="tamil-school-sponsors.html">Our Sponsors</a>
-        <a class="text-brand-red font-bold font-label-md text-label-md py-2 transition-colors border-b border-gray-100" href="free-learning-materials.html">FREE Learning Materials</a>
-        <a class="sm:hidden text-center border border-dark-heading text-dark-heading py-3 rounded-full font-label-md text-label-md hover:bg-bg-light transition-colors mt-2" href="teach-with-arivakam.html">
-          Become a Teacher
-        </a>
+        <div>
+          <div class="text-[11px] font-bold uppercase tracking-wider text-sub-gray mb-1">Explore</div>
+          <div class="flex flex-col">
+            <a class="text-dark-heading font-medium hover:text-brand-red py-2 transition-colors border-b border-gray-100 text-sm" href="index.html">Home</a>
+            <a class="text-dark-heading font-medium hover:text-brand-red py-2 transition-colors border-b border-gray-100 text-sm" href="programs.html">Programs</a>
+            <a class="text-brand-red font-bold py-2 transition-colors border-b border-gray-100 text-sm" href="free-learning-materials.html" aria-current="page">Resources</a>
+            <a class="text-dark-heading font-medium hover:text-brand-red py-2 transition-colors border-b border-gray-100 text-sm" href="contact.html">Contact</a>
+          </div>
+        </div>
+
+        <div>
+          <div class="text-[11px] font-bold uppercase tracking-wider text-sub-gray mb-1">About &amp; Community</div>
+          <div class="flex flex-col">
+            <a class="text-dark-heading font-medium hover:text-brand-red py-2 transition-colors border-b border-gray-100 text-sm" href="about-us.html">About Us</a>
+            <a class="text-dark-heading font-medium hover:text-brand-red py-2 transition-colors border-b border-gray-100 text-sm" href="upcoming-events.html">Events &amp; Calendar</a>
+            <a class="text-dark-heading font-medium hover:text-brand-red py-2 transition-colors border-b border-gray-100 text-sm" href="gallery.html">Gallery</a>
+            <a class="text-dark-heading font-medium hover:text-brand-red py-2 transition-colors border-b border-gray-100 text-sm" href="index.html#locations-section">Find a School</a>
+          </div>
+        </div>
+
+        <div>
+          <div class="text-[11px] font-bold uppercase tracking-wider text-sub-gray mb-1">Get Involved</div>
+          <div class="flex flex-col">
+            <a class="text-dark-heading font-medium hover:text-brand-red py-2 transition-colors border-b border-gray-100 text-sm" href="teach-with-arivakam.html">Teach With Us</a>
+            <a class="text-dark-heading font-medium hover:text-brand-red py-2 transition-colors border-b border-gray-100 text-sm" href="get-involved.html#volunteer">Volunteer With Us</a>
+            <a class="text-dark-heading font-medium hover:text-brand-red py-2 transition-colors border-b border-gray-100 text-sm" href="get-involved.html#sponsorship">Sponsorship &amp; Advertising</a>
+            <a class="text-dark-heading font-medium hover:text-brand-red py-2 transition-colors border-b border-gray-100 text-sm" href="tamil-school-sponsors.html">Our Sponsors</a>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+          <a class="text-center bg-btn-red text-white py-3 rounded-full font-bold text-sm shadow-sm hover:bg-btn-red-dark transition-colors" href="student-registration.html">Student Registration</a>
+          <a class="text-center border border-dark-heading text-dark-heading py-3 rounded-full font-bold text-sm hover:bg-bg-light transition-colors" href="teach-with-arivakam.html">Teacher Registration</a>
+        </div>
       </div>
     </div>
   </nav>
@@ -387,23 +412,16 @@
     <div class="particle w-1 h-1 bg-white/30" style="top:85%;left:85%;animation-duration:5s;animation-delay:0.5s;"></div>
 
     <div class="max-w-screen-2xl mx-auto relative z-10 space-y-6">
-      <span class="reveal-on-scroll inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-red/15 text-brand-red text-xs font-bold border border-brand-red/30 backdrop-blur-md shadow-sm">
-        <span class="w-2 h-2 rounded-full bg-brand-red animate-ping"></span>
-        Community Educational Resources Since 2008
-      </span>
       <h1 class="reveal-on-scroll delay-75 text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold font-title leading-tight tracking-tight">
-        FREE Tamil <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-red via-rose-400 to-amber-300">Learning Materials</span>
+        Free Tamil <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-red via-rose-400 to-amber-300">Learning Resources</span>
       </h1>
       <p class="reveal-on-scroll delay-150 text-gray-300 text-base md:text-lg max-w-2xl leading-relaxed">
-        Empowering parents, teachers, and Tamil diaspora children worldwide. Download printable worksheets, alphabet charts, Thirukkural study guides, and flashcards free of charge!
+        Explore learning materials for children, parents and teachers. Download and practise Tamil at home.
       </p>
       <div class="reveal-on-scroll delay-225 flex flex-wrap gap-4 pt-2">
         <a href="#materials-hub" class="bg-btn-red hover:bg-btn-red-dark text-white px-7 py-3.5 rounded-full font-bold text-sm transition-all shadow-lg hover:shadow-brand-red/30 hover:scale-105 active:scale-95 duration-200 btn-shimmer-sweep inline-flex items-center gap-2">
-          <span>Explore Learning Downloads</span>
+          <span>Browse Resources</span>
           <span class="material-symbols-outlined text-sm">arrow_downward</span>
-        </a>
-        <a href="kids-playground.html" class="border border-white/30 text-white px-7 py-3.5 rounded-full font-bold text-sm hover:bg-white/10 transition-all inline-flex items-center gap-2">
-          <span>🎮 Try Interactive Kids Playground</span>
         </a>
       </div>
     </div>
@@ -419,74 +437,79 @@
       <div class="reveal-on-scroll running-border-card bg-white rounded-3xl p-8 md:p-10 shadow-xl border border-gray-200/80">
         <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4 border-b border-gray-100 pb-6">
           <div>
-            <span class="px-4 py-1.5 rounded-full bg-brand-red/10 text-brand-red text-xs font-bold border border-brand-red/20 inline-block mb-2">Preschool &amp; Beginners Level</span>
-            <h2 class="text-2xl md:text-3xl font-bold text-dark-heading font-title">Tamil Vowels (உயிரெழுத்துக்கள் - Uyir Ezhuthukkal)</h2>
+            <h2 class="text-2xl md:text-3xl font-bold text-dark-heading font-title">Tamil Vowels | உயிரெழுத்துகள்</h2>
             <p class="text-body-gray text-xs sm:text-sm mt-1">The 12 foundation vowels of the Tamil language with phonetic sounds and example words.</p>
           </div>
-          <a href="pdf/Tamil_Vowels_Poster_Arivakam.pdf" download="Tamil_Vowels_Poster_Arivakam.pdf" onclick="triggerToast('Tamil_Vowels_Poster_Arivakam.pdf')" class="bg-btn-red hover:bg-btn-red-dark text-white text-xs font-bold px-6 py-3.5 rounded-full transition-all flex items-center gap-2 shadow-md hover:shadow-brand-red/30 btn-shimmer-sweep cursor-pointer">
-            <span class="material-symbols-outlined text-base">download</span>
-            <span>Download Poster (PDF)</span>
-          </a>
+          <div class="flex flex-wrap gap-2">
+            <a href="pdf/Tamil_Vowels_Poster_Arivakam.pdf" target="_blank" rel="noopener" class="border border-gray-300 text-dark-heading hover:border-brand-red hover:text-brand-red text-xs font-bold px-5 py-3.5 rounded-full transition-all flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-base">visibility</span>
+              <span>Preview</span>
+            </a>
+            <a href="pdf/Tamil_Vowels_Poster_Arivakam.pdf" download="Tamil_Vowels_Poster_Arivakam.pdf" onclick="triggerToast('Tamil_Vowels_Poster_Arivakam.pdf')" class="bg-btn-red hover:bg-btn-red-dark text-white text-xs font-bold px-6 py-3.5 rounded-full transition-all flex items-center gap-2 shadow-md hover:shadow-brand-red/30 btn-shimmer-sweep cursor-pointer">
+              <span class="material-symbols-outlined text-base">download</span>
+              <span>Download PDF</span>
+            </a>
+          </div>
         </div>
 
         <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
           <div class="bg-bg-light p-5 rounded-2xl border border-gray-200 text-center hover:border-brand-red hover:shadow-md transition-all group">
-            <div class="text-4xl font-bold text-brand-red font-title group-hover:scale-110 transition-transform">அ</div>
+            <div class="text-3xl sm:text-4xl font-bold text-brand-red font-title group-hover:scale-110 transition-transform">அ</div>
             <div class="text-xs font-bold text-dark-heading mt-2">A</div>
             <div class="text-[11px] text-body-gray">அம்மா (Mother)</div>
           </div>
           <div class="bg-bg-light p-5 rounded-2xl border border-gray-200 text-center hover:border-brand-red hover:shadow-md transition-all group">
-            <div class="text-4xl font-bold text-brand-red font-title group-hover:scale-110 transition-transform">ஆ</div>
+            <div class="text-3xl sm:text-4xl font-bold text-brand-red font-title group-hover:scale-110 transition-transform">ஆ</div>
             <div class="text-xs font-bold text-dark-heading mt-2">Aa</div>
             <div class="text-[11px] text-body-gray">ஆடு (Goat)</div>
           </div>
           <div class="bg-bg-light p-5 rounded-2xl border border-gray-200 text-center hover:border-brand-red hover:shadow-md transition-all group">
-            <div class="text-4xl font-bold text-brand-red font-title group-hover:scale-110 transition-transform">இ</div>
+            <div class="text-3xl sm:text-4xl font-bold text-brand-red font-title group-hover:scale-110 transition-transform">இ</div>
             <div class="text-xs font-bold text-dark-heading mt-2">I</div>
             <div class="text-[11px] text-body-gray">இலை (Leaf)</div>
           </div>
           <div class="bg-bg-light p-5 rounded-2xl border border-gray-200 text-center hover:border-brand-red hover:shadow-md transition-all group">
-            <div class="text-4xl font-bold text-brand-red font-title group-hover:scale-110 transition-transform">ஈ</div>
+            <div class="text-3xl sm:text-4xl font-bold text-brand-red font-title group-hover:scale-110 transition-transform">ஈ</div>
             <div class="text-xs font-bold text-dark-heading mt-2">Ee</div>
             <div class="text-[11px] text-body-gray">ஈ (Housefly)</div>
           </div>
           <div class="bg-bg-light p-5 rounded-2xl border border-gray-200 text-center hover:border-brand-red hover:shadow-md transition-all group">
-            <div class="text-4xl font-bold text-brand-red font-title group-hover:scale-110 transition-transform">உ</div>
+            <div class="text-3xl sm:text-4xl font-bold text-brand-red font-title group-hover:scale-110 transition-transform">உ</div>
             <div class="text-xs font-bold text-dark-heading mt-2">U</div>
             <div class="text-[11px] text-body-gray">உரல் (Mortar)</div>
           </div>
           <div class="bg-bg-light p-5 rounded-2xl border border-gray-200 text-center hover:border-brand-red hover:shadow-md transition-all group">
-            <div class="text-4xl font-bold text-brand-red font-title group-hover:scale-110 transition-transform">ஊ</div>
+            <div class="text-3xl sm:text-4xl font-bold text-brand-red font-title group-hover:scale-110 transition-transform">ஊ</div>
             <div class="text-xs font-bold text-dark-heading mt-2">Oo</div>
             <div class="text-[11px] text-body-gray">ஊஞ்சல் (Swing)</div>
           </div>
           <div class="bg-bg-light p-5 rounded-2xl border border-gray-200 text-center hover:border-brand-red hover:shadow-md transition-all group">
-            <div class="text-4xl font-bold text-brand-red font-title group-hover:scale-110 transition-transform">எ</div>
+            <div class="text-3xl sm:text-4xl font-bold text-brand-red font-title group-hover:scale-110 transition-transform">எ</div>
             <div class="text-xs font-bold text-dark-heading mt-2">E</div>
             <div class="text-[11px] text-body-gray">எலி (Rat)</div>
           </div>
           <div class="bg-bg-light p-5 rounded-2xl border border-gray-200 text-center hover:border-brand-red hover:shadow-md transition-all group">
-            <div class="text-4xl font-bold text-brand-red font-title group-hover:scale-110 transition-transform">ஏ</div>
+            <div class="text-3xl sm:text-4xl font-bold text-brand-red font-title group-hover:scale-110 transition-transform">ஏ</div>
             <div class="text-xs font-bold text-dark-heading mt-2">Eae</div>
             <div class="text-[11px] text-body-gray">ஏணி (Ladder)</div>
           </div>
           <div class="bg-bg-light p-5 rounded-2xl border border-gray-200 text-center hover:border-brand-red hover:shadow-md transition-all group">
-            <div class="text-4xl font-bold text-brand-red font-title group-hover:scale-110 transition-transform">ஐ</div>
+            <div class="text-3xl sm:text-4xl font-bold text-brand-red font-title group-hover:scale-110 transition-transform">ஐ</div>
             <div class="text-xs font-bold text-dark-heading mt-2">Ai</div>
             <div class="text-[11px] text-body-gray">ஐந்து (Five)</div>
           </div>
           <div class="bg-bg-light p-5 rounded-2xl border border-gray-200 text-center hover:border-brand-red hover:shadow-md transition-all group">
-            <div class="text-4xl font-bold text-brand-red font-title group-hover:scale-110 transition-transform">ஒ</div>
+            <div class="text-3xl sm:text-4xl font-bold text-brand-red font-title group-hover:scale-110 transition-transform">ஒ</div>
             <div class="text-xs font-bold text-dark-heading mt-2">O</div>
             <div class="text-[11px] text-body-gray">ஒட்டகம் (Camel)</div>
           </div>
           <div class="bg-bg-light p-5 rounded-2xl border border-gray-200 text-center hover:border-brand-red hover:shadow-md transition-all group">
-            <div class="text-4xl font-bold text-brand-red font-title group-hover:scale-110 transition-transform">ஓ</div>
+            <div class="text-3xl sm:text-4xl font-bold text-brand-red font-title group-hover:scale-110 transition-transform">ஓ</div>
             <div class="text-xs font-bold text-dark-heading mt-2">Oa</div>
             <div class="text-[11px] text-body-gray">ஓடம் (Boat)</div>
           </div>
           <div class="bg-bg-light p-5 rounded-2xl border border-gray-200 text-center hover:border-brand-red hover:shadow-md transition-all group">
-            <div class="text-4xl font-bold text-brand-red font-title group-hover:scale-110 transition-transform">ஔ</div>
+            <div class="text-3xl sm:text-4xl font-bold text-brand-red font-title group-hover:scale-110 transition-transform">ஔ</div>
             <div class="text-xs font-bold text-dark-heading mt-2">Au</div>
             <div class="text-[11px] text-body-gray">ஔவையார் (Poet)</div>
           </div>
@@ -515,13 +538,19 @@
                 <span class="bg-emerald-50 text-emerald-700 text-[11px] font-bold px-2.5 py-0.5 rounded-full border border-emerald-200">PDF • 772 KB</span>
               </div>
               <span class="text-xs font-bold text-brand-red uppercase tracking-wider">Tracing &amp; Writing</span>
-              <h3 class="text-xl font-bold text-dark-heading font-title mt-1 mb-2 group-hover:text-brand-red transition-colors">Preschool &amp; Kindergarten Tracing Worksheets</h3>
-              <p class="text-body-gray text-xs leading-relaxed mb-6">Printable stroke order and letter tracing practice sheets for young learners starting Tamil handwriting and finger dexterity.</p>
+              <h3 class="text-xl font-bold text-dark-heading font-title mt-1 mb-2 group-hover:text-brand-red transition-colors">Preschool Writing Practice</h3>
+              <p class="text-body-gray text-xs leading-relaxed mb-6">Printable stroke order and letter tracing practice sheets for young learners starting Tamil handwriting.</p>
             </div>
-            <a href="pdf/Tamil_Letter_Tracing_Worksheet.pdf" download="Tamil_Letter_Tracing_Worksheet.pdf" onclick="triggerToast('Tamil_Letter_Tracing_Worksheet.pdf')" class="w-full bg-btn-red hover:bg-btn-red-dark text-white font-bold py-3.5 rounded-xl text-xs flex items-center justify-center gap-2 transition-all shadow-md btn-shimmer-sweep cursor-pointer">
-              <span class="material-symbols-outlined text-base">download</span>
-              <span>Download Worksheet Pack (PDF)</span>
-            </a>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <a href="pdf/Tamil_Letter_Tracing_Worksheet.pdf" target="_blank" rel="noopener" class="border border-gray-300 text-dark-heading hover:border-brand-red hover:text-brand-red font-bold py-3.5 rounded-xl text-xs flex items-center justify-center gap-1.5 transition-all">
+                <span class="material-symbols-outlined text-base">visibility</span>
+                <span>Preview</span>
+              </a>
+              <a href="pdf/Tamil_Letter_Tracing_Worksheet.pdf" download="Tamil_Letter_Tracing_Worksheet.pdf" onclick="triggerToast('Tamil_Letter_Tracing_Worksheet.pdf')" class="bg-btn-red hover:bg-btn-red-dark text-white font-bold py-3.5 rounded-xl text-xs flex items-center justify-center gap-1.5 transition-all shadow-md btn-shimmer-sweep cursor-pointer">
+                <span class="material-symbols-outlined text-base">download</span>
+                <span>Download PDF</span>
+              </a>
+            </div>
           </div>
 
           <!-- Card 2 -->
@@ -580,32 +609,29 @@
   <!-- ══════════════════════════════════════════════════
        FOOTER
   ══════════════════════════════════════════════════ -->
+      <!-- Standardized Footer -->
   <footer class="bg-brand-navy text-white pt-16 pb-8 border-t border-gray-800">
     <div class="max-w-screen-2xl mx-auto px-6 sm:px-10 md:px-16 lg:px-20 xl:px-24">
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-gray-800">
         <div>
           <img src="./Arivakam Logo.avif" alt="Arivakam Logo" class="h-12 w-auto mb-4 object-contain" decoding="async">
           <p class="text-xs text-gray-400 leading-relaxed mb-4">
-            Arivakam Tamil Cultural Academy is a registered non-profit educational institution dedicated to Tamil language, literature, arts, and cultural heritage across North America since 2008.
+            Arivakam Tamil Cultural Academy is a non-profit organization dedicated to preserving and promoting Tamil language, culture and history through education since 2008.
           </p>
-          <div class="flex items-center gap-2 text-xs text-brand-red font-semibold mb-3">
-            <span class="material-symbols-outlined text-sm">verified_user</span>
-            <span>Non-Profit Cultural Academy Reg. No. 13C47C</span>
-          </div>
           <div class="flex items-center gap-2.5">
-            <a href="https://facebook.com" target="_blank" rel="noopener" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-gray-300 hover:bg-brand-red hover:text-white transition-all border border-white/15" aria-label="Facebook">
+            <a href="https://www.facebook.com/arivakam.canada/" target="_blank" rel="noopener" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-gray-300 hover:bg-brand-red hover:text-white transition-all border border-white/15 hover:scale-110" aria-label="Facebook">
               <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
             </a>
-            <a href="https://instagram.com" target="_blank" rel="noopener" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-gray-300 hover:bg-brand-red hover:text-white transition-all border border-white/15" aria-label="Instagram">
+            <a href="https://www.instagram.com/arivakam/?hl=en" target="_blank" rel="noopener" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-gray-300 hover:bg-brand-red hover:text-white transition-all border border-white/15 hover:scale-110" aria-label="Instagram">
               <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
             </a>
-            <a href="https://youtube.com" target="_blank" rel="noopener" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-gray-300 hover:bg-brand-red hover:text-white transition-all border border-white/15" aria-label="YouTube">
+            <a href="https://www.youtube.com/@ArivakamTamilCulturalAcademy/featured" target="_blank" rel="noopener" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-gray-300 hover:bg-brand-red hover:text-white transition-all border border-white/15 hover:scale-110" aria-label="YouTube">
               <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
             </a>
-            <a href="https://linkedin.com" target="_blank" rel="noopener" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-gray-300 hover:bg-brand-red hover:text-white transition-all border border-white/15" aria-label="LinkedIn">
+            <a href="https://www.linkedin.com/company/arivakam-canada/" target="_blank" rel="noopener" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-gray-300 hover:bg-brand-red hover:text-white transition-all border border-white/15 hover:scale-110" aria-label="LinkedIn">
               <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
             </a>
-            <a href="https://tiktok.com" target="_blank" rel="noopener" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-gray-300 hover:bg-brand-red hover:text-white transition-all border border-white/15" aria-label="TikTok">
+            <a href="https://www.tiktok.com/@arivakam" target="_blank" rel="noopener" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-gray-300 hover:bg-brand-red hover:text-white transition-all border border-white/15 hover:scale-110" aria-label="TikTok">
               <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.82.57-1.31 1.56-1.27 2.56.02.82.4 1.61 1.05 2.12.78.61 1.83.82 2.78.58 1.11-.27 2.05-1.14 2.37-2.22.18-.58.21-1.2.2-1.81V.02z"/></svg>
             </a>
           </div>
@@ -613,34 +639,37 @@
         <div>
           <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-4 border-l-2 border-brand-red pl-2">Quick Links</h4>
           <ul class="space-y-2 text-xs text-gray-300">
-            <li><a href="index.html" class="hover:text-brand-red transition-colors">Home</a></li>
-            <li><a href="student-registration.html" class="hover:text-brand-red transition-colors">Student Registration</a></li>
-            <li><a href="teach-with-arivakam.html" class="hover:text-brand-red transition-colors">Become a Teacher</a></li>
-            <li><a href="upcoming-events.html" class="hover:text-brand-red transition-colors">Upcoming Events</a></li>
-            <li><a href="free-learning-materials.html" class="text-brand-red font-bold">FREE Learning Materials</a></li>
-            <li><a href="contact.html" class="hover:text-brand-red transition-colors">Contact Us</a></li>
+            <li><a href="about-us.html" class="hover:text-brand-red transition-colors">About Us</a></li>
+            <li><a href="student-registration.html" class="hover:text-brand-red transition-colors">Registration</a></li>
+            <li><a href="index.html#programs-section" class="hover:text-brand-red transition-colors">Programs</a></li>
+            <li><a href="upcoming-events.html" class="hover:text-brand-red transition-colors">Events</a></li>
+            <li><a href="free-learning-materials.html" class="text-brand-red font-bold">Free Resources</a></li>
+            <li><a href="contact.html" class="hover:text-brand-red transition-colors">Contact</a></li>
           </ul>
         </div>
         <div>
-          <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-4 border-l-2 border-brand-red pl-2">Community &amp; Partners</h4>
+          <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-4 border-l-2 border-brand-red pl-2">Get Involved</h4>
           <ul class="space-y-2 text-xs text-gray-300">
-            <li><a href="arivakam-community.html" class="hover:text-brand-red transition-colors">Our Pictures &amp; Gallery</a></li>
-            <li><a href="photo-albums.html" class="hover:text-brand-red transition-colors">Photo Albums</a></li>
-            <li><a href="volunteer-with-us.html" class="hover:text-brand-red transition-colors">Volunteer With Us</a></li>
-            <li><a href="advertise-your-business.html" class="hover:text-brand-red transition-colors">Sponsor Our Events</a></li>
+            <li><a href="teach-with-arivakam.html" class="hover:text-brand-red transition-colors">Teach With Us</a></li>
+            <li><a href="get-involved.html#volunteer" class="hover:text-brand-red transition-colors">Volunteer</a></li>
+            <li><a href="get-involved.html#sponsorship" class="hover:text-brand-red transition-colors">Sponsorship</a></li>
             <li><a href="tamil-school-sponsors.html" class="hover:text-brand-red transition-colors">Our Sponsors</a></li>
           </ul>
         </div>
         <div>
           <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-4 border-l-2 border-brand-red pl-2">Head Office</h4>
           <div class="text-xs text-gray-300 space-y-2">
+            <p>705 Progress Avenue, Unit 105</p>
             <p>Scarborough, ON M1H 2X1, Canada</p>
             <p>Tel: 416-849-9890 | Fax: 416-613-1890</p>
             <p>Email: <a href="mailto:info@arivakam.org" class="text-brand-red underline">info@arivakam.org</a></p>
+            <div class="pt-2">
+              <a href="privacy-policy.html" class="text-gray-400 hover:text-white transition-colors">Privacy Policy</a>
+            </div>
           </div>
         </div>
       </div>
-            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-gray-500 gap-4">
+      <div class="pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-gray-500 gap-4">
         <div>2026 © Arivakam Tamil Cultural Academy. All Rights Reserved.</div>
         <div class="flex gap-4">
           <a href="contact.html" class="hover:text-white transition-colors">Contact Us</a>
