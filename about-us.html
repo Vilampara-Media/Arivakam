@@ -272,6 +272,19 @@
     }
       html, body { overflow-x: hidden; max-width: 100%; }
   </style>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <style>
+    
+    .reach-pin {
+      width: 14px;
+      height: 14px;
+      border-radius: 9999px;
+      background: #ed1c29;
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 2px 8px rgba(237, 28, 41, 0.55);
+    }
+  </style>
 </head>
 <body class="bg-white text-dark-heading font-body-md antialiased pt-20 relative overflow-x-hidden">
 
@@ -295,13 +308,13 @@
 
       <!-- Desktop Navigation Links (6 Standard Top-Level Items) -->
       <div class="hidden lg:flex gap-5 xl:gap-7 items-center">
-        <div class="py-2"><a class="inline-flex items-center font-label-md text-sm hover:text-brand-red transition-colors pb-1 whitespace-nowrap text-dark-heading font-medium" href="index.html">Home</a></div>
+        <div class="py-2"><a class="h-8 inline-flex items-center font-label-md text-sm leading-none hover:text-brand-red transition-colors border-b-2 border-transparent whitespace-nowrap text-dark-heading font-medium" href="index.html">Home</a></div>
 
         <!-- About Dropdown -->
         <div class="relative group py-2">
-          <button type="button" aria-haspopup="true" aria-expanded="false" class="flex items-center gap-1 font-label-md text-sm hover:text-brand-red transition-colors pb-1 whitespace-nowrap text-brand-red border-b-2 border-brand-red font-semibold cursor-pointer">
+          <button type="button" aria-haspopup="true" aria-expanded="false" class="h-8 inline-flex items-center gap-1 font-label-md text-sm leading-none hover:text-brand-red transition-colors whitespace-nowrap text-brand-red border-b-2 border-brand-red font-semibold cursor-pointer">
             <span>About</span>
-            <span class="material-symbols-outlined text-base transition-transform group-hover:rotate-180">expand_more</span>
+            <span class="material-symbols-outlined text-[18px] leading-none transition-transform group-hover:rotate-180">expand_more</span>
           </button>
           <div class="absolute top-full left-0 pt-1.5 hidden group-hover:block group-focus-within:block w-52 z-50">
             <div class="bg-white shadow-xl rounded-xl border border-gray-200/80 py-2">
@@ -313,41 +326,33 @@
           </div>
         </div>
 
-        <div class="py-2"><a class="inline-flex items-center font-label-md text-sm hover:text-brand-red transition-colors pb-1 whitespace-nowrap text-dark-heading font-medium" href="programs.html">Programs</a></div>
-        <div class="py-2"><a class="inline-flex items-center font-label-md text-sm hover:text-brand-red transition-colors pb-1 whitespace-nowrap text-dark-heading font-medium" href="free-learning-materials.html">Resources</a></div>
+        <div class="py-2"><a class="h-8 inline-flex items-center font-label-md text-sm leading-none hover:text-brand-red transition-colors border-b-2 border-transparent whitespace-nowrap text-dark-heading font-medium" href="programs.html">Programs</a></div>
+        <div class="py-2"><a class="h-8 inline-flex items-center font-label-md text-sm leading-none hover:text-brand-red transition-colors border-b-2 border-transparent whitespace-nowrap text-dark-heading font-medium" href="free-learning-materials.html">Resources</a></div>
 
         <!-- Get Involved Dropdown -->
         <div class="relative group py-2">
-          <button type="button" aria-haspopup="true" aria-expanded="false" class="flex items-center gap-1 font-label-md text-sm hover:text-brand-red transition-colors pb-1 whitespace-nowrap text-dark-heading font-medium cursor-pointer">
+          <button type="button" aria-haspopup="true" aria-expanded="false" class="h-8 inline-flex items-center gap-1 font-label-md text-sm leading-none hover:text-brand-red transition-colors border-b-2 border-transparent whitespace-nowrap text-dark-heading font-medium cursor-pointer">
             <span>Get Involved</span>
-            <span class="material-symbols-outlined text-base transition-transform group-hover:rotate-180">expand_more</span>
+            <span class="material-symbols-outlined text-[18px] leading-none transition-transform group-hover:rotate-180">expand_more</span>
           </button>
           <div class="absolute top-full left-0 pt-1.5 hidden group-hover:block group-focus-within:block w-56 z-50">
             <div class="bg-white shadow-xl rounded-xl border border-gray-200/80 py-2">
               <a class="block px-4 py-2 text-sm text-dark-heading hover:bg-bg-light hover:text-brand-red transition-colors" href="teach-with-arivakam.html">Teach With Us</a>
               <a class="block px-4 py-2 text-sm text-dark-heading hover:bg-bg-light hover:text-brand-red transition-colors" href="get-involved.html#volunteer">Volunteer With Us</a>
-              <a class="block px-4 py-2 text-sm text-dark-heading hover:bg-bg-light hover:text-brand-red transition-colors" href="get-involved.html#sponsorship">Sponsorship &amp; Advertising</a>
-              <a class="block px-4 py-2 text-sm text-dark-heading hover:bg-bg-light hover:text-brand-red transition-colors" href="tamil-school-sponsors.html">Our Sponsors</a>
+              <a class="block px-4 py-2 text-sm text-dark-heading hover:bg-bg-light hover:text-brand-red transition-colors" href="community-partnerships.html">Community Partnerships</a>
             </div>
           </div>
         </div>
 
-        <div class="py-2"><a class="inline-flex items-center font-label-md text-sm hover:text-brand-red transition-colors pb-1 whitespace-nowrap text-dark-heading font-medium" href="contact.html">Contact</a></div>
+        <div class="py-2"><a class="h-8 inline-flex items-center font-label-md text-sm leading-none hover:text-brand-red transition-colors border-b-2 border-transparent whitespace-nowrap text-dark-heading font-medium" href="contact.html">Contact</a></div>
       </div>
 
       <!-- Register Now Dropdown CTA & Hamburger -->
       <div class="flex items-center gap-3 shrink-0">
-        <div class="relative group py-1 hidden sm:block">
-          <a href="student-registration.html" aria-haspopup="true" class="bg-btn-red hover:bg-btn-red-dark text-white px-4 xl:px-5 py-2.5 rounded-full font-label-md text-xs xl:text-sm font-bold transition-all shadow-md hover:shadow-lg whitespace-nowrap inline-flex items-center gap-1 duration-200 btn-shimmer-sweep">
+        <div class="py-1 hidden sm:block">
+          <a href="student-registration.html" class="bg-btn-red hover:bg-btn-red-dark text-white px-4 xl:px-5 py-2.5 rounded-full font-label-md text-xs xl:text-sm font-bold transition-all shadow-md hover:shadow-lg whitespace-nowrap inline-flex items-center gap-1 duration-200 btn-shimmer-sweep">
             <span>Register Now</span>
-            <span class="material-symbols-outlined text-sm transition-transform group-hover:rotate-180">expand_more</span>
           </a>
-          <div class="absolute top-full right-0 pt-1.5 hidden group-hover:block group-focus-within:block w-52 z-50">
-            <div class="bg-white shadow-xl rounded-xl border border-gray-200/80 py-2">
-              <a class="block px-4 py-2 text-sm text-dark-heading hover:bg-bg-light hover:text-brand-red transition-colors" href="student-registration.html">Student Registration</a>
-              <a class="block px-4 py-2 text-sm text-dark-heading hover:bg-bg-light hover:text-brand-red transition-colors" href="teach-with-arivakam.html">Teacher Registration</a>
-            </div>
-          </div>
         </div>
         <button id="hamburger-btn" type="button" class="lg:hidden w-10 h-10 rounded-xl border border-gray-200 bg-slate-50/80 flex items-center justify-center text-dark-heading hover:text-brand-red hover:border-brand-red/40 transition-colors cursor-pointer" aria-label="Toggle Navigation" aria-expanded="false" aria-controls="mobile-drawer">
           <span class="material-symbols-outlined text-2xl">menu</span>
@@ -400,8 +405,7 @@
           <div class="pl-8 pr-2 pt-1 pb-2 space-y-1">
             <a class="block px-3.5 py-2 rounded-lg text-body-gray hover:bg-slate-50 hover:text-brand-red font-medium text-sm transition-colors" href="teach-with-arivakam.html">Teach With Us</a>
             <a class="block px-3.5 py-2 rounded-lg text-body-gray hover:bg-slate-50 hover:text-brand-red font-medium text-sm transition-colors" href="get-involved.html#volunteer">Volunteer With Us</a>
-            <a class="block px-3.5 py-2 rounded-lg text-body-gray hover:bg-slate-50 hover:text-brand-red font-medium text-sm transition-colors" href="get-involved.html#sponsorship">Sponsorship &amp; Advertising</a>
-            <a class="block px-3.5 py-2 rounded-lg text-body-gray hover:bg-slate-50 hover:text-brand-red font-medium text-sm transition-colors" href="tamil-school-sponsors.html">Our Sponsors</a>
+            <a class="block px-3.5 py-2 rounded-lg text-body-gray hover:bg-slate-50 hover:text-brand-red font-medium text-sm transition-colors" href="community-partnerships.html">Community Partnerships</a>
           </div>
         </details>
 
@@ -411,9 +415,8 @@
         </a>
       </div>
 
-      <div class="px-5 py-3.5 bg-slate-50 border-t border-gray-200 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-        <a class="text-center bg-btn-red text-white py-3 rounded-xl font-bold text-sm shadow-sm hover:bg-btn-red-dark transition-colors" href="student-registration.html">Student Registration</a>
-        <a class="text-center bg-white border border-gray-300 text-dark-heading py-3 rounded-xl font-bold text-sm hover:border-brand-red hover:text-brand-red transition-colors" href="teach-with-arivakam.html">Teacher Registration</a>
+      <div class="px-5 py-3.5 bg-slate-50 border-t border-gray-200">
+        <a class="block w-full text-center bg-btn-red text-white py-3 rounded-xl font-bold text-sm shadow-sm hover:bg-btn-red-dark transition-colors" href="student-registration.html">Register Now (Student Registration)</a>
       </div>
     </div>
   </nav>
@@ -437,7 +440,7 @@
               Since 2008, Arivakam Tamil Cultural Academy has helped children learn Tamil and connect meaningfully with their heritage. Through our schools, dedicated educators, and cultural programs, students explore Tamil language, history, and traditions while developing a strong sense of belonging.
             </p>
             <p>
-              What began as a focused mission has grown into a leading community-driven organization, and a non-profit organization proudly serving over 6,500 students across North America.
+              What began as a focused mission has grown into a leading community-driven and a non-profit organization proudly serving over 6,500 students across North America.
             </p>
           </div>
           <div class="flex flex-wrap justify-center gap-3 mt-8">
@@ -520,47 +523,83 @@
       </div>
     </section>
 
-    <!-- Section 4: Our Reach -->
-    <section class="py-16 md:py-20 px-6 sm:px-10 md:px-16 lg:px-20 xl:px-24 bg-bg-light border-t border-gray-200/70">
-      <div class="max-w-screen-xl mx-auto">
-        <div class="text-center mb-12 reveal-on-scroll">
-          <h2 class="font-title text-2xl sm:text-3xl md:text-4xl font-bold text-dark-heading">Our Reach</h2>
+    <!-- Section 4: Our Reach (Enhanced Connected Flow with Larger Maps & Overlay Headers) -->
+    <section class="py-16 md:py-24 px-6 sm:px-10 md:px-16 lg:px-20 xl:px-24 bg-slate-50 border-t border-gray-200/70">
+      <div class="max-w-screen-2xl mx-auto space-y-12">
+        <div class="text-center max-w-2xl mx-auto reveal-on-scroll">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-brand-red/10 text-brand-red text-xs font-bold uppercase tracking-wider mb-3">Our Global Footprint</span>
+          <h2 class="font-title text-3xl sm:text-4xl font-bold text-dark-heading">Our Reach</h2>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <div class="reveal-on-scroll bg-white rounded-3xl p-6 sm:p-8 md:p-10 border border-gray-200 shadow-sm text-center">
-            <span class="inline-block px-3 py-1 rounded-full bg-brand-red/10 text-brand-red text-xs font-bold mb-4">North America</span>
-            <h3 class="font-title text-xl font-bold text-dark-heading mb-6">Arivakam in North America</h3>
-            <div class="grid grid-cols-3 gap-4 pt-4 border-t border-gray-100">
-              <div>
-                <div class="font-title text-2xl sm:text-3xl font-bold text-brand-red">200+</div>
-                <div class="text-xs sm:text-sm text-body-gray font-medium mt-1">Schools</div>
+
+        <!-- Connected Flow: NA & GL Node Line Above + Fixed Maps with Overlay Cards -->
+        <div class="space-y-4">
+          <!-- NA & GL Node Row Above Maps -->
+          <div class="relative hidden lg:grid grid-cols-2 gap-8 items-center">
+            <div class="absolute top-1/2 left-[25%] right-[25%] -translate-y-1/2 h-0.5 border-t-2 border-dashed border-brand-red/40 z-0 pointer-events-none"></div>
+            <div class="flex justify-center relative z-10">
+              <div class="inline-flex items-center gap-2.5 bg-white pr-4 pl-1.5 py-1.5 rounded-full shadow-md border border-gray-200 ring-4 ring-slate-50">
+                <span class="w-8 h-8 rounded-full bg-brand-red text-white flex items-center justify-center font-bold text-[11px]">NA</span>
+                <span class="text-xs font-bold text-dark-heading">North America</span>
               </div>
-              <div>
-                <div class="font-title text-2xl sm:text-3xl font-bold text-brand-red">7,000+</div>
-                <div class="text-xs sm:text-sm text-body-gray font-medium mt-1">Students</div>
-              </div>
-              <div>
-                <div class="font-title text-2xl sm:text-3xl font-bold text-brand-red">350+</div>
-                <div class="text-xs sm:text-sm text-body-gray font-medium mt-1">Teachers</div>
+            </div>
+            <div class="flex justify-center relative z-10">
+              <div class="inline-flex items-center gap-2.5 bg-white pr-4 pl-1.5 py-1.5 rounded-full shadow-md border border-gray-200 ring-4 ring-slate-50">
+                <span class="w-8 h-8 rounded-full bg-brand-navy text-white flex items-center justify-center font-bold text-[11px]">GL</span>
+                <span class="text-xs font-bold text-dark-heading">Global Network</span>
               </div>
             </div>
           </div>
-          <div class="reveal-on-scroll delay-75 bg-white rounded-3xl p-6 sm:p-8 md:p-10 border border-gray-200 shadow-sm text-center">
-            <span class="inline-block px-3 py-1 rounded-full bg-brand-red/10 text-brand-red text-xs font-bold mb-4">Global Network</span>
-            <h3 class="font-title text-xl font-bold text-dark-heading mb-6">Our International Curriculum Network</h3>
-            <div class="grid grid-cols-2 gap-4 pt-4 border-t border-gray-100 max-w-sm mx-auto">
-              <div>
-                <div class="font-title text-2xl sm:text-3xl font-bold text-brand-red">14+</div>
-                <div class="text-xs sm:text-sm text-body-gray font-medium mt-1">Countries</div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Left: North America -->
+            <div class="reveal-on-scroll relative w-full h-[380px] sm:h-[420px] rounded-[2rem] overflow-hidden shadow-xl border border-gray-200 bg-white">
+              <div class="absolute top-4 left-4 right-4 z-[1000] flex justify-center pointer-events-none">
+                <div class="bg-white px-5 py-3.5 rounded-2xl shadow-lg border border-gray-200 text-center space-y-1.5 max-w-md w-full">
+                  <h3 class="font-title text-lg sm:text-xl font-bold text-dark-heading leading-tight">Arivakam in North America</h3>
+                  <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs font-semibold text-body-gray">
+                    <span><strong class="text-brand-red text-sm font-title">200+</strong> Schools</span>
+                    <span class="text-gray-300">&bull;</span>
+                    <span><strong class="text-dark-heading text-sm font-title">6,500+</strong> Students</span>
+                    <span class="text-gray-300">&bull;</span>
+                    <span><strong class="text-dark-heading text-sm font-title">350+</strong> Teachers</span>
+                  </div>
+                </div>
               </div>
-              <div>
-                <div class="font-title text-2xl sm:text-3xl font-bold text-brand-red">65,000+</div>
-                <div class="text-xs sm:text-sm text-body-gray font-medium mt-1">Students</div>
+              <div id="reach-na-map" class="w-full h-full z-0"></div>
+            </div>
+
+            <!-- Right: Global Network -->
+            <div class="reveal-on-scroll delay-75 relative w-full h-[380px] sm:h-[420px] rounded-[2rem] overflow-hidden shadow-xl border border-gray-200 bg-white">
+              <div class="absolute top-4 left-4 right-4 z-[1000] flex justify-center pointer-events-none">
+                <div class="bg-white px-5 py-3.5 rounded-2xl shadow-lg border border-gray-200 text-center space-y-1.5 max-w-md w-full">
+                  <h3 class="font-title text-lg sm:text-xl font-bold text-dark-heading leading-tight">Our International Curriculum Network</h3>
+                  <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-xs font-semibold text-body-gray">
+                    <span><strong class="text-brand-red text-sm font-title">14+</strong> Countries</span>
+                    <span class="text-gray-300">&bull;</span>
+                    <span><strong class="text-dark-heading text-sm font-title">65,000+</strong> Students</span>
+                  </div>
+                </div>
               </div>
+              <div id="reach-gl-map" class="w-full h-full z-0"></div>
             </div>
           </div>
         </div>
-      </div>
+
+        <!-- Grade 8 Graduation Group Photo (Option 5: Offset Glass Card) -->
+        <div class="reveal-on-scroll flex flex-col lg:flex-row items-center pt-2">
+          <div class="w-full lg:w-8/12 rounded-[2rem] overflow-hidden shadow-xl h-72 sm:h-[420px] border border-gray-200 bg-gray-100">
+            <img src="./img/dec22/grade-8-graduation/photo_5.webp" alt="Grade 8 Graduation Group Photo" class="w-full h-full object-cover object-center" loading="lazy" decoding="async">
+          </div>
+          <div class="relative z-10 w-[92%] lg:w-5/12 -mt-12 lg:mt-0 lg:-ml-20 bg-white rounded-3xl p-7 sm:p-9 shadow-xl border border-gray-200 space-y-4">
+            <span class="inline-block px-3 py-1 rounded-full bg-brand-red/10 text-brand-red text-[11px] font-bold uppercase tracking-wider">Graduation Milestone</span>
+            <h3 class="font-title text-2xl sm:text-3xl font-bold text-dark-heading leading-tight">Grade 8 Graduation Ceremony</h3>
+            <p class="text-sm text-body-gray leading-relaxed">Honouring students across North America completing Grade 8, celebrating years of dedication alongside their families and teachers.</p>
+            <a href="gallery.html" class="inline-flex items-center gap-1.5 text-xs font-bold text-brand-red hover:underline pt-1">
+              <span>View Photo Album</span>
+              <span class="material-symbols-outlined text-sm">arrow_forward</span>
+            </a>
+          </div>
+        </div></div>
     </section>
   </main>
 
@@ -607,8 +646,7 @@
           <ul class="space-y-2 text-xs text-gray-300">
             <li><a href="teach-with-arivakam.html" class="hover:text-brand-red transition-colors">Teach With Us</a></li>
             <li><a href="get-involved.html#volunteer" class="text-brand-red font-bold">Volunteer</a></li>
-            <li><a href="get-involved.html#sponsorship" class="hover:text-brand-red transition-colors">Sponsorship</a></li>
-            <li><a href="tamil-school-sponsors.html" class="hover:text-brand-red transition-colors">Our Sponsors</a></li>
+            <li><a href="community-partnerships.html" class="hover:text-brand-red transition-colors">Community Partnerships</a></li>
           </ul>
         </div>
         <div>
@@ -763,5 +801,104 @@
       revealEls.forEach(el => revealObs.observe(el));
     });
 </script>
+
+  <script>
+    const NA_PTS = [
+      [43.7731, -79.2578, "Toronto / GTA, ON", "Multiple Neighborhood Centers & Head Office", true],
+      [45.4215, -75.6972, "Ottawa, ON", "Ottawa Tamil School", false],
+      [45.5017, -73.5673, "Montreal, QC", "Montreal & Laval Centers", false],
+      [44.6488, -63.5752, "Halifax, NS", "Halifax Tamil School", false],
+      [53.5461, -113.4938, "Edmonton, AB", "Edmonton Tamil School", false],
+      [51.0447, -114.0719, "Calgary, AB", "Calgary Tamil School", false],
+      [52.1579, -106.6702, "Saskatoon, SK", "Saskatoon Tamil School", false],
+      [50.4452, -104.6189, "Regina, SK", "Regina Tamil School", false],
+      [49.2827, -123.1207, "Vancouver, BC", "Vancouver Tamil School", false],
+      [40.4406, -79.9959, "Pittsburgh, USA", "Pittsburgh Tamil School", false],
+      [42.8864, -78.8784, "Buffalo, USA", "Buffalo & Niagara Falls NY", false]
+    ];
+
+    const GLOBAL_PTS = [
+      [43.77, -79.25, "Canada", "200+ Schools • 6,500+ Students", true],
+      [40.44, -79.99, "United States", "ICEDT North America Network", false],
+      [51.50, -0.12, "United Kingdom", "ICEDT Curriculum Partner", false],
+      [48.85, 2.35, "France", "ICEDT Curriculum Partner", false],
+      [51.16, 10.45, "Germany", "ICEDT Curriculum Partner", false],
+      [46.81, 8.22, "Switzerland", "ICEDT Curriculum Partner", false],
+      [59.91, 10.75, "Norway", "ICEDT Curriculum Partner", false],
+      [55.67, 12.56, "Denmark", "ICEDT Curriculum Partner", false],
+      [13.08, 80.27, "India", "ICEDT Curriculum Partner", false],
+      [7.87, 80.77, "Sri Lanka", "ICEDT Curriculum Partner", false],
+      [1.35, 103.81, "Singapore", "ICEDT Curriculum Partner", false],
+      [3.13, 101.68, "Malaysia", "ICEDT Curriculum Partner", false],
+      [-33.86, 151.20, "Australia", "ICEDT Curriculum Partner", false],
+      [-36.84, 174.76, "New Zealand", "ICEDT Curriculum Partner", false]
+    ];
+
+    function createHomeStylePin(isHQ) {
+      const pinColor = "#ed1c29";
+      const pinW = isHQ ? 26 : 19;
+      const pinH = isHQ ? 34 : 25;
+      const svg = `
+        <div class="relative flex items-center justify-center" style="width:${pinW}px; height:${pinH}px;">
+          <svg width="${pinW}" height="${pinH}" viewBox="0 0 32 42" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block;">
+            <defs>
+              <filter id="ab-pin-shadow-${isHQ ? 'hq' : 'std'}" x="-20%" y="-10%" width="140%" height="130%">
+                <feDropShadow dx="0" dy="2" stdDeviation="1.5" flood-color="rgba(0,0,0,0.35)"/>
+              </filter>
+            </defs>
+            <path d="M16 0C7.163 0 0 7.163 0 16c0 11.2 14.2 24.8 15.1 25.6.5.5 1.3.5 1.8 0 .9-.8 15.1-14.4 15.1-25.6C32 7.163 24.837 0 16 0z" fill="${pinColor}" filter="url(#ab-pin-shadow-${isHQ ? 'hq' : 'std'})"/>
+            <circle cx="16" cy="15" r="7" fill="#ffffff"/>
+            ${isHQ
+              ? '<polygon points="16,9.5 17.5,13.2 21.5,13.2 18.2,15.8 19.5,19.5 16,17.2 12.5,19.5 13.8,15.8 10.5,13.2 14.5,13.2" fill="#ed1c29"/>'
+              : '<circle cx="16" cy="15" r="3.2" fill="#ed1c29"/>'}
+          </svg>
+        </div>
+      `;
+      return L.divIcon({
+        className: 'arivakam-custom-pin-container',
+        html: svg,
+        iconSize: [pinW, pinH],
+        iconAnchor: [pinW / 2, pinH - 1],
+        popupAnchor: [0, -(pinH - 2)]
+      });
+    }
+
+    function initReachMap(elId, pts, isGlobal) {
+      if (typeof L === "undefined") return;
+      const el = document.getElementById(elId);
+      if (!el) return;
+      const map = L.map(elId, {
+        scrollWheelZoom: false,
+        dragging: false,
+        touchZoom: false,
+        doubleClickZoom: false,
+        boxZoom: false,
+        keyboard: false,
+        worldCopyJump: true,
+        attributionControl: false,
+        zoomControl: false,
+        zoomSnap: 0.25
+      });
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { subdomains: ["a", "b", "c"], maxZoom: 19 }).addTo(map);
+      const bounds = [];
+      pts.forEach(([lat, lng, title, sub, isHQ]) => {
+        bounds.push([lat, lng]);
+        L.marker([lat, lng], { icon: createHomeStylePin(Boolean(isHQ)) })
+          .bindTooltip(title, { direction: "top", offset: [0, -22] })
+          .bindPopup(`<div style="font-family:Inter,sans-serif;font-size:12px;"><strong>${title}</strong><br><span style="color:#5c5c5c;">${sub}</span></div>`)
+          .addTo(map);
+      });
+      if (isGlobal) {
+        map.fitBounds(bounds, { paddingTopLeft: [20, 105], paddingBottomRight: [20, 20], maxZoom: 2.25 });
+      } else {
+        map.fitBounds(bounds, { paddingTopLeft: [25, 105], paddingBottomRight: [25, 25], maxZoom: 4 });
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      initReachMap("reach-na-map", NA_PTS, false);
+      initReachMap("reach-gl-map", GLOBAL_PTS, true);
+    });
+  </script>
 </body>
 </html>
